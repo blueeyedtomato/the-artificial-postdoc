@@ -2,7 +2,7 @@
 
 [Read the notebook](https://blueeyedtomato.github.io/the-artificial-postdoc/) · [Report an error](https://github.com/blueeyedtomato/the-artificial-postdoc/issues)
 
-An optics notebook by John Wyrwas, with AI-assisted calculations and code.
+An optics notebook with AI-assisted calculations and code.
 
 ## Can a bias knob straighten a sine wave?
 
