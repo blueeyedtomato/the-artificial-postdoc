@@ -1,0 +1,54 @@
+Checked 1130 safe declarations (including generated ones). Used axioms: [propext, Quot.sound, Classical.choice]
+'Bandgap.Matching.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandgap.Matching.earlier_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandgap.Matching.finite_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandgap.Fields.matrix_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandgap.Assembly.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandgap.Reduction.positive_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandgap.SecondOrder.degree_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandgap.Moments.of_slab_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandgap.Maxwell.no_gap_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandgap.Maxwell.mode_iff_electric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bandgap.Maxwell.candidate_of_windows_and_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Bandgap.Maxwell.Candidate : Prop :=
+Bandgap.Maxwell.PolyhedralExistence ∧ Bandgap.Maxwell.QuantitativeClaim
+def Bandgap.Maxwell.PolyhedralExistence : Prop :=
+∀ (ρ : ℝ),
+  1 < ρ →
+    ∃ g lo hi,
+      Bandgap.Maxwell.Cubic g ∧
+        Bandgap.Maxwell.Polyhedral g ∧ Bandgap.Maxwell.CompleteGap g (Bandgap.Maxwell.binary g ρ) lo hi
+def Bandgap.Maxwell.QuantitativeClaim : Prop :=
+∃ c, 0 < c ∧ ∀ (δ : ℝ), 0 < δ → c * min 1 δ ^ 176 ≤ Bandgap.Maxwell.gSup δ ∧ Bandgap.Maxwell.gSup δ ≤ 2 * δ / (2 + δ)
+Bandgap.Maxwell.no_gap_at_one : ¬Bandgap.Maxwell.HasGap 1
+Bandgap.Maxwell.infimum_of_existence (h : Bandgap.Maxwell.PolyhedralExistence) :
+  sInf Bandgap.Maxwell.admissible = 1 ∧ 1 ∉ Bandgap.Maxwell.admissible
+Bandgap.Maxwell.candidate_of_windows_and_comparison (hw : Bandgap.Maxwell.ScaledWindows)
+  (hc : Bandgap.Maxwell.FrequencyComparison) : Bandgap.Maxwell.Candidate
+Bandgap.Matching.step {R A : Type} [Zero R] [Add R] [Mul R] [Zero A] [Add A] [Mul A] (L : Bandgap.Matching.Rules R A)
+  {K M : ℕ} (T : Bandgap.Matching.Data A K M) {w : Bandgap.Matching.Weights (Fin K) R}
+  (hw : Bandgap.Matching.Positive L w) {k d : ℕ} (hd : d ≤ k) :
+  Bandgap.Matching.E L T w k d = Bandgap.Matching.B L T w k d + Bandgap.Matching.combine L T d fun j => w j (k - d)
+Bandgap.Fields.matrix_step {X : Type} (p : ℕ → ℝ) {K M : ℕ}
+  (D : ℕ → (X → Bandgap.Fields.Matrix3) → X → Bandgap.Fields.Matrix3) (hD : ∀ (i : ℕ), D i 0 = 0)
+  (T : Bandgap.Matching.Data (X → Bandgap.Fields.Matrix3) K M) (w : Bandgap.Matching.Weights (Fin K) (X → ℝ))
+  (hw : ∀ (j : Fin K) (x : X), 0 < w j 0 x) (d r : ℕ) (x : X) :
+  Bandgap.Matching.E (Bandgap.Fields.fields D hD p) T w (d + r) d x =
+    Bandgap.Matching.B (Bandgap.Fields.fields D hD p) T w (d + r) d x +
+      ∑ j,
+        w j r x •
+          (1 / 2) • (Bandgap.Fields.ordered p (T.pairs j true) d x + Bandgap.Fields.ordered p (T.pairs j false) d x)
+Bandgap.Assembly.eliminate {X : Type} {K M D : ℕ} (δ : ℕ → (X → Bandgap.Fields.Matrix3) → X → Bandgap.Fields.Matrix3)
+  (hδ : ∀ (i : ℕ), δ i 0 = 0) (dat : Bandgap.Assembly.Momentum → Bandgap.Matching.Data (X → Bandgap.Fields.Matrix3) K M)
+  (c : Fin K → Bandgap.Weights.Space D)
+  (ev : Bandgap.Assembly.Momentum → ℕ → Bandgap.Weights.Space D →ₗ[ℝ] Bandgap.Fields.Matrix3)
+  (h : Bandgap.Assembly.PolynomialData δ hδ dat c ev) (pos : Bandgap.Cone.Realizes c (Bandgap.Weights.goal D)) :
+  ∃ w,
+    (∀ (j : Fin K) (x : X), 0 < w j 0 x) ∧
+      ∀ (p : ℕ → ℝ) (k d : ℕ), k ≤ D → Bandgap.Matching.E (Bandgap.Fields.fields δ hδ p) (dat p) w k d = 0
+Bandgap.Weights.degree_zero : Bandgap.Weights.PositiveWeights 0
+Bandgap.FirstOrder.degree_one : Bandgap.Weights.PositiveWeights 1
+Bandgap.SecondOrder.degree_two : Bandgap.Weights.PositiveWeights 2
+Bandgap.Reduction.order_ninety (h : Bandgap.Reduction.Inputs 88) : Bandgap.Weights.PositiveWeights 88
+Bandgap.Moments.of_slab_identities (D : ℕ) (h : ∀ (d : ℕ), 3 ≤ d → d ≤ D → Bandgap.Moments.SlabIdentity d) :
+  Bandgap.Weights.PositiveWeights D

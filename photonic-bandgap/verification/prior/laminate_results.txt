@@ -1,0 +1,3 @@
+297 exact tensor reconstructions; three successive normal/tangential means each.
+Extremes: delta=10^-100 through delta=1000. Smallest fraction (rounded): 0.1111111111111111
+Tests effective tensor arithmetic only, not Maxwell convergence or finite-cell performance.

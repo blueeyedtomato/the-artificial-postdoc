@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 292" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>Small reflections from a stack of transparent layers</title>
+<desc>An orange ray enters from above left and crosses four parallel sheets. A little light reflects back from each interface, shown as four blue rays. This schematic illustrates a mirror, not a three-dimensional gap.</desc>
+<defs>
+ <g id="plane" stroke="#283e84" stroke-width="1.9">
+  <path d="M0 44 60 10v192L0 236Z" fill="#e0e8fa" fill-opacity=".73"/>
+  <path d="M0 44v192l5 2V46l60-34-5-2Z" fill="#fffefb"/>
+  <path d="M5 46 65 12v192L5 238Z" fill="#d7e4fc" fill-opacity=".4"/>
+  <path d="m11 54 45-26M11 62l26-15" stroke="white" stroke-width="3"/>
+ </g>
+ <marker id="blue" viewBox="0 0 9 9" refX="7" refY="4.5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0 9 4.5 0 9l2-4.5Z" fill="#233b93"/></marker>
+ <marker id="hot" viewBox="0 0 9 9" refX="7" refY="4.5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 9 4.5 0 9l2-4.5Z" fill="#dc4b23"/></marker>
+</defs>
+<path d="m139 246 225 9 87-46-226-10Z" fill="#ece9de"/>
+<path d="M17 52 461 185" stroke="#dc4b23" stroke-width="3.8" marker-end="url(#hot)"/>
+<g stroke="#233b93" stroke-width="2" marker-end="url(#blue)">
+ <path d="M342 149.4 77 228.8"/><path d="M296 135.6 64 205.1"/>
+ <path d="M250 121.8 51 181.4"/><path d="M204 108 38 157.7"/>
+</g>
+<use href="#plane" x="314" y="9"/><use href="#plane" x="268" y="6"/><use href="#plane" x="222" y="3"/><use href="#plane" x="176"/>
+<path d="m176 99.6 166 49.8" stroke="#e9532a" stroke-width="2" stroke-dasharray="4 4"/>
+<g fill="#dc4b23" stroke="#fff" stroke-width="1.6"><circle cx="204" cy="108" r="4.7"/><circle cx="250" cy="121.8" r="4.7"/><circle cx="296" cy="135.6" r="4.7"/><circle cx="342" cy="149.4" r="4.7"/></g>
+<g font-family="Arial, sans-serif" font-size="16" letter-spacing=".4"><text x="16" y="36" fill="#953512">Incoming light</text><text x="14" y="268" fill="#233b93">Reflections</text><text x="263" y="279" fill="#151c32">Transparent layers</text></g>
+<g stroke="#233b93" stroke-width="1.4"><path d="m57 235-1 13"/><path d="M321 261v-17m0 0-5 4m5-4 5 4"/></g>
+</svg>

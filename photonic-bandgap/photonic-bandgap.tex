@@ -1,0 +1,2160 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,headheight=15pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,graphicx}
+\usepackage{xcolor,fancyhdr,tikz,pgfplots,caption}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{124F5B}
+\definecolor{accent}{HTML}{A94C23}
+\definecolor{muted}{HTML}{465766}
+\usepackage[bookmarksnumbered=true,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Complete photonic bandgaps at arbitrarily small refractive-index contrast},pdfauthor={John Wyrwas},pdfsubject={Three-dimensional periodic Maxwell equations. DOI 10.5281/zenodo.25252695}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} COMPLETE PHOTONIC BANDGAPS}
+\fancyhead[R]{\small\color{muted}John Wyrwas}
+\fancyfoot[L]{\small\color{muted}Candidate solution\enspace $\cdot$ \enspace Not peer reviewed}
+\fancyfoot[R]{\color{ink}\thepage}
+\captionsetup{font=small,labelfont={bf,color=ink},margin=6pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cB}{\mathcal R}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\mom}{\mathsf D}
+\newcommand{\Curl}{\mathcal C}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt plus .6pt minus .6pt}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\bfseries\color{ink} MATHEMATICAL OPTICS\hfill NOT PEER REVIEWED\par}
+\vspace{5pt}\hrule height 0.9pt\vspace{12pt}
+\noindent{\fontsize{20.6}{24}\selectfont\bfseries\raggedright Complete photonic bandgaps at\\arbitrarily small refractive-index contrast\par}
+\vspace{5pt}
+\noindent{\large\color{ink} A candidate solution for the periodic Maxwell equations in three dimensions\par}
+\vspace{3pt}
+\noindent{\large\bfseries John Wyrwas}\hfill{\small\href{https://doi.org/10.5281/zenodo.25252695}{DOI 10.5281/zenodo.25252695}}\par
+\noindent{\small\begin{tabular}{@{}ll@{}}
+Project orchestration & John Wyrwas\\
+Science and mathematics & Astra 6.3 (OpenAI)\\
+AI critique (not peer review) & Claude Opus 5.5 (Anthropic)\\
+Revision, numerics and Lean & OpenAI Codex
+\end{tabular}}
+\par\smallskip
+\noindent\textbf{\color{ink}Abstract.}
+We ask whether two lossless, nonmagnetic dielectrics with arbitrarily
+similar refractive indices can exclude every propagating mode in a
+nonempty frequency interval. The proposed argument synthesizes a
+first-order differential term using a weak, oscillating electric tensor.
+A cutoff and an approximate inverse transfer a gap from a separable
+auxiliary problem to the Maxwell system for every Bloch phase.
+Successive layer replacements give two isotropic phases. We also derive
+a necessary lower bound on the cubic period in wavelengths. Order-five
+tests examine the synthesis, including a spatially varying coefficient.
+The full construction has not been computed or independently peer
+reviewed. No practical bandwidth or fabricable design is claimed.
+
+
+\section{The contrast question}\label{sec:intro}
+Use units with vacuum light speed one, relative permeability one and
+time dependence \(e^{-i\omega t_{\rm phys}}\). The two refractive indices may be
+normalized to \(1,\rho\), where \(\rho=1+\delta\). A \emph{complete gap}
+is an open interval of positive frequencies with no nonzero solution of
+\[
+ \nabla\times E=i\omega H,\qquad
+ \nabla\times H=-i\omega\varepsilon E
+\]
+for \emph{any} real Bloch phase on the period cell. The equations impose
+both divergence constraints at positive frequency. This definition includes
+both polarizations and the entire Brillouin zone. It permits evanescent
+fields. Write \(g_{\rm sup}(\delta)\) for the supremum of
+\(2(\omega_+-\omega_-)/(\omega_++\omega_-)\) over complete gaps
+\((\omega_-,\omega_+)\) of all periodic binary geometries at this ratio,
+with value zero if there are none.
+
+\begin{theorem}[Candidate claim]\label{thm:main}
+For every \(\rho>1\) there is a cubic-periodic, piecewise constant
+scalar permittivity taking precisely the values \(1,\rho^2\) with a
+complete gap. Both phases have positive volume and the cell has a
+finite polyhedral partition. For some \(c_{\rm gap}>0\)
+independent of \(\delta\),
+\[
+ c_{\rm gap}\min(1,\delta)^{176}
+ \le g_{\rm sup}(\delta)\le\frac{2\delta}{2+\delta}.
+\]
+\end{theorem}
+\noindent At \(\rho=1\), transverse plane waves exist at every positive
+frequency. The proposed infimum is therefore one, unattained.
+No cell size, band number, minimum feature size or minimum useful
+bandwidth is fixed in this statement.
+\newpage
+
+\subsection{What has to be synthesized}
+Write \(\Curl=\nabla\times\), and let \(Z\times\) act by cross product
+on the left. In the intermediate problem the desired electric operator
+at frequency one is
+\begin{equation}\label{eq:goal}
+ (\Curl+h^4 Z\times)^*(\Curl+h^4 Z\times)-I
+ =\Curl^2-I+h^4[\Curl,Z\times]-h^8(Z\times)^2 .
+\end{equation}
+The commutator differentiates the field and the coefficient. Merely
+adjusting a local permittivity in the leading homogenized equation
+does not produce this operator. Section~\ref{sec:synthesis} constructs
+the required correction by choosing the Fourier amplitudes of the
+electric tensor. Section~\ref{sec:coefficients} proves the positive
+weight result on which that choice depends.
+Section~\ref{sec:numerics} tests both constant and varying \(Z\).
+The gapped choice of \(Z\) varies in space. It is built in
+Section~\ref{sec:aux}. Sections~\ref{sec:binary} and~\ref{sec:conclusion}
+return to two ordinary dielectrics.
+
+\subsection{Earlier gap results and the scope of this question}
+Figotin and Kuchment~\cite{figotin} proved gaps for two-dimensional
+photonic crystals in a high-dielectric-constant regime. Filonov
+\cite{filonov} constructed periodic piecewise constant coefficients
+whose Maxwell spectrum has gaps. Filonov and Klopp
+\cite[Remark 0.1]{fk} describe the simplifying condition
+\(\varepsilon\mu=\text{constant}\) used there. For varying
+\(\varepsilon\) that condition requires varying \(\mu\). Here the
+permeability is fixed and the two electric indices are prescribed.
+
+Vorobets~\cite[Theorems 2.1, 2.3 and 2.4]{vorobets} studies a
+planar Maxwell problem, including smooth additively separable
+permittivities. The fixed-window statement for the scalar equation
+\(-\Delta E=\lambda\varepsilon E\) allows general positive continuous
+periodic planar \(\varepsilon\). For each bounded window there is a
+uniform neighborhood of one with no gap in that window. The permitted
+contrast depends on the window. This motivates a direct
+three-dimensional comparison in Proposition~\ref{prop:window}.
+The material limit and the limit of large periods in wavelength units
+must be distinguished.
+
+Ammari, Gao and Qiu~\cite{agq} use thin layers containing a gapped
+seed to produce infinitely many gaps for a single planar TE
+divergence-form operator. Section 1.3 of their preprint announces
+further work on full three-dimensional Maxwell equations. Their
+inductive question differs from producing one gap at an arbitrarily
+prescribed weak contrast. Here there are three finite replacements
+of an intermediate tensor for each chosen contrast.
+
+The possibility of gaps at arbitrarily small contrast was proposed
+for quasiperiodic structures by Maiwald et al.~\cite{mai19,mai22}.
+The journal article estimates a finite complete gap in two and three
+dimensions at arbitrarily small contrast. Its three-dimensional
+simulations report emission suppression of almost \(10\) dB at indices
+down to \(1.38\). Saha et al.~\cite{saha} found three-dimensional
+suppression limited to about \(10\) dB, nearly independent of contrast
+and below the model's prediction. Suppression in a finite sample
+does not establish spectral exclusion for all phases.
+
+Itin~\cite{itin} discusses the rod-connected diamond threshold near
+\(1.9\) and reports numerical large-cell periodic gaps near \(1.55\).
+The body-centered cubic example in Table S6a has an index ratio
+of \(1.547\) and a gap above band 136. That work distinguishes
+the numerical plane-wave evidence from a rigorous band-dependent
+necessary condition in Section S7. Our construction offers no
+competitive bandwidth at those ratios.
+
+There are close precedents for the scalar argument. Long periodic
+blocks with small total spectral length occur in Damanik, Fillman
+and Luki\'c~\cite{dfl} and for Dirac operators in Eichinger et
+al.~\cite{efgl}. Damanik, Fillman and Gorodetski~\cite{dfg} use sums
+of one-dimensional spectra for separable limit-periodic operators.
+For Maxwell systems, Cherednichenko and Evans~\cite{ce} prove
+higher-order quasistatic estimates. Ciattoni and Rizza~\cite{cr}
+relate first-order spatial dispersion to reciprocal bianisotropy.
+Here we use inverse synthesis at positive frequency to exclude
+modes uniformly in the Bloch phase.
+
+
+\clearpage\section{Prescribing the effective Maxwell operator}\label{sec:synthesis}
+
+Use fields on a cube of side \(L\ge1\) with boundary multipliers
+\(e^{i\theta_i}\) along the axes. Put \(\mom=-i\nabla\),
+\(p=(2\pi m+\theta)/L\) for \(m\in\Z^3\), and
+\[
+ L_0(\mom)=\Curl^2-I,\qquad
+ L_0(p)=(|p|^2-1)I-pp^{\mathsf T},\qquad
+ P(q)=qq^{\mathsf T}/|q|^2\quad(q\ne0).
+\]
+Use the ordinary \(L^2\) norm and Sobolev weights
+\(\langle p\rangle^s=(1+|p|^2)^{s/2}\).
+The domain of \(\Curl^2\) consists of \(L^2\) fields with the
+corresponding multiplier output in \(L^2\). The parameter \(h\)
+sets the fast period \(2\pi h\). We require \(L/(2\pi h)\in\mathbb N\).
+The letter \(t\) will control the size of the auxiliary field, and
+\(\delta\) denotes only the relative material contrast.
+Matrix estimates use the operator norm unless indicated otherwise.
+
+\begin{theorem}[Synthesis]\label{thm:synthesis}
+Fix \(N\ge5\). Let \(F_1,F_0\) be real formally self-adjoint periodic
+differential expressions of orders at most one and zero whose smooth
+coefficients have uniform bounds at every fixed derivative order.
+Set \(T=L_0(\mom)+h^4F_1+h^8F_0\).
+For sufficiently small \(h\) there is a smooth real symmetric positive
+electric tensor \(A_h\), the same for all phases, and maps
+\(\mathcal W_h\) preserving the phase, such that
+\begin{align}
+ \|A_h-I\|_\infty+\|\mathcal W_h-I\|_{2\to2}&\le K_N h,
+ \label{eq:synsize}\\
+ \|(\Curl^2-A_h)\mathcal W_h\psi-T\psi\|_2
+   &\le K_N h^{N+1}\|\psi\|_{H^N} .
+ \label{eq:synerr}
+\end{align}
+The second estimate holds on \(H^N\). The constant is independent
+of \(L,\theta,h\) under the stated uniform coefficient bounds.
+\end{theorem}
+
+The application uses \(N=90\), \(F_1=[\Curl,Z\times]\) and
+\(F_0=-(Z\times)^2\). Only terms through order \(N\) are matched,
+so at \(N=5\) the \(h^8\) term is part of the error. A central issue
+is that the estimate costs derivatives. We will apply it to regular
+test fields supplied by an inverse, never to an unknown Bloch mode.
+
+\subsection{Shifted rows and a bounded inverse}
+We give the construction for Theorem~\ref{thm:synthesis}. Choose finitely
+many nonzero integer \(q_j\), distinct up to sign. Call each pair
+\(\pm q_j\) a carrier pair. With \(C_j\) complex symmetric, set
+\begin{equation}\label{eq:actualtensor}
+ \begin{aligned}
+ A_h(x)&=I+\sum_{q\in\Z^3}e^{iq\cdot x/h}V_q(x,h),&
+ V_0(x,z)&=z^2 I,\\
+ V_{-q_j}(x,z)&=z\sqrt{w_j(x,z)/2}\,C_j,&
+ V_{q_j}(x,z)&=\overline{V_{-q_j}(x,z)},\\
+ w_j(x,z)&=\sum_{r=0}^{N-2}z^r w_{j,r}(x),&
+ w_{j,0}&>0\ \text{constant}.
+ \end{aligned}
+\end{equation}
+All other \(V_q\) vanish. Coefficients are periodic on the large
+cube. The weights will be real and positive for small real \(z\).
+The Taylor variable \(z\) varies only in the amplitudes and inverse
+symbols. For each construction freeze the given \(h,L,F_1,F_0\) and
+their dependence on other parameters while taking Taylor coefficients.
+Only \(z=h\) is used to assemble physical fields.
+
+Before reassembly, represent a field by rows \(f_q\) with sum
+\(\sum_q e^{iq\cdot x/h}f_q(x)\). Multiplication by \(A_h-I\) acts
+by the array \(\mathsf V_{qr}=V_{q-r}\), and the free operator acts
+on row \(q\) by \(L_0(\mom+q/h)\). We use the sum of the row \(H^s\)
+norms. Each block of \(\mathsf V\) has norm \(O_s(h)\) by the product
+rule and finite support. Index \(0\) denotes the central row and \(*\)
+the set of nonzero rows. This representation need not be unique.
+No step estimates a row norm by the norm of the reassembled field.
+
+Let \(0\le\chi\le1\) be real, smooth and even, equal to one on
+\(|\xi|\le1/4\) and zero on \(|\xi|\ge1/2\). Define for \(q\ne0\)
+\begin{equation}\label{eq:cutoff}
+ R_q(z,p)=\chi(zp)\frac{z^2 I-(q+zp)(q+zp)^{\mathsf T}}
+                              {|q+zp|^2-z^2}.
+\end{equation}
+Set it to zero off the support before evaluating the quotient. On
+the support \(|q+zp|\ge1/2\). The longitudinal multiplier is \(-\chi\)
+and the transverse multiplier is
+\(\chi z^2/(|q+zp|^2-z^2)\). For \(|z|\le1/4\) the norm is at most one,
+and
+\[
+ L_0(\mom+q/h)R_q(h,\mom)=\chi(h\mom).
+\]
+In particular no shifted free pole is inverted. The cutoff acts on
+the amplitude before modulation.
+
+Write \(R=\operatorname{diag}_{q\ne0}R_q\). At \(z=h\) define
+\[
+ u^{(1)}=R\mathsf V_{*0}\psi,\quad
+ u^{(a+1)}=R\mathsf V_{**}u^{(a)},\quad
+ u=\sum_{a=1}^N u^{(a)},\qquad
+ \mathcal W_h\psi=\psi+\sum_{q\ne0}e^{iq\cdot x/h}u_q .
+\]
+There are finitely many rows after each iteration, and
+\(\|u^{(a)}\|_{\ell^1(H^s)}\le (K_s h)^a\|\psi\|_{H^s}\) for
+\(0\le s\le N\). This gives \eqref{eq:synsize} once the weights
+are chosen. Also \(\mathcal W_h\psi\) is in the domain of \(\Curl^2\)
+for \(\psi\in H^N\), since the added amplitudes have bounded Fourier
+support at fixed \(h\).
+
+Telescoping gives the noncentral residual exactly as
+\[
+ (\chi(h\mom)-I)(\mathsf V_{*0}\psi+\mathsf V_{**}u)
+              -\chi(h\mom)\mathsf V_{**}u^{(N)} .
+\]
+Using \(\|(1-\chi(h\mom))f\|_2\le(4h)^N\|f\|_{H^N}\) on the first
+term and counting \(N+1\) factors of \(h\) in the second bounds
+their sum by \(O(h^{N+1})\|\psi\|_{H^N}\), even after reassembly.
+
+\subsection{The central row and its Taylor coefficients}
+The central expression before subtracting the target is
+\begin{equation}\label{eq:central}
+ S(z)= L_0(\mom)-z^2 I-
+ \mathsf V_{0*}\sum_{a=0}^{N-1}(R\mathsf V_{**})^a R\mathsf V_{*0}.
+\end{equation}
+All factors in the correction use \(z\). Reversal of each product
+shows self-adjointness on the row inner product, since
+\(\mathsf V_{qr}^*=\mathsf V_{rq}\) and \(R_q^*=R_q\).
+Conjugation exchanges phases and sends \(p,q\) to \(-p,-q\), leaving
+the expression real. These identities pass to Taylor coefficients
+on smooth functions. For example one can pair with a second smooth
+field and compare the Taylor series to any fixed finite order.
+No row orthogonality in physical space is being assumed.
+
+Put \(R_{q,m}=[z^m]R_q\). This polynomial in \(p\) has degree at
+most \(m\), with homogeneous degree-\(m\) part
+\(-[z^m]P(q+zp)\), since every other contribution uses an explicit
+\(z^2\) and \(\chi\) is constant near zero. The polynomials in the
+two-factor returns are
+\begin{equation}\label{eq:J}
+ J_d(q,C)(p)=[z^d]\,
+ \frac{C P(q+zp)\overline C+\overline C P(q-zp)C}{2}.
+\end{equation}
+They belong to the real space \(V_d\) of homogeneous degree-\(d\)
+matrix polynomials that are real symmetric for even \(d\) and purely
+imaginary skew-symmetric for odd \(d\). This is the principal-symbol
+symmetry of a real formally self-adjoint differential operator in
+\(\mom\) notation.
+
+\begin{lemma}[Order of dependence on the weights]\label{lem:order}
+Put \(\mathcal E(z)=S(z)-L_0(\mom)-z^4F_1-z^8F_0\).
+Write all derivatives on the right. For \(2\le n\le N\), the coefficient
+of \(z^n\) has degree at most \(n-2\) in \(\mom\).
+Let \(\mathcal E_{n,d}(x,p)\) be its homogeneous part of degree \(d\).
+At \(r=n-2-d\) one has
+\begin{equation}\label{eq:step}
+ \mathcal E_{n,d}
+  =\mathcal B_{n,d}(w_{j,s},\,s<r)
+   +\sum_j w_{j,r}(x)J_d(q_j,C_j)(p).
+\end{equation}
+The first term may depend on derivatives of the earlier weights.
+No derivative of a new weight appears. At \(r=0\) this first term
+equals \(-I\) for \(d=0\) and zero otherwise.
+\end{lemma}
+
+\begin{proof}
+Follow any term in the product in \eqref{eq:central}. It starts and
+ends at zero and all intermediate rows are nonzero. Write
+\(\mathsf V=z\mathsf U\). With \(\ell\ge2\) factors of \(\mathsf V\),
+let \(s_i\) be the Taylor orders chosen from \(\mathsf U\) and \(m_a\)
+the orders chosen from the \(\ell-1\) inverse multipliers. If \(m=\sum_a m_a\),
+then
+\[
+ n=\ell+\sum_i s_i+m,\qquad d\le m,\qquad
+ r=(\ell-2)+\sum_i s_i+(m-d).
+\]
+The difference \(m-d\) counts the degree lost to lower-degree inverse
+terms and derivatives on amplitudes. In particular, if \(b\)
+derivatives hit coefficients, \(m-d\ge b\). A central displacement
+has \(\mathsf U_{qq}=z I\), so also costs an extra order.
+The explicitly subtracted terms satisfy the asserted degree bound.
+
+The coefficient of order \(s\) of a square root uses only weights of
+indices at most \(s\). For \(s>0\) its dependence on \(w_{j,s}\) is
+linear with multiplier \(1/(2\sqrt{w_{j,0}})\) for \(\sqrt{w_j}\).
+This follows by squaring the series, and differentiation in \(x\)
+cannot increase the available indices. Thus a term using \(w_{j,r}\)
+requires some \(s_i\ge r\). The equality for \(r\) forces
+\(\ell=2,\ \sum_i s_i=r,\ m=d\). This includes \(r=0\). There is
+one intermediate row \(q=\pm q_j\), only the homogeneous top of
+\(R_{q,d}\) survives, and every derivative acts on the test field.
+The minus signs in \eqref{eq:central} and in the top of \(R_{q,d}\)
+cancel. The product of the two scalar amplitudes is exactly
+\(w_j(x,z)/2\) for either choice of sign. Summing the two signs gives
+\eqref{eq:step}, including the case of the initial square roots.
+All other products use only earlier weights. The two explicit target
+terms have \(r\ge1\), giving the last assertion.
+\end{proof}
+
+
+\paragraph{A differentiated amplitude and the first four steps.}
+Write \(J_1(q_j,C_j)(p)=\sum_i M_i p_i\). For this pair, the
+first-degree part of the inverse in a two-factor return gives, with
+the outside \(z^3\) removed,
+\[
+ \sqrt{w_j}\,J_1(q_j,C_j)(\mom)(\sqrt{w_j}\,\psi)
+ =w_j\sum_i M_i\mom_i\psi+
+       \tfrac12\sum_i M_i(\mom_i w_j)\psi .
+\]
+Consequently \(w_{j,1}\) supplies a degree-one term at power four,
+whereas its derivative enters the same power at degree zero. The
+latter is handled one step later. For instance, with \(q=e_3\),
+\(p=p_1 e_1\), \(C=e_3e_3^{\mathsf T}+i e_1e_1^{\mathsf T}\), the
+coefficient \(M_1=i(e_1e_3^{\mathsf T}-e_3e_1^{\mathsf T})\).
+The \((1,3)\) component of the derivative term is
+\(\partial_1 w_j/2\). Dropping it would spoil the formal adjoint.
+
+Here is the entire schedule at \(N=5\). Each pair \((n,d)\) refers
+to the power of \(z\) and the number of derivatives on the field.
+The counts use six independent entries in even degree and three in
+odd degree for each monomial.
+\begin{center}
+\begin{tabular}{clrl}
+\toprule
+Step \(r\)& Matched \((n,d)\) & Entries & New data\\
+\midrule
+0 & \((2,0),(3,1),(4,2),(5,3)\) &81 & positive constants\\
+1 & \((3,0),(4,1),(5,2)\) &51 & \(w_{j,1}\)\\
+2 & \((4,0),(5,1)\) &15 & \(w_{j,2}\)\\
+3 & \((5,0)\) &6 & \(w_{j,3}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \eqref{eq:goal}, the degree-one target at \((4,1)\) is
+\(i(Zp^{\mathsf T}-pZ^{\mathsf T})\). The degree-zero target at \((4,0)\) sends \(v\) to
+\(\sum_i e_i\times((\partial_i Z)\times v)\).
+Both terms enter the residual before the indicated step.
+
+\subsection{Solving every step and bounding the error}
+Apply Lemma~\ref{lem:cone} below through degree \(D=N-2\).
+It supplies the positive \(w_{j,0}\) for step zero and one real
+linear right inverse for the full column map. At step \(r>0\)
+temporarily set all unchosen weights to zero. For each
+\(0\le d\le N-2-r\) the coefficient at \(n=2+r+d\) has no terms
+of higher degree, since they have smaller step index. Its degree-\(d\)
+term is therefore a principal symbol. Taking the adjoint conjugate
+transposes that symbol, and reality conjugates it with sign
+\((-1)^d\). Thus the residual belongs to \(V_d\), even though individual
+lower-degree terms at an earlier step need not have done so.
+
+Apply the fixed right inverse pointwise to the negative of these
+residuals, padding unused degrees by zero. Lemma~\ref{lem:order}
+matches all requested degrees at once and preserves every earlier
+step. The finite operations involve smooth functions, derivatives
+and division only by positive leading square roots and fixed
+constants. Each prescribed derivative order is uniformly bounded
+by finitely many bounds on the data. This gives positive weights
+for sufficiently small \(h\), and \eqref{eq:actualtensor} then gives
+a real positive symmetric tensor by \eqref{eq:synsize}.
+
+For clarity, the central calculation is an estimate on actual
+operators. For each fixed \(p\), \eqref{eq:cutoff} is smooth in \(z\)
+with \(\|\partial_z^a R_q(z,p)\|\le C_a\langle p\rangle^a\) on
+\(|z|\le1/4\) for the finitely many relevant \(q\). Its dependence
+on \(zp\) is cut off away from every singularity. On a fixed input
+Fourier dominated convergence justifies differentiation from \(H^s\)
+to \(H^{s-a}\), \(a\le s\). After extracting \(z^\ell\) from a product
+with \(2\le\ell\le N\) factors of \(\mathsf V\), expand the remaining
+product through \(N-\ell\). Taylor's integral remainder uses at most
+\(N+1-\ell\) derivatives on this Sobolev scale. To see the product estimate directly, write
+\(j=N+1-\ell\). Expand the first factor to order \(j-1\) and multiply
+its remainder by the bounded suffix. Pair each retained coefficient
+of order \(i<j\) with the suffix remainder starting at \(j-i\).
+Induction on the number of factors bounds the resulting remainder by
+\(O(h^j)\) from \(H^s\) to \(H^{s-j}\) for \(j\le s\le N\).
+Indeed the losses of derivatives add to \(j\).
+The term with \(\ell=N+1\) is bounded
+directly. All retained coefficients cancel. The central and noncentral
+estimates together prove \eqref{eq:synerr} and Theorem~\ref{thm:synthesis}.
+\hfill\(\square\)
+
+\subsection{From smooth test fields to every physical mode}\label{sec:inverse}
+Take \(N=90\), \(t^{1/4}/2\le h\le2t^{1/4}\), and let \(\Pi\)
+project onto \(|p|\le2\). Suppose \(TX=\Pi\) with
+\(\|X\|_{2\to H^{90}}\le K_X t^{-22}\), as proved in
+Proposition~\ref{prop:aux} below. Let \(Y\) be \(L_0(p)^{-1}\) on
+\(|p|>2\) and zero otherwise. Its norm is at most one, including
+the longitudinal part. Also \(\Curl^2 Y=I-\Pi+Y\).
+For \(B_h=\Curl^2-A_h\) set
+\[
+ \mathcal R_h=\mathcal W_h X+Y,\qquad
+ B_h\mathcal R_h-I=(B_h\mathcal W_h-T)X-(A_h-I)Y .
+\]
+This map takes arbitrary \(L^2\) data into the domain of \(B_h\).
+The error has norm \(O(h^{91}t^{-22}+h)=O(t^{3/4}+t^{1/4})\).
+The Neumann series therefore gives the bounded right inverse
+\(\mathcal R_h(B_h\mathcal R_h)^{-1}\) for small \(t\).
+Self-adjointness of \(B_h\) as a bounded symmetric perturbation of
+\(\Curl^2\) implies that surjectivity gives injectivity. Hence
+\(\|B_h^{-1}\|_{2\to2}=O(t^{-22})\) uniformly in the phase.
+
+For \(u\) in the domain, the triangle inequality gives
+\[
+ \|(\Curl^2-\omega^2 A_h)u\|_2
+ \ge \left(\|B_h^{-1}\|^{-1}-|\omega^2-1|\|A_h\|_\infty\right)\|u\|_2 .
+\]
+This excludes even approximate modes throughout a positive interval
+about one. Section~\ref{sec:conclusion} tracks the gap width.
+In particular Fourier
+components that lie outside the amplitude cutoff are covered by the
+inverse argument.
+
+
+
+\clearpage
+\section{Positive weights for the longitudinal projection}\label{sec:coefficients}
+
+The wavevectors in this construction have \emph{variable lengths}.
+Varying the direction suffices for spanning at any one degree.
+Varying the length lets us separate different degrees while retaining
+positive weights. In fact, on a single sphere even the cancellations at
+degrees two, four and six are incompatible with positive normalization.
+
+Use \(P,J_d,V_d\) as in Section~\ref{sec:synthesis}. For \(C=A+iB\)
+with \(A,B\) real symmetric and \(X_d=[z^d]P(q+zp)\),
+\eqref{eq:J} gives \(AX_dA+BX_dB\) at even degrees and
+\(i(BX_dA-AX_dB)\) at odd degrees. For a degree bound \(D\) put
+\[
+ V=\bigoplus_{d=0}^D V_d,\qquad
+ J(q,C)=(J_d(q,C))_{d=0}^D,\qquad E=(I,0,\ldots,0)\in V.
+\]
+
+\begin{lemma}[Positive weights]\label{lem:cone}
+For every integer \(D\ge0\) there exist finitely many nonzero
+\(q_j\in\mathbb Z^3\) distinct up to sign, complex symmetric
+matrices \(C_j\) and real weights \(w_j>0\) such that
+\[
+ \sum_j w_j J(q_j,C_j)=E,\qquad
+ \operatorname{span}_{\mathbb R}\{J(q_j,C_j)\}_j=V.
+\]
+On a neighborhood of \(E\) the weights can be chosen as strictly positive
+affine functions of the target, keeping the same \(q_j,C_j\).
+Several pairs may have the same length.
+\end{lemma}
+
+\subsection{Spanning at a single degree}
+
+\begin{proof}[Proof of Lemma~\ref{lem:cone}]
+We first allow arbitrary nonzero real wavevectors. The entries of
+\(P-I/3\) on the unit sphere are spherical harmonics of degree two,
+since \(xx^{\mathsf T}-|x|^2 I/3\) is harmonic entrywise. Applying the
+polar-coordinate Laplacian gives, for even \(m\ge0\),
+\begin{equation}\label{eq:cone-delta}
+ \Delta^{m/2}(P-I/3)=c_m |x|^{-m}(P-I/3),\qquad
+ c_m=\prod_{j=0}^{m/2-1}\big(2j(2j-1)-6\big)\ne0.
+\end{equation}
+Indeed the radial power \(|x|^{-2j}\) contributes \(2j(2j-1)\) and the
+angular Laplacian contributes \(-6\). We use \(c_0=1\).
+
+Fix nonzero real \(v,w\), and set
+\[
+ u(x)=x\cdot x,\qquad g(x)=(v\cdot x)(w\cdot x),\qquad
+ f(x)=v^{\mathsf T}P(x)w=g(x)/u(x).
+\]
+The scalar polynomials \([z^d]f(q+zp)\), for \(|q|=1\), span all
+homogeneous polynomials of degree \(d\). Otherwise pairing with a
+nonzero dual polynomial \(H\) by \(H(\partial_p)\) would give
+\(H(\partial)f(q)=0\) on the sphere, hence everywhere off the origin by
+homogeneity. Factor \(H=u^k H_0\) with \(u\nmid H_0\) and write
+\(e=\deg H_0\). By \eqref{eq:cone-delta},
+\(\Delta^k f=c_{2k}g/u^{k+1}\) up to terms with denominator dividing
+\(u^k\). Applying \(H_0(\partial)\) gives the polynomial congruence
+\[
+ u^{k+1+e}H(\partial)f
+ \equiv c_{2k}(-2)^e\frac{(k+e)!}{k!}\,g H_0\pmod u .
+\]
+Only the terms in which every derivative differentiates the denominator
+attain the highest denominator power. The positive definite quadratic
+\(u\) is irreducible over the reals and hence prime. It divides neither
+\(g\) nor \(H_0\), contradicting the asserted vanishing.
+
+For even \(d\), take \(C=vv^{\mathsf T}\). This gives the scalar
+polynomial with \(w=v\) times \(vv^{\mathsf T}\). For odd \(d\), take
+\(C=vv^{\mathsf T}+iww^{\mathsf T}\) with \(v,w\) independent. The matrix
+factor is then \(i(wv^{\mathsf T}-vw^{\mathsf T})\).
+Varying the vectors proves spanning in \(V_d\) in both cases.
+
+\subsection{Excluding a separating functional in positive degree}
+
+In odd degree conjugating \(C\) changes the sign, so no nonzero linear
+functional can be nonnegative on all the columns at that degree.
+For even \(d=m+2\ge2\), restrict to real \(C=A\). A nonzero functional
+nonnegative on these columns would be positive on at least one of them
+by spanning. Average it over rotations acting by
+\(F(p)\mapsto R F(R^{\mathsf T}p)R^{\mathsf T}\). Rotations preserve
+the family of columns. By continuity near the identity the average is
+still positive on the chosen column.
+
+Under the pairing by differentiation and matrix trace, an invariant
+functional corresponds to an invariant dual polynomial. At a unit
+vector the latter must commute with every rotation fixing the vector.
+By symmetry and homogeneity it is a linear combination of
+\(|p|^d I\) and \(|p|^{d-2}pp^{\mathsf T}\). Thus on the columns the
+averaged functional is a linear combination of the two contractions
+\[
+ L_1=\Delta^{d/2}\operatorname{tr}(APA),\qquad
+ L_2=\Delta^{m/2}\sum_{i,j=1}^3\partial_i\partial_j(APA)_{ij},
+\]
+where derivatives act in \(x\) and are evaluated at \(x=q\).
+At \(q=e_3\), write \(g=A_{33}\), \(s=\operatorname{tr}(A^2)\),
+\(\kappa=\operatorname{tr}A\), and \(\xi=|Ae_3|^2\).
+Then
+\begin{equation}\label{eq:cone-contract}
+\begin{aligned}
+ L_1/c_m&=\big(m(m-1)-6\big)(\xi-s/3),\\
+ L_2/c_m&=(1+m/3)s+\kappa^2-(m+2)(3+m/3)\xi\\
+         &\quad{}-2(m+2)\kappa g+(m+2)(m+4)g^2.
+\end{aligned}
+\end{equation}
+The first identity follows directly from \eqref{eq:cone-delta}.
+The second uses the double divergence of
+\[
+ (Ax)(Ax)^{\mathsf T}|x|^{-m-2}-A^2 |x|^{-m}/3.
+\]
+When both derivatives hit the quadratic numerator the contribution is
+\(s+\kappa^2\). The mixed terms give \(-2(m+2)(\xi+\kappa g)\).
+The Hessian of \(|x|^{-m-2}\) contributes
+\(-(m+2)\xi+(m+2)(m+4)g^2\), and the term containing \(A^2\) contributes
+\(ms/3-m(m+2)\xi/3\).
+
+The following choices have \(\xi=s/3\), so \(L_1=0\).
+\[
+ \begin{array}{c|c|c}
+ A & (s,\kappa,g,\xi) & L_2/c_m \\ \hline
+ \operatorname{diag}(-1,-1,1)&(3,-1,1,1)&(2m^2+16m+30)/3 \\
+ e_1 e_1^{\mathsf T}+e_1 e_3^{\mathsf T}+e_3 e_1^{\mathsf T}
+ &(3,1,0,1)&-(m^2+8m+6)/3
+ \end{array}
+\]
+The opposite signs force the coefficient of \(L_2\) to vanish.
+Taking \(A=e_3e_3^{\mathsf T}\) and \(A=e_1e_1^{\mathsf T}\) gives
+opposite signs for \(L_1\) since \(m(m-1)-6\ne0\) for even \(m\ge0\).
+The average therefore vanishes, a contradiction.
+
+\subsection{Simultaneous orders and integer wavevectors}
+
+Let \(\pi\) project degree zero onto its traceless part and retain all
+positive degrees. If a nonzero functional on \(\pi V\) were nonnegative
+on all \(\pi J(q,C)\), let \(d\) be its highest nonzero degree.
+Since \(J_j(rq,C)=r^{-j}J_j(q,C)\) for \(r>0\), multiplying the
+inequality by \(r^d\) and sending \(r\downarrow0\) leaves a nonnegative
+functional on degree \(d\) alone. We have just excluded \(d>0\).
+At degree zero, \(J_0=APA+BPB\) is positive semidefinite, and every
+\(vv^{\mathsf T}\) occurs by taking \(q=v\ne0\) and
+\(A=vv^{\mathsf T}/|v|\), \(B=0\).
+A traceless symmetric dual matrix nonnegative on every such matrix is
+positive semidefinite and hence zero.
+
+Every unit functional is therefore strictly negative on some projected
+column. Compactness of the dual unit sphere gives a finite set of
+columns witnessing this for all unit functionals. By separation, the
+convex hull of their projections contains zero in its interior. Include
+a column with positive degree-zero trace. For sufficiently small
+\(\varepsilon>0\) the hull contains \(-\varepsilon\sum_j\pi J(q_j,C_j)\).
+Add \(\varepsilon\) to each coefficient of a
+convex representation of that point. The resulting strictly positive
+combination vanishes after projection, and before projection equals
+\(a E\) with \(a>0\) by the trace condition. Dividing by \(a\) gives
+the normalization. The original columns span \(V\) since their
+projections span \(\pi V\) and they generate \(\ker\pi=\mathbb R E\).
+
+Choose an invertible set of columns. Under small perturbations of all
+the vectors \(q_j\), keep the other weights fixed and solve on that
+set for the exact target \(E\). Invertibility and strict positivity
+persist by continuity. We can approximate both the vectors and the
+independent real and imaginary matrix entries by rationals, avoiding
+\(q_j=0\) and \(q_j=\pm q_i\) for \(i\ne j\). These forbidden sets
+are a finite union of proper linear subspaces. Equal lengths need
+not be excluded. The free weights can likewise be approximated by
+rationals before solving the remaining invertible system exactly.
+Clearing denominators simultaneously rescales each degree by a common
+nonzero factor and fixes \(E\). This preserves both conclusions.
+Finally, if \(M\) is the resulting column map and \(R\) a real right
+inverse, then \(w+R(Y-E)\) is strictly positive for \(Y\) near \(E\)
+and maps to \(Y\). These choices can be found in principle by
+enumerating finite rational lists in order of increasing encoding
+length. Positivity, normalization and full rank are exact rational
+tests, and the argument above ensures termination. The procedure
+offers no practical complexity bound.
+\end{proof}
+
+\subsection{Necessary lengths and number of pairs}\label{sec:cone-lengths}
+
+\paragraph{Positive cancellation on one sphere.}
+Write \(q_j=R_j u_j\) with \(|u_j|=1\).
+For \(d=2k\ge2\), the second contraction on \(J_d(q_j,C_j)\), divided
+by \(c_{2k-2}\), equals \(R_j^{-2k}p_j(k)\). By \eqref{eq:cone-contract},
+\(p_j\) is a polynomial of degree at most two. It is obtained by rotating
+\(u_j\) to \(e_3\), substituting \(m=2k-2\), and adding the contributions
+of \(A_j\) and \(B_j\). Its extrapolated value at zero is
+\[
+ p_j(0)=\tfrac13\operatorname{tr}(A_j^2+B_j^2)
+       +(\operatorname{tr} A_j)^2+(\operatorname{tr} B_j)^2.
+\]
+This is strictly positive for \(C_j\ne0\). If the radii were equal,
+cancellation at degrees \(2,4,6\) would force \(\sum_j w_j p_j(k)\) to
+vanish at \(k=1,2,3\), hence identically. Its value at zero rules this
+out for positive weights and a nonzero normalization.
+
+\paragraph{Full spanning through degree 88.}
+For each \(1\le k\le44\) apply the first contraction divided by
+\(c_{2k}\) to degree \(2k\). The value on column \(j\) is
+\[
+ R_j^{-2k}\left(\|C_j u_j\|^2-\tfrac13\|C_j\|_F^2\right),
+\]
+where \(\|\cdot\|_F\) is the Frobenius norm.
+These 44 nonzero functionals are independent since they act on
+different degrees. On spanning columns their array must have rank 44,
+whereas columns of the array at each fixed radius are proportional.
+Thus at least 44 distinct lengths are necessary.
+With one real weight per opposite pair, full spanning at
+\(D=90-2=88\) also requires at least
+\[
+ \dim V=\sum_{d=0}^{88}\binom{d+2}{2}
+ \begin{cases}
+ 6 & d\text{ even},\\
+ 3 & d\text{ odd}
+ \end{cases}
+ =549{,}720
+\]
+pairs. These lower bounds apply to this full coefficient matching
+procedure. They impose no such requirement on general dielectric
+designs.
+
+At \(D=6\) even the span of all possible columns on one sphere has
+dimension exactly 366 out of 402. Appendix~\ref{sec:rank} derives
+this rank. The construction requires several radii. Carriers may
+share a radius.
+\clearpage\section{Testing the synthesized tensor at order five}\label{sec:numerics}
+
+We test the central mechanism of Section~\ref{sec:synthesis} before
+introducing the slow profile or the binary layers. A constant
+\(Z=(0.3,-0.4,0.5)^{\mathsf T}\) gives an unambiguous matrix target at
+any momentum \(p\). The absence of slow derivatives also allows an
+independent check by direct lattice convolution. Section~\ref{sec:variable} evaluates a nonconstant tensor at finite
+\(h\) with a control that ignores slow derivatives during the fit.
+
+\subsection{Constructing a real electric tensor}
+Take one representative of each pair in
+\(\{-3,\ldots,3\}^3\setminus\{0\}\), using the sign whose first nonzero
+coordinate is positive. There are 171 pairs on 18 radii. Draw real and
+imaginary parts of a matrix independently from standard normal variables,
+add its transpose, and divide by the Frobenius norm. The archived
+calculation uses NumPy's default generator with seed 1713. The
+\(81\times171\) real monomial matrix of the \(J_d\), \(0\le d\le3\),
+has numerical rank 81 and singular-value ratio 206.32.
+Maximize the smallest weight subject to the step-zero equations
+and nonnegativity. A least-squares residual correction leaves
+\[
+ \min_j w_{j,0}=0.004585,\quad
+ \max_j w_{j,0}=0.47885,\quad
+ \min_j w_{j,0}/\operatorname{mean}_j w_{j,0}=0.08686
+\]
+to the precision shown. This margin is specific to the chosen
+normalization and list of columns.
+
+At each later step solve the corresponding subsystem of
+\eqref{eq:step}, minimizing \(\sum_j (w_{j,r}/w_{j,0})^2\).
+The maxima of the absolute relative coefficients are \(43.13,6.885,22.36\)
+at steps \(1,2,3\), respectively. In particular the weights remain
+positive throughout \(0\le h\le0.02\) by the triangle inequality.
+With \(y=x/h\) the actual permittivity used in the calculation is
+\begin{equation}\label{eq:n5tensor}
+ A_h(y)=(1+h^2)I+\sqrt2 h\sum_j\sqrt{w_j(h)}
+ \big(\operatorname{Re}C_j\cos(q_j\cdot y)
+       +\operatorname{Im}C_j\sin(q_j\cdot y)\big).
+\end{equation}
+All entries of \(q_j,C_j,w_{j,r}\) and the probes are in
+\texttt{medium.npz}. We evaluate the square roots themselves.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.92\textwidth,height=4.7cm,axis lines=left,
+ xlabel={Position \(y_1/(2\pi)\) in one fast period},
+ ylabel={Entries of \(A_h-I\)},xmin=0,xmax=1,
+ xtick={0,0.25,0.5,0.75,1},yticklabel style={font=\footnotesize},
+ tick label style={font=\footnotesize},label style={font=\small},
+ ymajorgrids,grid style={black!12},scaled y ticks=false,
+ legend columns=3,legend style={draw=none,font=\footnotesize,at={(.5,1.02)},anchor=south}]
+\addplot[ink,thick,no marks] coordinates {
+(0.00,-0.0149173)(0.01,-0.0144849)(0.02,-0.0138609)(0.03,-0.0130871)(0.04,-0.0122080)(0.05,-0.0112688)
+(0.06,-0.0103146)(0.07,-0.0093888)(0.08,-0.0085321)(0.09,-0.0077815)(0.10,-0.0071693)(0.11,-0.0067223)
+(0.12,-0.0064614)(0.13,-0.0064012)(0.14,-0.0065498)(0.15,-0.0069091)(0.16,-0.0074747)(0.17,-0.0082364)
+(0.18,-0.0091791)(0.19,-0.0102831)(0.20,-0.0115252)(0.21,-0.0128794)(0.22,-0.0143179)(0.23,-0.0158120)
+(0.24,-0.0173331)(0.25,-0.0188532)(0.26,-0.0203460)(0.27,-0.0217872)(0.28,-0.0231554)(0.29,-0.0244320)
+(0.30,-0.0256018)(0.31,-0.0266528)(0.32,-0.0275763)(0.33,-0.0283664)(0.34,-0.0290202)(0.35,-0.0295368)
+(0.36,-0.0299172)(0.37,-0.0301635)(0.38,-0.0302786)(0.39,-0.0302655)(0.40,-0.0301269)(0.41,-0.0298645)
+(0.42,-0.0294789)(0.43,-0.0289695)(0.44,-0.0283337)(0.45,-0.0275678)(0.46,-0.0266664)(0.47,-0.0256229)
+(0.48,-0.0244301)(0.49,-0.0230803)(0.50,-0.0215660)(0.51,-0.0198807)(0.52,-0.0180194)(0.53,-0.0159792)
+(0.54,-0.0137603)(0.55,-0.0113661)(0.56,-0.0088042)(0.57,-0.0060866)(0.58,-0.0032300)(0.59,-0.0002562)
+(0.60,0.0028086)(0.61,0.0059331)(0.62,0.0090820)(0.63,0.0122160)(0.64,0.0152929)(0.65,0.0182683)
+(0.66,0.0210966)(0.67,0.0237320)(0.68,0.0261298)(0.69,0.0282473)(0.70,0.0300454)(0.71,0.0314892)
+(0.72,0.0325497)(0.73,0.0332040)(0.74,0.0334368)(0.75,0.0332403)(0.76,0.0326154)(0.77,0.0315713)
+(0.78,0.0301255)(0.79,0.0283040)(0.80,0.0261405)(0.81,0.0236753)(0.82,0.0209554)(0.83,0.0180323)
+(0.84,0.0149616)(0.85,0.0118012)(0.86,0.0086100)(0.87,0.0054466)(0.88,0.0023675)(0.89,-0.0005738)
+(0.90,-0.0033285)(0.91,-0.0058537)(0.92,-0.0081129)(0.93,-0.0100775)(0.94,-0.0117267)(0.95,-0.0130486)
+(0.96,-0.0140397)(0.97,-0.0147051)(0.98,-0.0150581)(0.99,-0.0151196)(1.00,-0.0149173)};
+\addlegendentry{\(A_{11}-1\)}
+\addplot[accent,dashed,thick,no marks] coordinates {
+(0.00,0.0145343)(0.01,0.0131428)(0.02,0.0119075)(0.03,0.0108806)(0.04,0.0101030)(0.05,0.0096015)
+(0.06,0.0093888)(0.07,0.0094626)(0.08,0.0098057)(0.09,0.0103870)(0.10,0.0111625)(0.11,0.0120772)
+(0.12,0.0130674)(0.13,0.0140630)(0.14,0.0149906)(0.15,0.0157763)(0.16,0.0163488)(0.17,0.0166425)
+(0.18,0.0165998)(0.19,0.0161742)(0.20,0.0153322)(0.21,0.0140549)(0.22,0.0123389)(0.23,0.0101975)
+(0.24,0.0076600)(0.25,0.0047715)(0.26,0.0015917)(0.27,-0.0018074)(0.28,-0.0053429)(0.29,-0.0089245)
+(0.30,-0.0124569)(0.31,-0.0158433)(0.32,-0.0189885)(0.33,-0.0218024)(0.34,-0.0242030)(0.35,-0.0261194)
+(0.36,-0.0274944)(0.37,-0.0282866)(0.38,-0.0284720)(0.39,-0.0280450)(0.40,-0.0270190)(0.41,-0.0254261)
+(0.42,-0.0233161)(0.43,-0.0207553)(0.44,-0.0178240)(0.45,-0.0146148)(0.46,-0.0112287)(0.47,-0.0077725)
+(0.48,-0.0043551)(0.49,-0.0010840)(0.50,0.0019384)(0.51,0.0046179)(0.52,0.0068717)(0.53,0.0086315)
+(0.54,0.0098450)(0.55,0.0104784)(0.56,0.0105168)(0.57,0.0099655)(0.58,0.0088491)(0.59,0.0072109)
+(0.60,0.0051115)(0.61,0.0026269)(0.62,-0.0001545)(0.63,-0.0031344)(0.64,-0.0062079)(0.65,-0.0092675)
+(0.66,-0.0122060)(0.67,-0.0149202)(0.68,-0.0173148)(0.69,-0.0193046)(0.70,-0.0208180)(0.71,-0.0217989)
+(0.72,-0.0222084)(0.73,-0.0220263)(0.74,-0.0212509)(0.75,-0.0198996)(0.76,-0.0180078)(0.77,-0.0156273)
+(0.78,-0.0128247)(0.79,-0.0096789)(0.80,-0.0062783)(0.81,-0.0027177)(0.82,0.0009050)(0.83,0.0044922)
+(0.84,0.0079497)(0.85,0.0111900)(0.86,0.0141349)(0.87,0.0167183)(0.88,0.0188879)(0.89,0.0206069)
+(0.90,0.0218548)(0.91,0.0226278)(0.92,0.0229385)(0.93,0.0228148)(0.94,0.0222990)(0.95,0.0214451)
+(0.96,0.0203173)(0.97,0.0189866)(0.98,0.0175285)(0.99,0.0160195)(1.00,0.0145343)};
+\addlegendentry{\(A_{13}\)}
+\addplot[muted,dashdotted,thick,no marks] coordinates {
+(0.00,-0.0322090)(0.01,-0.0297516)(0.02,-0.0274091)(0.03,-0.0252743)(0.04,-0.0234256)(0.05,-0.0219240)
+(0.06,-0.0208116)(0.07,-0.0201098)(0.08,-0.0198192)(0.09,-0.0199198)(0.10,-0.0203722)(0.11,-0.0211197)
+(0.12,-0.0220903)(0.13,-0.0232003)(0.14,-0.0243575)(0.15,-0.0254653)(0.16,-0.0264266)(0.17,-0.0271476)
+(0.18,-0.0275424)(0.19,-0.0275357)(0.20,-0.0270667)(0.21,-0.0260916)(0.22,-0.0245855)(0.23,-0.0225436)
+(0.24,-0.0199823)(0.25,-0.0169382)(0.26,-0.0134678)(0.27,-0.0096453)(0.28,-0.0055602)(0.29,-0.0013141)
+(0.30,0.0029823)(0.31,0.0072138)(0.32,0.0112645)(0.33,0.0150220)(0.34,0.0183817)(0.35,0.0212506)
+(0.36,0.0235508)(0.37,0.0252226)(0.38,0.0262267)(0.39,0.0265463)(0.40,0.0261877)(0.41,0.0251801)
+(0.42,0.0235757)(0.43,0.0214473)(0.44,0.0188864)(0.45,0.0160000)(0.46,0.0129075)(0.47,0.0097358)
+(0.48,0.0066159)(0.49,0.0036773)(0.50,0.0010446)(0.51,-0.0011680)(0.52,-0.0028601)(0.53,-0.0039490)
+(0.54,-0.0043728)(0.55,-0.0040930)(0.56,-0.0030957)(0.57,-0.0013927)(0.58,0.0009786)(0.59,0.0039564)
+(0.60,0.0074559)(0.61,0.0113722)(0.62,0.0155834)(0.63,0.0199547)(0.64,0.0243424)(0.65,0.0285991)
+(0.66,0.0325779)(0.67,0.0361375)(0.68,0.0391472)(0.69,0.0414904)(0.70,0.0430694)(0.71,0.0438080)
+(0.72,0.0436541)(0.73,0.0425820)(0.74,0.0405924)(0.75,0.0377131)(0.76,0.0339979)(0.77,0.0295250)
+(0.78,0.0243939)(0.79,0.0187230)(0.80,0.0126453)(0.81,0.0063041)(0.82,-0.0001514)(0.83,-0.0065709)
+(0.84,-0.0128079)(0.85,-0.0187238)(0.86,-0.0241928)(0.87,-0.0291051)(0.88,-0.0333706)(0.89,-0.0369207)
+(0.90,-0.0397109)(0.91,-0.0417209)(0.92,-0.0429551)(0.93,-0.0434416)(0.94,-0.0432306)(0.95,-0.0423922)
+(0.96,-0.0410133)(0.97,-0.0391940)(0.98,-0.0370437)(0.99,-0.0346769)(1.00,-0.0322090)};
+\addlegendentry{\(A_{33}-1\)}
+
+\end{axis}
+\end{tikzpicture}
+\caption{Three entries of the order-five tensor on \(y_2=y_3=0\) at
+\(h=0.02\). The off-diagonal entry is part of the electric tensor.
+All entries are real.}
+\label{fig:tensor}
+\end{figure}
+
+\subsection{How often did a random draw work?}\label{sec:seeds}
+Seed 1713 was a favorable draw. The initial search record is
+incomplete, so we cannot estimate a success rate from that search.
+We ran a retrospective sweep with the same 171 wavevectors,
+normalization and rule for forming the monomial matrix.
+For each seed the linear program maximizes \(\min_j w_{j,0}\). The
+reported margin is the minimum divided by the mean after residual
+correction. This ratio was not the objective of the optimization.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Initial weight feasibility. Margins refer only to successful
+draws. The first row is a subset of the second. There are 440 distinct
+seeds, including the original example.}\label{tab:seeds}
+\begin{tabular}{@{}lrrcrrr@{}}
+\toprule
+Seeds & Positive & Infeasible & Success & Minimum & Median & Maximum\\
+\midrule
+0--39 &25&15&62.50\%&0.000598&0.04352&0.13863\\
+0--399&213&187&53.25\%&0.000238&0.04007&0.13863\\
+1700--1739&22&18&55.00\%&0.002542&0.04411&0.10658\\
+\bottomrule
+\end{tabular}
+\end{table}
+All 440 matrices have numerical rank 81. The singular-value ratio
+ranges from 168.74 to 251.49. Full row rank alone does not ensure
+positive weights. Seed 1713 has the second highest successful margin
+in its block. It exceeds 191 of the 213 successful margins in seeds
+0--399. These frequencies describe this generator and these lists of
+seeds. They give no extrapolation to \(N=90\).
+
+\paragraph{Checking the feasibility classification.}
+The script \texttt{seeds.py} treats the normalized binary64 entries of
+each \(C_j\) as exact dyadic rationals and rebuilds the column matrix
+\(J\) by coefficient comparison after clearing denominators in \(P\).
+Let \(b\) denote the identity target and \(v\) a proposed vector of
+weights. For a rounded right inverse \(R\), check in integer arithmetic
+\[
+ e=\|I-JR\|_\infty<1,\qquad
+ \min_j v_j>\frac{\|R\|_\infty\|Jv-b\|_\infty}{1-e}.
+\]
+Here the matrix norm is the maximum absolute row sum. Adding
+\(R(JR)^{-1}(b-Jv)\) then gives exact positive weights. The largest
+correction bound is below \(5.5\times10^{-14}\) against a smallest
+fitted weight above \(1.28\times10^{-5}\). In the other cases the
+script checks a separating vector \(y\) with \(J^{\mathsf T}y>0\)
+componentwise and \(b^{\mathsf T}y<0\). This rules out even a
+nonnegative solution. Across the two disjoint blocks, 235 positive
+and 205 infeasible classifications passed. There were no unresolved
+cases. The sign tests certify neither optimal margins nor later
+matching steps.
+
+
+
+\subsection{Evaluating the effective operator independently of the fit}
+At fixed \(p\) use the reciprocal lattice \(p+j/h\) for
+\(j\in\mathbb Z^3\). We evaluate the Schur complement eliminating
+all \(j\ne0\), keeping the full shifted inverse
+\[
+ R_j^{\rm full}=\frac{I-kk^{\mathsf T}}{|k|^2-1},\qquad
+ k=p+j/h .
+\]
+For the unit probes and \(h\le0.02\), \(|k|\ge49\), so these
+multipliers have norm at most one. Multiplication by \(A_h-I\)
+has norm \(\beta=\sup_y\|A_h(y)-I\|_{\rm op}\). If \(\beta<1\),
+the noncentral block is invertible by a norm-convergent Neumann
+series. Truncating the central series after \(K\) dielectric factors
+has error at most \(\beta^{K+1}/(1-\beta)\).
+This calculation retains higher powers of \(h\) than the fit.
+
+For a numerical upper estimate of \(\beta\) take the largest
+Frobenius norm on a \(96^3\) grid and divide by \(1-9\pi/96\).
+Indeed Bernstein's trigonometric inequality in each coordinate,
+applied to scalar projections of the matrix, bounds each partial
+derivative by three times the global supremum. Travel to a grid
+point costs at most \(3\pi/96\) in total coordinate distance.
+The estimate \(\widehat\beta\) is computed in floating point.
+The inequality is analytic, but the grid values have no rigorous
+roundoff enclosure.
+
+Use \(K=13\) on a \(40^3\) grid for the fast Fourier transforms.
+Since \(40>3K\), a path of at most \(K\) steps returning to zero
+modulo 40 must return exactly to zero. Each partial displacement
+on such a path is bounded in each coordinate by
+\(3\lfloor K/2\rfloor<20\). The retained terms therefore have no
+aliasing. We use the same argument for \(K=5\) on a \(16^3\) grid
+when fitting the coefficients.
+
+Denote the truncated central matrix by \(S_K(h,p)\). For
+\(p=e_1,e_2,e_3\) and the unit vectors along
+\((2,-1,2),(1,2,3),(3,1,-2)\), form
+\[
+ \mathfrak e(h)=\max_p
+ \big\|[S_{13}(h,p)-L_0(p)]-
+       [ih^4(Zp^{\mathsf T}-pZ^{\mathsf T})-h^8(Z\times)^2]\big\|_{\rm op}.
+\]
+Evaluate the correction directly to avoid subtracting two order-one
+matrices. The axial probes overlap the fitting points. The other
+three directions do not. The control uses only \(w_{j,0}\), the
+\(e_1\) probe, \(K=9\) and a \(28^3\) grid.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Observed error and order \(a=\log_2(\mathfrak e(2h)/\mathfrak e(h))\).
+The tail column uses \(\widehat\beta^{14}/(1-\widehat\beta)\)
+before rounding. All entries are numerical.}\label{tab:err}
+\begin{tabular}{rcrrrrr}
+\toprule
+\(h\)& \(\widehat\beta\)& Tail & \(\mathfrak e(h)\)&
+\(\mathfrak e/h^6\)& \(a\)& Control\\
+\midrule
+0.02000&.19350&\(1.28\times10^{-10}\)&\(8.576\times10^{-9}\)&134.00&---&\(3.468\times10^{-7}\)\\
+0.01000&.09556&\(5.86\times10^{-15}\)&\(8.268\times10^{-11}\)&82.68&6.697&\(4.022\times10^{-8}\)\\
+0.00500&.04746&\(3.09\times10^{-19}\)&\(1.153\times10^{-12}\)&73.80&6.164&\(4.920\times10^{-9}\)\\
+0.00250&.02364&\(1.75\times10^{-23}\)&\(1.729\times10^{-14}\)&70.84&6.059&\(6.122\times10^{-10}\)\\
+0.00125&.01180&\(1.03\times10^{-27}\)&\(2.657\times10^{-16}\)&69.64&6.025&\(7.649\times10^{-11}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[width=.92\textwidth,height=6cm,
+ xmin=.00105,xmax=.024,ymin=9e-17,ymax=1.7e-6,
+ xtick={.00125,.0025,.005,.01,.02},
+ xticklabels={0.00125,0.0025,0.005,0.01,0.02},
+ ytick={1e-16,1e-14,1e-12,1e-10,1e-8,1e-6},
+ xlabel={Fast scale \(h\)},ylabel={Operator error},
+ grid=major,grid style={black!12},tick label style={font=\footnotesize},
+ label style={font=\small},legend columns=3,
+ legend style={font=\footnotesize,draw=none,at={(.5,1.035)},anchor=south}]
+\addplot[ink,thick,mark=*,mark size=2] coordinates {
+(.00125,2.65656e-16)(.0025,1.72945e-14)(.005,1.15306e-12)(.01,8.26814e-11)(.02,8.57601e-9)};
+\addlegendentry{Matched}
+\addplot[accent,thick,mark=square*,mark size=1.8] coordinates {
+(.00125,7.64866e-11)(.0025,6.1219e-10)(.005,4.92001e-9)(.01,4.02206e-8)(.02,3.46814e-7)};
+\addlegendentry{Constant weights}
+\addplot[muted,dashed,thick] coordinates {(.00125,2.61732e-16)(.02,4.39113e-9)};
+\addlegendentry{Predicted \(68.61h^6\)}
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{The matched error approaches sixth-order decay as \(h\) decreases.
+The leading coefficient comes from a separate Taylor calculation.
+Omitting the weight corrections gives approximately cubic decay on
+the control probe.}\label{fig:convergence}
+\end{figure}
+
+\paragraph{Three further draws.}
+To test sensitivity beyond the initial equations, take the successful
+seeds at the lower quartile, median and upper quartile of the 213
+positive margins in seeds 0--399. These are seeds 385, 186 and 330,
+respectively. We refit all three and evaluate the
+same \(K=13\) central error along \((3,1,-2)/\sqrt{14}\) for
+\(h=2^{-7},2^{-8},2^{-9},2^{-10}\). At the last halving the observed
+orders are \(6.012,6.031,6.020\), versus \(6.018\) for seed 1713
+on this same grid and direction. The last errors divided by \(h^6\)
+are \(19.33,264.26,55.15\) and \(69.40\), respectively. Similar
+orders here coexist with quite different error constants. We did
+not test the higher steps on every feasible seed.
+
+
+\subsection{Checks that can expose a false match}
+\paragraph{Direct convolution.}
+A second implementation, \texttt{independent.py}, uses noncyclic
+lattice sums, splitting each return into two shorter paths at its
+midpoint. At \(h=0.02\) and \(p=(3,1,-2)/\sqrt{14}\) its \(K=13\)
+residual norm differs from the Fourier-transform result by
+\(7.7\times10^{-19}\). On \(e_1\), changing the original calculation
+to \(K=15\) and grid size \(48^3\) changes the correction by at most
+\(4.4\times10^{-18}\) across the five scales.
+
+A defect proportional to \(|p|^2-1\) would escape the six unit
+probes. We therefore recompute the Taylor coefficients by direct
+convolution and interpolate on the 20 integer points
+\(p_i\ge0,\ \sum_i p_i\le3\). They determine degree at most three
+by the triangular basis \(\prod_i\binom{p_i}{\alpha_i}\).
+The largest matrix norm of a residual monomial coefficient through
+order five is \(6.98\times10^{-13}\) or less. The independently
+computed maximum sixth-order coefficient on the six probes is
+\(68.61137\), consistent with Table~\ref{tab:err}. The weights are
+floating-point approximations. At sufficiently small \(h\), fit
+and arithmetic errors can dominate the sixth-order term.
+
+\paragraph{Variable amplitudes.}
+The script \texttt{derivative\_check.py} uses exact symbolic arithmetic
+through power five with \(q=e_3,\ p=p_1 e_1\),
+\[
+ C=\begin{pmatrix}1&0&1\\0&1&0\\1&0&2i\end{pmatrix},\qquad
+ w=8+z w_1(x_1)+z^2 w_2(x_1)+z^3 w_3(x_1).
+\]
+It compares a denominator-cleared recurrence with individual paths,
+checks the adjoint and verifies \eqref{eq:step} at steps 1--3.
+Here the \((1,3)\) derivative contribution is \(-w'_1\) at power
+four and \(-w'_2\) at power five. At power four the \((3,3)\) entries
+from a zero displacement between two jumps and from four nonzero
+jumps are \(-32\) and \(512\), respectively. These are different
+terms in the same residual.
+
+\subsection{A varying gauge field at order five}\label{sec:variable}
+Slow derivatives are essential to the separated construction.
+We test them on a smooth example that varies along one coordinate,
+using the same \(q_j,C_j,w_{j,0}\) as the constant example. The
+large cell has side \(2\pi\), \(h^{-1}\) is an integer and
+\[
+ s=x_1,\qquad Z(s)=(0.3+0.25\cos s,\ 0.15,\ -0.2)^{\mathsf T},
+ \qquad p=(2,1,-3)^{\mathsf T}/\sqrt{14}.
+\]
+This probe was not used to fit the weights. We test the electric
+operator on all three columns of \(e^{ip\cdot x}I\). Together they
+span both transverse polarizations and the longitudinal direction.
+
+\paragraph{Design and control.}
+Represent each row by a fast index \(j\in\mathbb Z^3\) and slow
+harmonic \(m\in\mathbb Z\). Differentiation uses the physical momentum
+\(p+j/h+m e_1\). For the fit, expand the denominator-cleared relation
+\eqref{eq:cutoff} using \(p+m e_1\) in place of \(p\), retaining
+the coefficients through power five in the central row.
+Fit the 51, 15 and 6 entries at successive steps as above, now at
+nine slow nodes and with \(16^3\) fast samples. In the Taylor fit,
+each \(w_{j,r}\) has harmonic degree at most \(r\). Indeed at step
+\(r\) products of prior coefficients have total index at most \(r\)
+by Lemma~\ref{lem:order}. Derivatives preserve harmonic support and
+the first-order target has degree one. The square-root recursion
+preserves this bound as well. The nine-node representation suffices
+for these central coefficients through step three.
+
+For the control, put \(m=0\) only in the inverse momentum during the
+fit and omit \(\partial_1 Z\) in its target. This is the fit one would
+obtain by treating each local value as constant. Then evaluate both
+tensors with all slow derivatives and the same varying target.
+The control has a specific leading error. Put \(D_Z=(\partial_j Z_i)_{ij}\).
+At order four, the target's zeroth-order matrix is
+\(D_Z-(\operatorname{tr}D_Z)I\). Differentiating the matched
+degree-one symbol as on page~\pageref{lem:order} contributes only
+\((D_Z-D_Z^{\mathsf T})/2\) in the frozen fit. In fact at this order
+the other derivative terms would have to differentiate constant
+leading amplitudes. Thus the frozen residual at order four is
+\[
+ (\operatorname{tr}D_Z)I-\tfrac12(D_Z+D_Z^{\mathsf T})
+ =-\tfrac14\sin s\ \operatorname{diag}(0,1,1).
+\]
+Its norm from the three incident columns to normalized \(L^2\) is
+\(1/(4\sqrt 2)=0.1767767\ldots\). This longitudinal example has
+symmetric \(D_Z\). It isolates the missing symmetric correction.
+The symbolic test above also probes nonzero half-derivative terms
+for individual amplitudes.
+
+\paragraph{Evaluation without expanding in \(h\).}
+Use the interpolated weight polynomials and their actual positive square
+roots. The variable-coefficient tensor has the form \eqref{eq:n5tensor},
+with \(w_j(h)\) replaced by \(w_j(s,h)\). At noncentral \(j\) use
+the full multiplier \eqref{eq:cutoff} with \(p+m e_1\).
+It is zeroed at \(j=0\) for every \(m\). On the retained noncentral
+rows the cutoff equals one. With the incident wave factored out, put
+\(V=A_h-I\), \(G_a=V(RV)^{a-1}I\) and
+\(\Delta_h=h^4F_1+h^8F_0\) acting on the incident columns.
+Write \([\,\cdot\,]_0\) for the fast average, retaining all slow modes.
+The residual for the finite five-correction map in
+\eqref{eq:synerr}, and a separate central elimination through 13
+factors, respectively, are
+\[
+ E_{\rm all}=-\Delta_h-\sum_{a=1}^5[G_a]_0-G_6,\qquad
+ E_{\rm cen}=-\Delta_h-\sum_{a=1}^{13}[G_a]_0 .
+\]
+The unaveraged \(G_6\) keeps the noncentral error by telescoping.
+No coefficient expansion is used to compute these two matrices.
+For either output the reported norm is
+\(\sqrt{\lambda_{\max}\langle E^*E\rangle}\), with the average
+over fast and slow samples. This is the largest error over unit
+incident vectors, at the stated momentum and discretization. In the Taylor
+series a slow harmonic beyond \(\pm6\) requires at least seven extra
+powers from the amplitudes. Thus the 13-node slow grid cannot induce
+the central cancellation through power six by aliasing.
+
+The evaluation uses \(40^3\) fast samples and 13 slow nodes.
+Fast displacement in six jumps is at most 18 per coordinate, so the
+full output fits without folding. The earlier closed-path argument
+applies to 13-factor central returns. Since \(h^{-1}\ge64\), the
+retained slow harmonics yield distinct physical momenta across fast
+rows. For both fits the sampled weight coefficients give, in floating
+point, a lower bound above \(0.0039\) on weights at the five scales
+by subtracting the sum of nonconstant Fourier magnitudes from the
+mean. A conservative check using the triangle inequality gives
+\[
+ \|A_h-I\|_\infty\le h^2+\sqrt{2}h\sum_j\|C_j\|_F
+ \sqrt{\sum_{r,m} h^r|\widehat w_{j,r}(m)|}<0.70 .
+\]
+The numerical bound evaluates the right side at \(h=1/64\). It
+has no outward rounding. The central truncation is a diagnostic.
+In the discretized model its tail is at most
+\(\beta^{14}/(1-\beta)\) using the maximum nodal matrix norm
+\(\beta\), bounded by the nodal Frobenius norm.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Varying-field results for the same input. Orders compare
+successive full-output errors. The last column gives the central error
+for the matched design.}\label{tab:var}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(1/h\)& Matched, full & Order & Frozen, full & Order & Matched, central\\
+\midrule
+64 & \(6.991\times10^{-10}\)&---&\(1.058\times10^{-8}\)&---&\(4.437\times10^{-10}\)\\
+128 & \(1.049\times10^{-11}\)&6.0577&\(6.593\times10^{-10}\)&4.0038&\(5.807\times10^{-12}\)\\
+256 & \(1.631\times10^{-13}\)&6.0081&\(4.118\times10^{-11}\)&4.0009&\(8.465\times10^{-14}\)\\
+512 & \(2.547\times10^{-15}\)&6.0006&\(2.573\times10^{-12}\)&4.0004&\(1.283\times10^{-15}\)\\
+1024 & \(3.980\times10^{-17}\)&5.9996&\(1.608\times10^{-13}\)&4.0002&\(1.976\times10^{-17}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At \(h=1/1024\) the full matched error divided by \(h^6\) is
+\(45.89\). A Taylor calculation one order beyond the fit predicts
+\(45.91\) for the full output and \(22.47\) for the central component
+(the measured central ratio is \(22.78\)). Here the central coefficient
+uses a \(20^3\) fast grid and nine slow nodes. Its paths have total
+fast displacement at most 18 per coordinate and intermediate slow
+degree at most four. The noncentral contribution uses six leading
+factors on a \(40^3\) fast grid. In contrast, the frozen error divided by \(h^4\) is \(0.176801\).
+The computed fourth-order frozen coefficient differs from its
+predicted matrix function in norm by less than \(2.3\times10^{-15}\).
+The matched central orders are \(6.256,6.100,6.044,6.021\).
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[width=.90\textwidth,height=5.5cm,
+ xmin=55,xmax=1220,ymin=1e-17,ymax=4e-8,
+ xtick={64,128,256,512,1024},xticklabels={64,128,256,512,1024},
+ ytick={1e-16,1e-14,1e-12,1e-10,1e-8},
+ xlabel={Inverse fast scale \(1/h\)},ylabel={Full residual norm},
+ grid=major,grid style={black!12},tick label style={font=\footnotesize},
+ label style={font=\small},legend columns=2,
+ legend style={font=\footnotesize,draw=none,at={(.5,1.035)},anchor=south}]
+\addplot[ink,thick,mark=*,mark size=2] coordinates {
+(64,6.99061e-10)(128,1.04946e-11)(256,1.63057e-13)(512,2.54663e-15)(1024,3.98012e-17)};
+\addlegendentry{Derivatives included in fit}
+\addplot[accent,thick,dashed,mark=square*,mark size=1.8] coordinates {
+(64,1.05774e-8)(128,6.59343e-10)(256,4.11819e-11)(512,2.57314e-12)(1024,1.60799e-13)};
+\addlegendentry{Derivatives frozen in fit}
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{Both varying tensors are evaluated with the full derivatives.
+Halving \(h\) reduces the residual by a factor approaching 64 for the
+matched design and 16 for the control.}\label{fig:variable}
+\end{figure}
+
+
+The full matched errors decrease at close to sixth order while the
+frozen errors approach the fourth-order prediction. The slow
+square roots have infinite Fourier support. We repeated the endpoint
+calculations on 21 slow nodes. The largest
+relative changes in the full and central norms were respectively
+\(9.9\times10^{-7}\) and \(5.3\times10^{-6}\) or less.
+These are comparisons of residual norms. They do not bound the
+omitted continuum Fourier tail. Finite precision matters at the
+smallest scales. The calculation tests a varying tensor on one
+incident momentum. It does not search over phases, construct the
+gapped line profile or realize a binary cell.
+
+\paragraph{Reproduction.}
+The companion directory \texttt{verification/} contains the two
+designs, scripts, recorded outputs and a runner. The script
+\texttt{variable.py} performs the varying-field test and
+\texttt{independent.py} checks the constant case by direct convolution.
+The order-eight test in \texttt{prior/schur\_check.py}
+is a formal series calculation modulo 65537 with variable amplitudes
+and resonant carriers. It does not evaluate a finite-\(h\) operator.
+The directory also contains exact checks of the contractions through
+degree 88 and tests of the line transfers and layer means.
+
+
+\clearpage
+
+\section{A separated auxiliary operator}\label{sec:aux}
+
+The construction starts on the line. Each frequency in a fixed range
+has a pair of consecutive, identical sections of the period on which
+the transfer matrix has large trace. A Bloch solution is small at their
+common endpoint. Cutting the period there lets us compare every Bloch
+phase with a single periodic spectrum.
+
+\subsection{The one-dimensional gap}
+
+\begin{lemma}\label{lem:line}
+For \(0<t\le 10^{-12}\) there is a smooth nonnegative profile \(w_0\)
+of period \(\ell\) satisfying
+\begin{equation}\label{eq:line-bounds}
+ \tfrac15 t^{-6}\le \ell\le 200t^{-7},\qquad
+ \|w_0^{(j)}\|_\infty\le t\,2000^j(j!)^2\quad(j\ge0).
+\end{equation}
+Write \(S\) for the union, over both signs and all unitary boundary
+phases, of the spectra of
+\[
+ P_\pm=-\partial_x^2+w_0^2\pm w_0'.
+\]
+Then \(S\subset[0,\infty)\) and \(S+S+S\) misses an open interval
+of length at least \(t^{22}\) in \([1,2]\).
+\end{lemma}
+
+\begin{proof}
+Set \(A=\partial_x+w_0\) and
+\(\mathcal D=\left(\begin{smallmatrix}0&A^*\\A&0\end{smallmatrix}\right)\)
+on the phase-dependent \(H^1\) domain.
+This self-adjoint operator squares to \(\operatorname{diag}(P_-,P_+)\)
+and anticommutes with \(\operatorname{diag}(1,-1)\).
+Thus \(S\) consists of the squares of the nonnegative frequencies \(s\)
+of \(\mathcal D\) as the phase varies.
+The equation \(\mathcal D y=sy\) reads
+\[
+ y'=(sJ+w_0 J_{\rm d})y,\qquad
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ J_{\rm d}=\begin{pmatrix}-1&0\\0&1\end{pmatrix}.
+\]
+The generator is traceless, so the transfers have determinant one.
+With \(w_0=0\) the transfer over length \(d\) is \(R(sd)=\exp(sdJ)\).
+
+\paragraph{A bump and its transitions.}
+On a segment of length \(1/10\) use \(w_0=tf\), where
+\[
+ z=(x-0.05)/0.04,\qquad
+ f(x)=
+ \begin{cases}
+ \exp(1-1/(1-z^2)), & |z|<1,\\
+ 0,& |z|\ge1.
+ \end{cases}
+\]
+Put \(M=\int_{\mathbb R} f\). Restriction to \(|z|\le1/2\) gives
+\(0.04e^{-1/3}\le M\le0.08\).
+For a smooth transition from 0 to 1 on the same segment use
+\(b(x)=M^{-1}\int_{-\infty}^x f(u)\,du\).
+
+Here is an explicit derivative bound. For real \(|z|<1\) put
+\(\sigma=1-|z|\). When \(|\zeta-z|\le\sigma/2\),
+\[
+ \operatorname{Re}\frac1{1-\zeta^2}
+ =\frac12\operatorname{Re}
+ \left(\frac1{1-\zeta}+\frac1{1+\zeta}\right)\ge\frac1{9\sigma}.
+\]
+Indeed the denominator nearer zero has real part at least \(\sigma/2\)
+and modulus at most \(3\sigma/2\), and the other reciprocal has positive
+real part. Cauchy's estimate in \(x\) gives
+\[
+ |f^{(j)}(x)|\le e\,j!(50/\sigma)^j e^{-1/(9\sigma)}
+       \le e\,450^j(j!)^2 ,
+\]
+where \(u^j e^{-u}\le j!\) for \(u\ge0\).
+The first bound tends to zero at both edges for every \(j\).
+Since \(b^{(j)}=f^{(j-1)}/M\) for \(j\ge1\) and \(0\le f,b\le1\),
+both functions satisfy the derivative bound in \eqref{eq:line-bounds}
+after multiplication by \(t\).
+
+\paragraph{Tuning one segment.}
+For \(s_0\in[t/2,2]\) let \(U(s)\) denote transfer through the bump.
+In the rotating frame the integral equation gives
+\begin{align*}
+ R(-s_0/10)U(s_0)
+ &=I+t\int_0^{1/10} f(x)R(-s_0x)J_{\rm d} R(s_0x)\,dx+E,\\
+ \|E\|&\le (tM)^2 e^{tM}/2 .
+\end{align*}
+The bound follows by summing the iterated integrals of order at least
+two, each bounded at order \(j\) by \((tM)^j/j!\).
+The second diagonal entry of the integral is at least \(M\cos(0.4)\).
+Consequently the largest singular value \(a\) of \(U(s_0)\) satisfies
+\(a\ge1+0.022t\) for \(t\le1\).
+
+Append a free segment of length \(d\in[0,2\pi/s_0)\) so that
+\(R(s_0d)\) inverts the rotation in the polar decomposition of
+\(U(s_0)\). Hold \(d\) fixed and put \(F(s)=R(sd)U(s)\).
+Then \(F(s_0)\) is symmetric positive with eigenvalues \(a,a^{-1}\).
+The least singular value of \(F(s_0)-I\) is
+\(1-a^{-1}>0.021t\).
+
+On any subinterval the transfer norm is at most
+\(\exp(\int |w_0|)\), since \(sJ\) is skew. Differentiating the transfer
+inserts \(J\) between two partial transfers and integrates over the
+insertion point. Thus \(\|F'(s)\|\le e^{0.08}(0.1+4\pi/t)\).
+For \(|s-s_0|\le t^4\) the change in \(F\) is at most \(13.8t^3\).
+Already for \(0<t\le1/32\), the least singular value of \(F(s)-I\)
+therefore exceeds \(0.007t\) throughout this interval, and its determinant
+stays negative. It follows that
+\[
+ \operatorname{tr}F(s)-2=-\det(F(s)-I)\ge(0.007t)^2.
+\]
+The eigenvalues are \(e^{\pm\kappa_s}\), with
+\(\kappa_s\ge t/200\) since
+\(2\cosh(t/200)-2\le (0.007t)^2\) for \(t\le1\).
+
+\paragraph{Assembling a period.}
+Set \(N_t=\lceil t^{-2}\rceil\).
+Divide \([t/2,2]\) into \(\lceil(2-t/2)t^{-4}\rceil\) equal
+subintervals. Use all endpoints as centers \(s_0\), counting each once.
+For each center concatenate two groups of \(N_t\) copies of its tuned
+segment. At any \(s\in[t/2,2]\), a center within \(t^4\) gives a pair
+with common group transfer \(B_s=F(s)^{N_t}\) satisfying
+\[
+                  \operatorname{tr}B_s\ge e^{1/(200t)} .
+\]
+For \(0\le s\le t/2\) include in the same period a plateau \(w_0=t\)
+of length \(2N_t\), with transitions \(tb\) and \(t(1-b)\) outside it.
+The transfer \(B_s\) through each half has trace
+\(2\cosh(N_t\sqrt{t^2-s^2})\ge e^{1/(200t)}\).
+
+All joins are smooth. There are between \(t^{-4}\) and \(3t^{-4}\)
+centers. Each segment has length between \(1/10\) and \(13/t\).
+Including the plateau and transitions gives
+\[
+  \tfrac15 t^{-6}\le\ell\le
+   3t^{-4}\cdot 4t^{-2}\cdot(13/t)+4t^{-2}+0.2
+   \le200t^{-7}.
+\]
+\paragraph{One comparison spectrum.}
+Let \(s\in[0,2]\) belong to a phase spectrum and normalize a Bloch
+solution by \(\int_0^\ell |y|^2=1\).
+Since \(|(\log |y|)'|\le t\), integration over any unit interval gives
+\(\|y\|_\infty\le e^t\). At the endpoints and midpoint of the pair
+selected for \(s\), Cayley--Hamilton gives
+\[
+  (\operatorname{tr}B_s)y_{\rm mid}=y_{\rm left}+y_{\rm right}.
+\]
+With \(\varepsilon_t=e^{-1/(200t)}\), the norm of \(y\) within distance one
+of the midpoint is at most \(2e^{2t}\varepsilon_t\le3\varepsilon_t\).
+The same bound holds after translating by a period.
+
+Cut at the midpoint and on the resulting period multiply \(y\) by
+the minimum of 1 and the distance to the nearer endpoint.
+The product lies in the periodic \(H^1\) domain, has norm at least
+\(1-3\sqrt2\,\varepsilon_t\), and has \((\mathcal D-s)\)-residual of norm at most
+\(3\sqrt2\,\varepsilon_t\). The spectral theorem puts \(s\) within \(10\varepsilon_t\)
+of a periodic eigenvalue in \([-1,3]\).
+Changing the cut just changes the coordinate origin on the periodic
+circle, so the comparison eigenvalues are the same for every \(s\).
+
+On the span of these periodic eigenfunctions the free Dirac operator
+has norm at most \(3+t\le4\). Projection onto its Fourier modes
+\(|2\pi n/\ell|\le4\) is injective there, since a nonzero vector supported
+on the remaining modes has derivative norm greater than four times its
+norm. The dimension is therefore at most
+\(2(1+4\ell/\pi)\le5\ell\le10^3t^{-7}\).
+Squaring the frequencies covers \(S\cap[0,4]\) by this many intervals
+of length at most \(100\varepsilon_t\), using
+\(|s^2-a_0^2|\le5|s-a_0|\) for \(a_0\in[-1,3]\).
+
+By nonnegativity, at most \(10^9t^{-21}\) intervals of length
+\(300\varepsilon_t\) cover the triple sum in \([1,2]\).
+For \(t\le10^{-12}\), \(6000t\log(1/t)\le1\), so \(\varepsilon_t\le t^{30}\).
+The total covered length is at most \(3\cdot10^{11}t^9<1/2\).
+Some complementary interval has length at least
+\(1/[2(10^9t^{-21}+1)]\ge t^{22}\), as claimed.
+\end{proof}
+
+\subsection{Separation by a modified gradient and curl}
+
+Choose \(\lambda\) at the midpoint of the missing interval and set
+\[
+ w(x)=\lambda^{-1/2}w_0(x/\sqrt\lambda),\qquad
+ L=\sqrt\lambda\,\ell,\qquad W(x)=(w(x_1),w(x_2),w(x_3)).
+\]
+Since \(1\le\lambda\le2\), the derivative bounds
+\eqref{eq:line-bounds} still hold for \(w\), and
+\(\tfrac15t^{-6}\le L\le300t^{-7}\).
+In each coordinate the squared frequencies scale by \(1/\lambda\).
+The distance from 1 to the scaled triple sum is at least \(t^{22}/4\).
+
+On the cube of side \(L\), take arbitrary Bloch phases and define
+\[
+ A_i=\partial_i+w(x_i),\qquad
+ Gf=(A_1 f,A_2 f,A_3 f),\qquad
+ Q=\mathcal C+W\times,\qquad T=Q^*Q-I ,
+\]
+where \(\mathcal C=\nabla\times\) and \(W\times\) denotes cross product
+by \(W\) on the left. Take \(G\) on \(H^1\) and \(Q\) on the curl
+domain. Both are closed and densely defined. In particular \(T\)
+is self-adjoint.
+
+\begin{proposition}\label{prop:aux}
+For \(0<t\le10^{-12}\), the augmented operator
+\(\mathcal H=Q^*Q+GG^*\) on \(H^2\) satisfies
+\[
+ \operatorname{dist}(1,\sigma(\mathcal H))\ge t^{22}/4,\qquad
+ T^{-1}=(I-GG^*)(\mathcal H-I)^{-1}.
+\]
+There is a constant \(K_X\ge1\) independent of \(t\) and the
+phases such that, for \(\Pi\) the Fourier projection onto \(|p|\le2\),
+\begin{equation}\label{eq:aux-inverse}
+ \|T^{-1}\Pi\|_{L^2\to H^{90}}\le K_X t^{-22}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The \(A_i\) commute with one another and with \(A_j^*\) for \(j\ne i\).
+Thus \(QG=0\), and the off-diagonal entries
+\(-A_j^* A_i+A_i A_j^*\) of \(\mathcal H\) vanish. This gives the
+separated Witten Laplacian on vector fields,
+\begin{align*}
+ (\mathcal H v)_i
+ &=\left(A_i A_i^*+\sum_{j\ne i} A_j^* A_j\right)v_i
+   =(-\Delta+V_i)v_i,\\
+ V_i&=\sum_{j=1}^3 w(x_j)^2+w'(x_i)-\sum_{j\ne i}w'(x_j).
+\end{align*}
+For a related augmented Maxwell reduction see
+Filonov and Klopp~\cite[Theorem 0.3]{fk}.
+The diagonal expression is self-adjoint on \(H^2\). Products of the
+three one-dimensional eigenbases are complete for the prescribed
+phases. Each eigenvalue belongs to the scaled triple sum, proving the
+distance bound. 
+
+On smooth fields the identity \(QG=0\) yields
+\(T(I-GG^*)=\mathcal H-I\).
+For \(f\in L^2\) put \(v=(\mathcal H-I)^{-1}f\in H^2\).
+Approximate \(v\) in \(H^2\) by smooth fields with the same phases.
+Closedness of \(T\) gives \(T(I-GG^*)v=f\).
+Since \(T\) is self-adjoint, surjectivity also gives injectivity.
+
+\paragraph{Uniform Sobolev estimates.}
+Use the Fourier norm with weight \(\langle p\rangle^r=(1+|p|^2)^{r/2}\).
+For integer \(r\) its square is the sum of the squared \(L^2\) norms
+of all ordered products of \(r\) operators from
+\(I,\partial_1,\partial_2,\partial_3\).
+For a scalar multiplier \(a\), Leibniz's rule therefore gives
+\[
+ \|au\|_{H^r}\le 4^r \max_{|\alpha|\le r}\|\partial^\alpha a\|_\infty
+                      \|u\|_{H^r}.
+\]
+Indeed each of \(4^r\) products has at most \(2^r\) summands.
+By \eqref{eq:line-bounds} the multiplication norms of \(w(x_i)\)
+through \(H^{91}\) and \(w'(x_i)\) through \(H^{90}\) are bounded
+independently of \(t,L\) and phase. Write \(M_r\) for a uniform bound
+for multiplication by \(V=\operatorname{diag}(V_i)\) on \(H^r\).
+
+The distance estimate gives \(\|v\|_2\le4t^{-22}\|f\|_2\).
+For \(f\in H^{90}\), the identity \((1-\Delta)v=f+(2I-V)v\)
+therefore gives
+\[
+ \|v\|_{H^{r+2}}\le\|f\|_{H^r}+(2+M_r)\|v\|_{H^r},
+ \qquad r=0,2,\ldots,90 .
+\]
+Starting with \(C_0=4\), put \(C_{r+2}=1+(2+M_r)C_r\).
+Induction gives \(\|v\|_{H^{92}}\le C_{92}t^{-22}\|f\|_{H^{90}}\).
+The gradient and divergence have norm at most one from \(H^{r+1}\)
+to \(H^r\). Adding the bounded multipliers gives a uniform bound
+\(C_G\) for \(G:H^{91}\to H^{90}\) and \(G^*:H^{92}\to H^{91}\).
+Since \(\|\Pi f\|_{H^{90}}\le5^{45}\|f\|_2\), we may take
+\(K_X=(1+C_G^2)C_{92}5^{45}\).
+All estimates use physical momenta, so no constant grows with the period.
+\end{proof}
+
+\paragraph{Scalar comparison.}
+For a scalar wave, take
+\(\varepsilon_{\rm sc}=1-\sum_j(w(x_j)^2-w'(x_j))\).
+This real smooth coefficient is positive and uniformly close to one
+as \(t\) decreases. At frequency one,
+\(-\Delta-\varepsilon_{\rm sc}\) is a sum of three scaled
+\(P_-\) operators minus one. The same triple-sum estimate gives a
+uniform inverse and a gap, by bounded perturbation in \(\omega^2\).
+The vector equations have a longitudinal sector and do not reduce to
+three copies of that scalar wave. The additional steps are the
+modified gradient and curl above and the synthesis of their
+first-order term in Section~\ref{sec:synthesis}.
+
+
+\section{Realizing a dielectric tensor by two scalar
+dielectrics}\label{sec:binary}
+
+Fix units with \(c=1\) and take \(\mu=1\). All coefficients are real,
+symmetric, positive definite and periodic on a fixed three-dimensional
+cell. The cell may be arbitrarily large.
+
+\begin{proposition}\label{prop:binary} For every prescribed index ratio \(\rho>1\) there exist
+two scalar permittivities \(a<b\), with \(\sqrt{b/a}=\rho\), and a
+radius \(r>0\) with the following property. Let \(A(x)\) be a continuous
+dielectric tensor with \(\sup_x\|A(x)-I\|_{\mathrm{op}}<r\). Suppose
+\(A\) has a complete Maxwell gap around \(\omega=1\). For any closed
+interval \(J\) lying inside that gap, with \(1\) in its interior and
+\(0\notin J\), a periodic scalar dielectric taking only the values
+\(a,b\) also has no spectrum in \(J\).\end{proposition}
+
+\noindent The construction uses only finitely many layers in any one cell. The
+required layer thicknesses may depend on the gap, the prescribed ratio
+and the target tensor. No lower bound on feature size is asserted.
+
+\subsection{A compactness fact for Bloch
+modes}\label{a-compactness-fact-for-bloch-modes}
+
+Write \(\operatorname{curl}_k=(\nabla+ik)\times\) and
+\(\operatorname{div}_k=(\nabla+ik)\cdot\). For a uniformly elliptic
+dielectric \(B\), use the equations for the periodic parts of the fields
+\[
+ \operatorname{curl}_k E=i\omega H,\qquad
+ \operatorname{curl}_k H=-i\omega B E .
+\] At positive frequency these imply
+\(\operatorname{div}_k H=\operatorname{div}_k(BE)=0\). On each Bloch
+fiber the positive spectrum consists of eigenfrequencies. Indeed the
+magnetic quadratic form \[
+ \int (\operatorname{curl}_k H)^*B^{-1}\operatorname{curl}_k H
+\] on \(\operatorname{div}_k H=0\) has form domain in \(H^1\) and
+compact embedding in \(L^2\), by the periodic curl and divergence
+identity. The form gives the squared frequencies. At \(\omega>0\) the
+electric field is recovered from the second equation, so no positive
+polarizations are omitted.
+
+Let \(B_\nu\) obey fixed bounds \(mI\le B_\nu\le MI\) with \(m>0\).
+Suppose there are Bloch modes with \(\omega_\nu\in J\). Take \(k_\nu\)
+in a closed bounded Brillouin zone. Passing to subsequences,
+\(k_\nu\to k\) and \(\omega_\nu\to\omega\in J\). Integration by parts
+gives the normalization \[
+ \int |H_\nu|^2=\int E_\nu^*B_\nu E_\nu=1.
+\] The equations bound both ordinary \(\operatorname{curl} H_\nu\) and
+\(\operatorname{div} H_\nu\) in \(L^2\). On the torus, Fourier
+expansion yields \[
+ \|\nabla H_\nu\|_2^2=\|\operatorname{curl} H_\nu\|_2^2+
+                         \|\operatorname{div} H_\nu\|_2^2 .
+\] Thus, after another subsequence, \[
+ H_\nu\to H\ \text{strongly in }L^2,\qquad
+ E_\nu\rightharpoonup E,\qquad \mathbf d_\nu=B_\nu E_\nu\rightharpoonup \mathbf d
+ \quad\text{weakly in }L^2 .
+\] In particular \(\|H\|_2=1\). Also \(\operatorname{curl} E_\nu\) and
+\(\operatorname{div} \mathbf d_\nu\) are bounded in \(L^2\). The limiting
+equations hold with \(\mathbf d\) in place of \(BE\).
+
+It follows that if one can identify \(\mathbf d=BE\), and \(B\) has no modes in
+\(J\), then \(B_\nu\) has no modes in \(J\) for all sufficiently large
+\(\nu\). Otherwise the preceding subsequence would give a nonzero mode
+of \(B\). This argument includes all real \(k\), even sequences tending
+to zero. For fixed coefficients it also shows that the union of the
+fiber spectra is closed away from zero, so the Bloch direct integral
+introduces no additional positive frequencies. If \(B_\nu\to B\)
+uniformly, the identification \(\mathbf d=BE\) follows immediately.
+
+\subsection{Replacing a constant region by fine
+layers}\label{replacing-a-constant-region-by-fine-layers}
+
+Consider a finite partition of the cell up to a null set into open
+regions of constant tensor. In one region, choose an orthonormal
+eigenbasis and take a unit vector \(n\) from this basis. Let \(\mathsf M(s)\) be
+a one-periodic layered tensor, diagonal in that basis, taking two
+constant values on successive fractions of a period. Assume uniform
+positive bounds. For a layer period \(\nu^{-1}\), set
+\(B_\nu(x)=\mathsf M(\nu n\cdot x)\) in the region. The tensor \(B\) to be
+replaced is diagonal with entries \[
+ B_{nn}=\left(\int_0^1 \mathsf M_{nn}(s)^{-1}\,ds\right)^{-1},\qquad
+ B_{ee}=\int_0^1 \mathsf M_{ee}(s)\,ds \quad(e\perp n)
+\] for the two tangential basis vectors \(e\). Regions may be layered
+independently, with arbitrary orientations, or left unchanged. All
+layers are cut off at the region boundaries and the cell pattern is
+repeated periodically.
+
+Here is a direct proof of \(\mathbf d=BE\) for the field sequences of the
+preceding compactness argument. It avoids assumptions about smoothness
+of the interfaces. Work with a smooth scalar test function \(\psi\)
+compactly supported inside one region. For the normal direction put \[
+ p_\nu(x)=\frac{B_{nn}}{\mathsf M_{nn}(\nu n\cdot x)}n
+           =n+\nabla\phi_\nu(x).
+\] The scalar factor minus one has zero mean over a period, so it has a
+bounded periodic primitive. Evaluating that primitive at
+\(\nu n\cdot x\) and dividing by \(\nu\) gives
+\(\|\phi_\nu\|_\infty=O(\nu^{-1})\). Since \(B_\nu p_\nu=B_{nn}n\),
+\[
+ \int\psi\,\mathbf d_\nu\cdot p_\nu
+ =\int\psi\,E_\nu\cdot B_{nn}n .
+\] The term \(\int\psi \mathbf d_\nu\cdot\nabla\phi_\nu\) tends to zero by
+integration by parts and boundedness of
+\(\mathbf d_\nu,\operatorname{div}\mathbf d_\nu\) in \(L^2\). Passing to the limit
+gives \(\mathbf d\cdot n=B_{nn}E\cdot n\).
+
+For a tangential basis vector \(e\), write \[
+ B_\nu e=B_{ee}e+\operatorname{curl} R_\nu,\qquad
+ R_\nu(x)=-\nu^{-1}(n\times e)F(\nu n\cdot x),
+\] where \(F\) is a bounded periodic primitive of \(\mathsf M_{ee}-B_{ee}\).
+Then \[
+ \int\psi\, \mathbf d_\nu\cdot e
+ =\int\psi\, E_\nu\cdot B_{ee}e
+   +\int\operatorname{curl}(\psi E_\nu)\cdot R_\nu .
+\] The final integral tends to zero since
+\(\|\operatorname{curl}(\psi E_\nu)\|_2\) is bounded and
+\(\|R_\nu\|_\infty=O(\nu^{-1})\). Thus \(\mathbf d\cdot e=B_{ee}E\cdot e\).
+These local identities give \(\mathbf d=BE\) almost everywhere, since the
+interfaces have zero volume. The limiting equations themselves were
+obtained on the whole torus. This proves that the exclusion of \(J\)
+persists for sufficiently fine layers.
+
+\subsection{The tensors attainable near the
+identity}\label{the-tensors-attainable-near-the-identity}
+
+Set \[
+ \tau=\rho^2-1,\qquad a=\frac{6+\tau}{6+4\tau},\qquad b=a(1+\tau).
+\] Start with \(\mathsf A_0=bI\). At step \(j=1,2,3\) take a fraction
+\(\alpha_j\) of \(\mathsf A_{j-1}\) and \(1-\alpha_j\) of \(aI\), in layers
+normal to the \(j\)-th vector \(e_j\) of an orthonormal basis. Let
+\(\mathsf A_j\) denote the tensor calculated by the harmonic and arithmetic
+formulas above. Write \(f_0=1\), \(f_j=\alpha_j f_{j-1}\), \(f=f_3\).
+Those formulas give \[
+ f_j(\mathsf A_j-aI)^{-1}
+ = f_{j-1}(\mathsf A_{j-1}-aI)^{-1}
+    +\frac{f_{j-1}-f_j}{a}\,e_je_j^{\mathsf T}.
+\] Indeed a tangential difference from \(a\) is multiplied by
+\(\alpha_j\), while for a normal entry \(d\) the new entry \(d'\)
+satisfies \(\alpha_j/(d'-a)=1/(d-a)+(1-\alpha_j)/a\). Consequently the
+desired tensor with eigenvalues \(d_j\) in this basis is obtained by
+solving \[
+ f=\frac{3/(b-a)+1/a}{\sum_{j=1}^3 1/(d_j-a)+1/a},\qquad
+ \gamma_j=a\left(\frac{f}{d_j-a}-\frac{1}{b-a}\right).
+\] Here \(\sum_j \gamma_j=1-f\). If \(f>0\) and all \(\gamma_j>0\), take
+\(f_j=1-\sum_{i=1}^j \gamma_i\) and \(\alpha_j=f_j/f_{j-1}\). Every fraction
+then lies strictly between zero and one.
+
+At \(d_1=d_2=d_3=1\) the chosen \(a,b\) give \(f=1/2\), \(\gamma_j=1/6\). The
+strict inequalities therefore hold on a full neighborhood of \(I\),
+independently of the eigenvectors. For example one may take \[
+ r=(1-a)\frac{\tau}{4(6+\tau)} .
+\] To check this, let \(q=\tau/[4(6+\tau)]<1/4\). Each \(d_j-a\) differs
+from \(1-a\) by a relative amount at most \(q\), and the displayed
+formula for \(f\) gives \((1-q)/2\le f\le(1+q)/2\). Hence \[
+ \left|\gamma_j-\tfrac16\right|\le
+ \left(\frac{1}{\tau}+\frac16\right)\frac{2q}{1-q}
+ =\frac{1}{12(1-q)}<\frac16 .
+\]
+
+\subsection{Completing the
+realization}\label{completing-the-realization}
+
+First approximate \(A\) uniformly by piecewise constant samples on a
+sufficiently fine finite grid. By compactness this approximation still
+excludes \(J\), and all sampled tensors are attainable. In each region
+replace its sampled \(\mathsf A_3\) by the layers of \(\mathsf A_2\) and \(aI\)
+prescribed in the third step. By the layer argument a sufficiently
+small, finite period preserves exclusion of \(J\). Fix that period. In
+the resulting finite partition replace each \(\mathsf A_2\) by its prescribed
+\(\mathsf A_1,aI\) layers at a sufficiently fine period, and fix it. Apply the
+same argument once more to the \(\mathsf A_1\) regions using \(bI,aI\).
+
+Each nonempty open region contains a ball. With finitely many
+regions one can choose the next period small enough that both layer
+fractions occur in each region being replaced. All cuts of the
+initial grid are planar within the corresponding polyhedra.
+
+The resulting periodic medium has only the two required scalar
+constituents. The argument chooses one finite period at a time and
+excludes every frequency in \(J\) at every stage. In particular there is
+no need to exchange limits in several layer scales or to assume
+convergence only at a specified Bloch wavevector. \hfill\(\square\)
+
+
+
+\section{Completing the candidate argument}\label{sec:conclusion}
+\begin{proof}[Proof of the proposed Theorem~\ref{thm:main}]
+Fix \(N=90\) and choose the finite carrier data and right inverse from
+Lemma~\ref{lem:cone} once, through \(D=88\).
+Let \(0<t\le 10^{-12}\). Section~\ref{sec:aux} supplies \(L,W\)
+and \(X=T^{-1}\Pi\) with \(\|X\|_{2\to H^{90}}\le K_X t^{-22}\),
+where \(K_X\ge1\). Set
+\[
+ h=\frac{L}{2\pi\lceil L/(2\pi t^{1/4})\rceil},
+ \qquad Z=h^{-4}W.
+\]
+Since \(L/(2\pi t^{1/4})\ge1\), this gives
+\(t^{1/4}/2\le h\le t^{1/4}\). In particular \(t/h^4\le16\).
+Equation~\eqref{eq:line-bounds} bounds every fixed derivative of
+\(Z\) independently of \(t\). Apply Theorem~\ref{thm:synthesis} to
+\eqref{eq:goal}. Its common constant \(K\ge1\) and positive threshold
+\(h_s\) in \eqref{eq:synsize}--\eqref{eq:synerr} can therefore
+be fixed before choosing the contrast.
+
+Choose any \(0<t_*\le10^{-12}\) small enough that
+\begin{equation}\label{eq:small}
+ t_*^{1/4}\le h_s,\qquad
+ K t_*^{1/4}\le 1/108,\qquad
+ K(K_X t_*^{3/4}+t_*^{1/4})\le1/2 .
+\end{equation}
+For the prescribed \(\delta>0\) take \(u=\min(1,\delta)\) and
+\(t=t_*u^8\). Then \(\|A_h-I\|_\infty\le u^2/108\).
+The radius in Section~\ref{the-tensors-attainable-near-the-identity}
+satisfies
+\[
+ r=\frac{3\tau^2}{4(6+4\tau)(6+\tau)}\ge u^2/54.
+\]
+Indeed \(2\delta\le\tau\le3\) for \(\delta\le1\), and the radius
+increases with \(\tau\). Thus the tensor is strictly inside the
+attainable neighborhood.
+
+With the notation of Section~\ref{sec:inverse},
+\[
+ \|\mathcal R_h\|\le3K_X t^{-22},\qquad
+ \|B_h\mathcal R_h-I\|\le K(K_X t^{3/4}+t^{1/4})\le1/2 .
+\]
+It follows that \(\|B_h^{-1}\|\le6K_Xt^{-22}\). Since
+\(\|A_h\|_\infty\le2\), the lower bound for
+\(\Curl^2-\omega^2 A_h\) is at least \(t^{22}/(12K_X)\)
+throughout
+\[
+ J=[\sqrt{1-\eta},\sqrt{1+\eta}],\qquad
+ \eta=t^{22}/(24K_X).
+\]
+The strict bound persists on a neighborhood. By
+Proposition~\ref{prop:binary} the same closed interval is excluded by
+a periodic scalar cell with values \(a,b\), both of positive volume.
+Dividing the permittivity by \(a\) gives \(1,\rho^2\), multiplying
+all frequencies by \(\sqrt a\). A different lower index \(n_1>0\)
+just divides these last frequencies by \(n_1\). Neither scaling changes
+the fractional width, which obeys
+\begin{equation}\label{eq:power}
+ \frac{2\eta}{1+\sqrt{1-\eta^2}}\ge\eta
+ =c_{\rm gap}\min(1,\delta)^{176},\qquad
+ c_{\rm gap}=\frac{t_*^{22}}{24K_X}>0 .
+\end{equation}
+
+
+For the upper bound, suppose \(\rho\,\omega_-<\omega_+\) for a gap
+in a normalized geometry. Take any free plane-wave frequency
+\(s\in(\rho\,\omega_-,\omega_+)\) and choose a direction giving a
+nonzero Bloch vector modulo the reciprocal lattice. On that fiber
+the divergence-free magnetic quadratic form is between \(\rho^{-2}\)
+and one times the free form. There are no zero eigenvalues in this
+space at that phase. Taking an ordered index of the free eigenvalue
+\(s^2\), the min--max principle puts the corresponding perturbed
+frequency in \([s/\rho,s]\), contradicting the gap. Hence
+\(\omega_+/\omega_-\le\rho\). Converting to fractional width and
+taking the supremum proves the result.
+\end{proof}
+
+\subsection{A necessary cell size at fixed frequency}\label{sec:window}
+The relevant size is the number of wavelengths across a cell.
+The following three-dimensional estimate uses the free magnetic
+comparison underlying Itin's band-index bound \cite[Sec.~S7]{itin}.
+It is independent of the synthesis.
+
+\begin{proposition}\label{prop:window}
+Suppose \(1\le\varepsilon(x)\le\rho^2\) is scalar and periodic on
+a cube of side \(L\), with \(\rho=1+\delta>1\) and permeability one.
+If a positive frequency \(\omega\) is absent for every Bloch phase,
+then
+\begin{equation}\label{eq:window}
+ s:=\frac{\omega L}{2\pi}
+ \ \ge\ \frac{(1+2\rho/\delta)^{1/3}-1}{4\rho}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Rescale to a cube of side \(2\pi\), so the frequency is \(s\).
+Take the Bloch vector \(\kappa=u e\) for \(s\le u\le\rho s\)
+and a unit direction \(e\). Vectors differing by an integer vector
+represent the same phase. The free transverse frequencies are
+\(|n+\kappa|\), \(n\in\mathbb Z^3\), each counted twice away from
+zero. The \(n=0\) pair at \(u\) meets a pair with \(n\ne0\) only if
+\[
+ e\cdot n/|n|=-|n|/(2u),\qquad |n|\le 2\rho s .
+\]
+For uniform \(e\) on the sphere, the left side is uniform on
+\([-1,1]\). Writing \(a=|n|/(2s)\), the interval
+\([-a,-a/\rho]\cap[-1,1]\) has length at most \(1-1/\rho\).
+There are at most \((4\rho s+1)^3-1\) possible nonzero \(n\),
+by counting points in a cube. If \eqref{eq:window} fails, the union
+bound gives
+\[
+ \mathbb P(\text{some crossing})
+ \le \big((4\rho s+1)^3-1\big)\frac{\delta}{2\rho}<1 .
+\] Choose a direction
+with no crossings, also avoiding the countably many directions
+parallel to nonzero integer vectors. The central pair then keeps
+its ordered indices and
+\(d=\min_{s\le u\le\rho s}\operatorname{dist}(u e,\mathbb Z^3)>0\).
+
+For continuity on a fixed domain take \(M>\rho s/d\) and use
+the form on periodic \(H^1\) vector fields
+\[
+ a_\kappa(H)=\|\varepsilon^{-1/2}\operatorname{curl}_\kappa H\|_2^2
+            +M^2\|\operatorname{div}_\kappa H\|_2^2 .
+\]
+The Fourier split into transverse and longitudinal parts is
+orthogonal for both the form and the norm. The transverse part is
+the magnetic problem. The added longitudinal frequencies
+\(M|n+\kappa|\) exceed \(\rho s\) along the segment. The curl and
+divergence identity gives compact resolvent. For \(H\in H^1\) with \(\|H\|_2=1\), the triangle inequality in the two terms together gives
+\[
+ \left|\sqrt{a_\kappa(H)}-\sqrt{a_{\kappa'}(H)}\right|
+ \le M|\kappa-\kappa'|,
+\]
+since \(M>1\) and \(|v\times H|^2+|v\cdot H|^2=|v|^2|H|^2\)
+for real \(v\). Thus the ordered frequencies are continuous by
+min--max. Comparing with the same form at \(\varepsilon=1\) puts
+either central ordered frequency of the perturbed problem in
+\([u/\rho,u]\). At \(u=s\) it is at most \(s\), and at \(u=\rho s\)
+it is at least \(s\). It must attain \(s\) on the segment, in the
+transverse sector, a contradiction.
+\end{proof}
+
+Consequently, at fixed positive operating frequency and normalized
+lower index, any cubic period supporting a gap there must diverge
+at least on the scale \(\delta^{-1/3}\). One can instead fix the
+physical cell and move to higher frequencies. The estimate does
+not force the much larger periods used in this construction.
+
+\subsection{What the estimates can tell us}
+The two size bounds answer different questions.
+Proposition~\ref{prop:window} excludes a bounded cell in wavelength
+units as \(\delta\downarrow0\). The sufficient construction has
+\(t^{-6}/5\le L\le300t^{-7}\) before the common material rescaling.
+Even the line lemma's ceiling \(t\le10^{-12}\) gives
+\(L\ge2\times10^{71}\) in these intermediate units, at vacuum wavelength
+\(2\pi\). At the rescaled interior frequency \(\sqrt a\),
+the period measured in wavelengths of the lower-index material is
+\(L\sqrt a/(2\pi)\ge L/(4\pi)\), since \(a\ge1/4\). At a wavelength
+of \(500\) nm this particular recipe would require a period exceeding
+\(10^{63}\) metres. Sampling the tensor and replacing it with layers
+require still finer scales. Compactness supplies no numerical
+lower limit on feature size.
+
+Equation~\eqref{eq:power} records the power law that follows from
+\(t^{22}\) and \(t=t_*u^8\). Its constant can in principle be bounded
+using a finite carrier search, derivative bounds and the finite
+products in Section~\ref{sec:synthesis}. We leave it unevaluated.
+At an index ratio of \(1.55\),
+\(0.55^{176}\simeq2.01\times10^{-46}\) is only a factor in a
+sufficient lower bound. It does not estimate the actual width of a
+gap in a polymer, or the optimum over geometries. No numerical carrier
+system through degree 88 was computed in this project.
+
+The model assumes an infinite, lossless, nondispersive medium.
+It gives no quantitative tolerance to absorption, disorder, finite sample size or
+minimum layer thickness. Requiring a fixed fractional width
+\(0<g_0<2\) already forces \(\rho\ge(2+g_0)/(2-g_0)\) by the upper bound.
+Optimization under practical constraints remains open here.
+Appendix~\ref{app:certificate} gives a possible independent check for a
+specified geometry. We have not produced a certificate for a full cell.
+
+\paragraph{Credits and review status.}
+John Wyrwas posed the question, orchestrated the project and is
+responsible for this release. Astra 6.3 (GPT-6.3 Astra, OpenAI)
+developed the scientific and mathematical argument. Claude Opus 5.5
+(Anthropic) provided AI critique, which is not peer review and does
+not endorse the result. OpenAI Codex assisted with revision, numerical
+checks, the Lean companion and the article. The work has not had
+independent human peer review.
+
+
+\clearpage\appendix
+
+\section{Exact rank on a single sphere}\label{sec:rank}
+
+The obstruction in Section~\ref{sec:cone-lengths} uses positivity.
+There is also a precise loss of linear span, even with unrestricted
+real weights. The following calculation is independent of the
+construction with variable radii.
+
+\begin{proposition}\label{prop:rank}
+For \(D=6\), as \(q\) ranges over a fixed sphere centered at zero
+of positive radius and \(C\) ranges over all complex symmetric matrices,
+the columns \(J(q,C)\) span a space of real dimension \(366\) in the
+\(402\)-dimensional space \(V\).
+\end{proposition}
+
+\begin{proof}
+By homogeneity take the radius to be one. Conjugating \(C\) separates
+the even and odd degrees, of dimensions \(300\) and \(102\), respectively.
+We compute their annihilators.
+
+\paragraph{The matrix constraints.}
+Write \(U\) for the real symmetric matrices, \(\mathfrak s\subset U\) for the
+traceless ones, and \(K\) for the real skew-symmetric matrices.
+Suppress the factor \(i\) in odd degrees. Represent a functional by a
+matrix of differential symbols \(\mathfrak t(p)=\sum_d \mathfrak t_d(p)\), taking values in
+\(U\) or \(K\) according to parity. The pairing uses entrywise
+contraction after differentiating in \(p\). At each \(q\) form the tensor
+\[
+ F_{ij,ab}(q)=\left.\sum_d (\mathfrak t_d)_{ij}(\partial_x)P_{ab}(x)\right|_{x=q}.
+\]
+Then the annihilator conditions are
+\begin{equation}\label{eq:rank-sym}
+ \begin{cases}
+ F_{ij,ab}+F_{ab,ij}=0 & \text{in even degrees},\\
+ F=0 & \text{in odd degrees}.
+ \end{cases}
+\end{equation}
+To see the first, regard \(F\) as a bilinear form on \(U\).
+The contraction with \(APA\) tests \(\sum F_{ij,ab}A_{ia}A_{bj}\),
+which sees only the symmetric part of the form. Polarizing in
+\(A\) on \(xx^{\mathsf T},yy^{\mathsf T}\) shows that
+\(F(x\odot y,x\odot y)=0\), with
+\(x\odot y=(xy^{\mathsf T}+yx^{\mathsf T})/2\).
+Apply this identity to the pairs \((x+y,x-y)\), \((x,x)\) and
+\((y,y)\). The symmetric part vanishes on every pair
+\(xx^{\mathsf T},yy^{\mathsf T}\), proving the claim.
+
+In odd degrees \(F\in K\otimes \mathfrak s\) since the derivatives kill
+\(\operatorname{tr} P=1\). Identify the first factor with axial vectors,
+so the second defines a symmetric vector-valued bilinear map \(\mathfrak z(x,y)\)
+with \(\sum_j \mathfrak z(e_j,e_j)=0\). Taking \(A=xx^{\mathsf T}\),
+\(B=yy^{\mathsf T}\) in the odd term gives
+\((x\times y)\cdot \mathfrak z(x,y)=0\). Setting \(y=x+\lambda v\) and comparing
+linear terms gives \(\mathfrak z(x,x)\parallel x\). Each coordinate of this
+quadratic map is divisible by the corresponding coordinate of \(x\),
+and the three quotients agree. Thus \(\mathfrak z(x,x)=(b\cdot x)x\) for a fixed
+vector \(b\). Its trace is \(b\), so \(\mathfrak z=0\). This proves
+\eqref{eq:rank-sym}.
+
+\paragraph{Separating the derivative symbols.}
+Use the harmonic decomposition of each polynomial entry into terms
+\(|p|^{2k}H_\ell(p)\), with \(H_\ell\) homogeneous harmonic of degree
+\(\ell\) and \(2k+\ell=d\). This decomposition follows by iterating the
+orthogonal splitting into harmonics and multiples of \(|p|^2\) under
+the polynomial pairing \(f(\partial)g(0)\), since multiplication by
+\(|p|^2\) is adjoint to \(\Delta\).
+
+Keep the constant contribution \(\mathfrak t_0\otimes I/3\) to \(F\) separate.
+For a scalar entry \(H_\ell\), its contribution from \(P-I/3\) on the
+unit sphere is, by \eqref{eq:cone-delta},
+\begin{equation}\label{eq:rank-harmonic}
+ c_{2k}\operatorname{tf}\!\left(
+ a_{\ell k}H_\ell(x)xx^{\mathsf T}
+ +2 a_{\ell-1,k}\,x\odot\nabla H_\ell(x)
+ +a_{\ell-2,k}\nabla^2 H_\ell(x)\right),
+ \qquad a_{j k}=(-2)^j\frac{(k+j)!}{k!}.
+\end{equation}
+Here \(\operatorname{tf}\) removes the trace in the second matrix
+factor, and terms with negative indices are omitted. Indeed apply
+\(H_\ell(\partial)\) to \(xx^{\mathsf T}|x|^{-2k-2}\) and separate the
+terms with zero, one or two derivatives on the numerator.
+Contractions of two derivative indices against a Kronecker delta
+vanish by harmonicity. The surviving radial derivatives give
+\(a_{j k}\) at unit radius.
+
+For fixed \(\ell\), sum over \(k\) in \eqref{eq:rank-harmonic},
+absorbing all scalar factors including the 2. This gives three
+matrix-valued harmonic polynomials \(\Phi_\ell,\Psi_\ell,\Xi_\ell\)
+in place of the three occurrences of \(H_\ell\), respectively.
+If there are \(r\) allowed values of \(k\), the linear map from the
+\(r\) input copies to these three positions has rank
+\(\min(r,\ell+1,3)\) per harmonic coefficient. For
+\(\ell\ge2\), divide each column by \(c_{2k}a_{\ell-2,k}\). The three
+rows become polynomials of degrees \(2,1,0\) in \(k\) with nonzero
+leading coefficients. The first two rows alone also separate any two
+columns, by their ratio. For \(\ell=1\) the rows have degrees \(1,0\)
+after division by \(c_{2k}\), and for \(\ell=0\) only one row occurs.
+
+\paragraph{Removing the positive polynomial degrees.}
+In \eqref{eq:rank-harmonic} the displayed terms have degrees
+\(\ell+2,\ell,\ell-2\) in \(x\). We show, in descending degree \(n>0\),
+that the conditions \eqref{eq:rank-sym} force
+\(\Phi_{n-2}=\Psi_n=0\), setting absent terms to zero. The possible third
+term \(\nabla^2 \Xi_{n+2}\) is already zero at this stage. Indeed, for
+\(n+2\ge3\) there are at most two copies of that harmonic degree
+through \(D=6\), so the preceding vanishing of its first two positions
+eliminates the copies themselves. The induction starts at \(n=8\) in
+even degrees and \(n=7\) in odd degrees.
+
+In either parity the degree-\(n\) part of the condition must hold on
+the complex cone \(x\cdot x=0\). To see this, homogenize all lower
+terms to degree \(n\) by powers of \(x\cdot x\). The resulting identity
+holds on the real sphere, hence by scaling everywhere, and on the cone
+only the leading part remains. Use the parametrization
+\[
+ q(z)=\tfrac12(1-z^2,\ i(1+z^2),\ 2z)^{\mathsf T},\qquad
+ w(z)=q(z)q(z)^{\mathsf T}.
+\]
+A homogeneous harmonic polynomial vanishing along \(q(z)\) vanishes
+identically. Indeed scalar multiples parametrize the cone where
+\(x_1-i x_2\ne0\). Substituting
+\(x_1+i x_2=-x_3^2/(x_1-i x_2)\) there shows divisibility by
+\(x\cdot x\) after clearing powers of \(x_1-i x_2\), hence before
+clearing them since the rank-three quadratic is prime over \(\mathbb C\).
+The harmonic splitting then gives zero.
+
+Write \(\Psi=\Psi_n(q(z))\) locally and use primes for differentiation in
+\(z\). The degree-\(n\) tensor on this curve is of the form
+\begin{equation}\label{eq:rank-curve}
+ F_n=G\otimes w+\tfrac12 \Psi'\otimes w'-\tfrac n6 \Psi\otimes w''.
+\end{equation}
+In fact \(q'\cdot q'=1\), \(q\cdot q''=-1\), and the other pairings
+among \(q,q',q''\) vanish. For an entry \(v\) of \(\Psi_n\), Euler's
+identity yields \(\nabla v=-(q''\cdot\nabla v)q+v'q'-nvq''\)
+at \(q\). Using \(I=q'q'^{\mathsf T}-2q\odot q''\) to take the
+traceless part of \(q\odot\nabla v\) gives \eqref{eq:rank-curve},
+with the multiple of \(w\) absorbed in \(G\).
+
+The three matrices \(w,w',w''\) are independent since \(q,q',q''\)
+are a basis. In odd degrees \(F_n=0\) therefore gives \(\Psi=0\).
+In even degrees \(F_n\) is skew under exchange of factors. Its first
+factors must lie in the span of \(w,w',w''\), and the coefficient of
+\(w''\otimes w''\) must vanish. Consequently \(\Psi=a w+b w'\) for
+locally differentiable scalar functions \(a,b\). In
+\eqref{eq:rank-curve} the coefficients of \(w''\otimes w'\) and
+\(w'\otimes w''\) sum to \((3-n)b/6\), so \(b=0\) since \(n\) is even.
+The coefficient of \(w'\otimes w'\) is now \(a/2\), giving \(a=0\).
+Thus in either parity \(\Psi_n\) vanishes identically by harmonicity.
+Only \(\Phi_{n-2}(q)\otimes w\) remains. A tensor of this form cannot be
+nonzero and skew, so \(\Phi_{n-2}\) also vanishes. This completes the
+induction.
+
+\paragraph{Counting the remaining freedoms.}
+In odd degrees only \(\ell=1\) has more copies than positions.
+Its three copies have two independent positions, leaving one free
+copy with three linear coefficients and three skew matrix entries.
+The odd annihilator has dimension \(9\).
+
+In even degrees \(\ell=0\) has four copies with one constraint
+\(\Phi_0=0\). Fixing the first copy \(\mathfrak t_0\) still leaves two free copies
+in \(U\), of total dimension \(12\). At \(\ell=2\) the three independent
+positions allow the Hessian term to be prescribed arbitrarily in
+\(U\otimes \mathfrak s\) once the first two positions vanish, because the
+Hessian identifies harmonic quadratics with \(\mathfrak s\). Thus the remaining
+constant tensor is
+\[
+ \mathfrak t_0\otimes I/3+Y,\qquad Y\in U\otimes \mathfrak s.
+\]
+Skew symmetry forces \(\mathfrak t_0\in \mathfrak s\) and
+\(Y=-I/3\otimes \mathfrak t_0+Y_0\) with \(Y_0\in\bigwedge^2 \mathfrak s\).
+These give another \(5+10\) degrees of freedom, all attainable.
+The even annihilator has dimension \(27\). Subtracting the two
+annihilator dimensions gives \(402-27-9=366\).
+\end{proof}
+
+
+\section{A possible certificate for a specified cell}\label{app:certificate}
+The following test requires a specified geometry and frequency interval.
+In periodic gauge let \(\mathcal C_k=(\nabla+ik)\times\), \(B=\mathcal C_k^2-\lambda A\), with \(mI\le A\le MI\) and \(0<\lambda_{\min}\le\lambda=\omega^2\le\lambda_{\max}\). Work over a compact Brillouin zone and this closed frequency-squared interval. Choose a fixed finite Fourier projection \(\Pi\) including every index with physical momentum \(|p|\le P_0\) for any \(k\) under consideration. Take \(P_0\) sufficiently large that
+\[
+ \alpha=m/M-\lambda_{\max}M/P_0^2>0 .
+\]
+For each \(k\), let \(\mathsf P_k\) project onto vectors perpendicular to \(p\) at nonzero \(p\), and onto zero at \(p=0\). Then \((I-\mathsf P_k)\mathcal C_k^2=0\). For \(r=Bu\),
+\[
+ \norm{(I-\mathsf P_k)Au}_2\le\norm r_2/\lambda_{\min},\qquad
+ \norm{(I-\Pi)\mathsf P_k u}_2\le P_0^{-2}(\norm r_2+\lambda_{\max}M\norm u_2).
+\]
+Split \(\langle u,Au\rangle\) using \(\mathsf P_k\) and bound its two terms to obtain
+\[
+ m\norm{u}_2^2\le M\norm{\mathsf P_k u}_2\norm{u}_2+\lambda_{\min}^{-1}\norm{r}_2\norm{u}_2.
+\]
+Since \(\mathsf P_k\) commutes with \(\Pi\), this gives
+\[
+ \alpha\norm u_2\le\norm{\Pi u}_2+
+ \left((\lambda_{\min}M)^{-1}+P_0^{-2}\right)\norm r_2 .
+\]
+
+\textbf{Pass condition.} Cover the entire parameter set by boxes. On each box choose a fixed map \(X\) from the range of \(\Pi\) into vector trigonometric polynomials. With \(\iota\) the inclusion, rigorously enclose
+\[
+                   \sup_{\text{box}}\norm{BX-\iota}<\alpha .
+\]
+If the upper bound is \(\epsilon<\alpha\), self-adjointness gives \(\norm{\Pi u}_2\le\epsilon\norm u_2+\norm X\norm r_2\) by pairing against all unit vectors in the range of \(\Pi\). Hence on the entire box,
+\[
+ \norm{Bu}_2\ge
+ \frac{\alpha-\epsilon}{\norm{X}+(\lambda_{\min}M)^{-1}+P_0^{-2}}\norm u_2 .
+\] The residual Gram matrix uses only finitely many Fourier coefficients of \(A\) and \(A^2\), including the effects of components outside the test space. For scalar \(A\in\{a,b\}\), use \(A^2=(a+b)A-abI\). Enclosing the Gram matrix over boxes avoids inference from isolated sample points.
+
+At a parameter where \(B\) is invertible, approximate the finitely many columns of \(B^{-1}\iota\) in the graph norm by Fourier truncation. This works because \(\mathcal C_k^2\) is a multiplier and \(A\) is bounded. The resulting strict inequality persists on a neighborhood by continuity of the fixed tests. Compactness gives a finite cover if the whole interval is in the resolvent. Feasibility at the sizes in this paper is unknown. A certificate for one geometry would verify that example alone.
+
+
+
+\clearpage
+
+\begin{thebibliography}{10}\small
+\setlength{\itemsep}{3pt}
+\bibitem{figotin}
+A. Figotin and P. Kuchment,
+\emph{Band-Gap Structure of Spectra of Periodic Dielectric and
+Acoustic Media. II. Two-Dimensional Photonic Crystals},
+SIAM J. Appl. Math. \textbf{56}, 1561--1620 (1996).
+\href{https://doi.org/10.1137/S0036139995285236}{doi:10.1137/S0036139995285236}.
+\bibitem{filonov}
+N. Filonov, \emph{Gaps in the Spectrum of the Maxwell Operator with
+Periodic Coefficients}, Commun. Math. Phys. \textbf{240}, 161--170 (2003).
+\href{https://doi.org/10.1007/s00220-003-0904-7}{doi:10.1007/s00220-003-0904-7}.
+\bibitem{fk}
+N. Filonov and F. Klopp, \emph{Absolutely continuous spectrum for the
+isotropic Maxwell operator with coefficients that are periodic in some
+directions and decay in others}, Commun. Math. Phys. \textbf{258}, 75--85 (2005).
+\href{https://doi.org/10.1007/s00220-005-1303-z}{doi:10.1007/s00220-005-1303-z}.
+See \href{https://arxiv.org/abs/math-ph/0406045}{arXiv:math-ph/0406045}, Theorem 0.3 and Remark 0.1.
+\bibitem{vorobets}
+M. Vorobets, \emph{On the Bethe--Sommerfeld conjecture for certain periodic
+Maxwell operators}, Journal of Mathematical Analysis and Applications \textbf{377}, 370--383 (2011).
+\href{https://doi.org/10.1016/j.jmaa.2010.10.067}{doi:10.1016/j.jmaa.2010.10.067}.
+Theorem numbering follows \href{https://arxiv.org/abs/0910.2742v2}{arXiv:0910.2742v2}.
+\bibitem{agq}
+H. Ammari, Y. Gao and J. Qiu, \emph{The Maxwell Bethe--Sommerfeld problem I.
+Thin-layer induction and results for planar TE modes},
+\href{https://arxiv.org/abs/2611.20188v1}{arXiv:2611.20188v1} (2026),
+Theorem 1.1 and Sections 1.3 and 2.
+
+
+\bibitem{mai19}
+L. Maiwald, T. Sommer, M. Schulz, M. Eich and A. Yu. Petrov,
+\emph{The limits for complete photonic bandgaps in low-contrast media},
+\href{https://arxiv.org/abs/1909.09521}{arXiv:1909.09521} (2019).
+\bibitem{mai22}
+L. Maiwald, T. Sommer, M. S. Sidorenko, R. R. Yafyasov,
+M. E. Mustafa, M. Schulz, M. V. Rybin, M. Eich and A. Yu. Petrov,
+\emph{Control over Light Emission in Low-Refractive-Index Artificial
+Materials Inspired by Reciprocal Design}, Advanced Optical Materials
+\textbf{10}, 2100785 (2022).
+\href{https://doi.org/10.1002/adom.202100785}{doi:10.1002/adom.202100785}.
+\bibitem{saha}
+S. Saha, M. E. Mustafa, M. Eich and A. Yu. Petrov,
+\emph{10 dB emission suppression in a structured low index medium},
+J. Opt. Soc. Am. B \textbf{40}, 900--904 (2023).
+\href{https://doi.org/10.1364/JOSAB.477576}{doi:10.1364/JOSAB.477576}.
+\bibitem{itin}
+A. Itin, \emph{Packing the Bragg sphere: complete three-dimensional
+photonic band gaps at the refractive index of polymers (1.55)},
+\href{https://arxiv.org/abs/2611.32789v1}{arXiv:2611.32789v1}
+(2026), especially Table I and Supplementary Sections S5--S7.
+\bibitem{dfl}
+D. Damanik, J. Fillman and M. Luki\'c, \emph{Limit-periodic continuum
+Schr\"odinger operators with zero measure Cantor spectrum},
+J. Spectr. Theory \textbf{7}, 1101--1118 (2017), Lemmas 2.3 and 3.1.
+\href{https://doi.org/10.4171/JST/186}{doi:10.4171/JST/186}.
+\bibitem{efgl}
+B. Eichinger, J. Fillman, E. Gwaltney and M. Luki\'c,
+\emph{Limit-periodic Dirac operators with thin spectra},
+J. Funct. Anal. \textbf{283}, 109711 (2022), Lemma 3.1.
+\href{https://doi.org/10.1016/j.jfa.2022.109711}{doi:10.1016/j.jfa.2022.109711}.
+\bibitem{dfg}
+D. Damanik, J. Fillman and A. Gorodetski, \emph{Multidimensional
+Almost-Periodic Schr\"odinger Operators with Cantor Spectrum},
+Ann. Henri Poincar\'e \textbf{20}, 1393--1402 (2019), Theorem 1.1 and
+Remark 1.3(5).
+\href{https://doi.org/10.1007/s00023-019-00768-5}{doi:10.1007/s00023-019-00768-5}.
+\bibitem{ce}
+K. D. Cherednichenko and J. A. Evans,
+\emph{Full Two-Scale Asymptotic Expansion and Higher-Order Constitutive
+Laws in the Homogenization of the System of Quasi-static Maxwell Equations},
+Multiscale Model. Simul. \textbf{14}, 1513--1539 (2016), Theorem 3.1.
+\href{https://doi.org/10.1137/15M1042103}{doi:10.1137/15M1042103}.
+\bibitem{cr}
+A. Ciattoni and C. Rizza,
+\emph{Nonlocal homogenization theory in metamaterials: Effective
+electromagnetic spatial dispersion and artificial chirality},
+Phys. Rev. B \textbf{91}, 184207 (2015).
+\href{https://doi.org/10.1103/PhysRevB.91.184207}{doi:10.1103/PhysRevB.91.184207}.
+\end{thebibliography}
+\end{document}

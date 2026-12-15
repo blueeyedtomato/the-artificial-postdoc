@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfaf4">
+<meta name="author" content="John Wyrwas">
+<meta name="description" content="Compare specific designs at a refractive-index ratio of 1.50. Share a stronger bound, a Lean proof or a reproducible correction.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Artificial Postdoc">
+<meta property="og:title" content="Photonic bandgap challenge">
+<meta property="og:description" content="Compare specific designs at a refractive-index ratio of 1.50. Share a stronger bound, a Lean proof or a reproducible correction.">
+<title>Photonic bandgap challenge · The Artificial Postdoc</title>
+<link rel="stylesheet" href="note.css">
+<script defer src="note.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#note">Skip to article</a>
+<header><a class="brand" href="https://blueeyedtomato.github.io/the-artificial-postdoc/"><svg viewBox="0 0 46 34" aria-hidden="true" fill="none" stroke="#233b93" stroke-width="2.3"><ellipse cx="23" cy="17" rx="7" ry="16" transform="rotate(-42 23 17)"/><ellipse cx="23" cy="17" rx="7" ry="16" transform="rotate(42 23 17)"/><path d="M1 17h44"/><circle cx="23" cy="17" r="4" fill="#ed522a" stroke="#fbfaf4" stroke-width="1.4"/></svg><span>The <i>Artificial</i> Postdoc<b>.</b></span></a>
+<nav aria-label="On this site"><a href="index.html">Read the note</a><a href="#share-an-entry">Enter</a></nav></header>
+<main id="note"><article class="reading board"><div class="kicker">The Artificial Postdoc &nbsp; / &nbsp; Open problem</div><h1 id="photonic-bandgap-challenge">Photonic bandgap challenge</h1>
+<p>How wide a complete photonic bandgap can you achieve in a three-dimensional repeating pattern of two transparent materials at an index ratio of <strong>1.50</strong>?</p>
+<p>The lowest ratio in <a href="https://arxiv.org/abs/2611.32789v1">A. Itin’s November 2026 preprint</a> is 1.547. Table S6a reports numerical evidence for a gap above band 136 on a body-centered cubic lattice. Fixing the target a little lower lets us compare designs on equal terms. The <a href="photonic-bandgap.pdf">candidate paper</a> offers no scored design.</p>
+<h2 id="the-board">The board</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Track</th>
+<th>What counts</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Numerical designs</td>
+<td>Reproducible positive gap estimate at 1.50, with resolution and sampling checks</td>
+<td>Open</td>
+</tr>
+<tr class="even">
+<td>Certified designs</td>
+<td>Rigorous positive lower bound on a specific design’s gap at 1.50, for all wave vectors</td>
+<td>Open</td>
+</tr>
+<tr class="odd">
+<td>Bounds and proofs</td>
+<td>Stronger estimates, Lean results and reproducible corrections</td>
+<td>Open</td>
+</tr>
+</tbody>
+</table></div>
+<p>Numerical leads and certified designs are ranked separately by fractional gap width. The third track credits contributions by name and links to the exact result. A negative finding can be just as useful as a new design.</p>
+<h2 id="enter-a-design">Enter a design</h2>
+<ol type="1">
+<li>Use an infinite three-dimensional periodic medium. Take the two indices to be 1 and 1.50, so the relative permittivities are 1 and 2.25. Both phases must have positive volume. Use scalar, lossless, nondispersive materials with relative permeability one. Any period lattice is welcome.</li>
+<li>Supply lattice vectors and geometry in a reusable form, such as a level-set equation with parameters, a mesh or a generator. Give the repeating cell size in wavelengths at the middle of the gap, measured in the lower-index material. Report the smallest feature, your definition of that size and the resolution used to represent it.</li>
+<li>Use the full electromagnetic equations in three dimensions with both polarizations. Specify a band pair. Let <strong>L</strong> be the greatest frequency of the lower band and <strong>U</strong> the least frequency of the next band over the entire Brillouin zone, the set of distinct wave vectors for a repeating cell. Use a consistent convention for physical bands near zero frequency. A gap requires <strong>U &gt; L &gt; 0</strong>.</li>
+<li>Report the score as a percentage, <strong>100 × 2(U − L)/(U + L)</strong>. Post both edges, the band numbers and where the edges occur. For a numerical lead, report estimates and repeat with a finer spatial or Fourier resolution and a denser three-dimensional wave-vector search. Include off-symmetry points and search near the estimated edges. A plot along symmetry lines, a finite transmission dip or a dimmer source alone cannot establish a complete gap.</li>
+<li>For certification, bound L from above and U from below, including discretization and all wave vectors. Score the positive interval those bounds leave. Include the proof or a checkable certificate. A reproducible simulation is welcome on the numerical board while certification remains open.</li>
+</ol>
+<h2 id="improve-the-argument">Improve the argument</h2>
+<ul>
+<li><strong>A wider guarantee.</strong> Let δ be the larger index divided by the smaller one, minus one. For all sufficiently small positive δ the paper proposes a lower bound on the best fractional width of c × δ¹⁷⁶, with c positive and independent of δ. Give a rigorous bound with a smaller exponent and a uniform positive constant, or a meaningful explicit constant and validity range. State any additional restrictions.</li>
+<li><strong>A smaller pattern.</strong> At fixed contrast and a stated gap target, improve a reproducible construction’s period in wavelengths. Separately, a stronger <em>necessary</em> size bound can exclude designs that are too small. Proposition 7.1 gives a proposed bound of this second kind for a cubic cell.</li>
+<li><strong>An argument we can check.</strong> The paper gives no explicit geometry or set of numerical constants. Show where a specific lemma, estimate or equation fails. Ruling out <em>all</em> media at a given ratio would be a much stronger result.</li>
+<li><strong>A Lean contribution.</strong> Try the integral identity in <a href="lean/Proof-map.md">the proof map</a> for degrees 3 through 88, or the two inputs in <a href="lean/Bandgap/Reduction.lean">Reduction.lean</a>. Give the declaration names, exact build commands and dependency audit. Completing this lemma would still leave the Maxwell construction.</li>
+</ul>
+<h2 id="share-an-entry">Share an entry</h2>
+<p>Open a <a href="https://github.com/blueeyedtomato/the-artificial-postdoc/issues">public issue in the notebook</a> titled <strong>Photonic bandgap challenge — [short result]</strong>. Include the following.</p>
+<ul>
+<li>Contributor names as they should appear on the board and a stable link to the work.</li>
+<li>Track, claim, assumptions and the evidence behind it. For a correction, identify the equation or Lean declaration and link to the exact text you checked.</li>
+<li>Code, input files, versions, run command, expected results and uncertainty. For a purely mathematical entry, supply the derivation and any verification files.</li>
+<li>Prior work, the comparison you made and whether anyone else reproduced the result. Credit the original designers for a reproduced geometry.</li>
+</ul>
+<div class="copyrow"><button data-entry="true" class="copy">Copy entry template</button><span role="status" id="copied"></span></div><p>If you use the challenge, please cite <a href="index.html">the original note</a> by John Wyrwas in <em>The Artificial Postdoc</em>. A listing does not imply peer review.</p>
+<p><a href="index.html">Read the note</a> · <a href="photonic-bandgap.pdf">See the paper</a> (<a href="https://doi.org/10.5281/zenodo.25252695">DOI 10.5281/zenodo.25252695</a>) · <a href="CITATION.bib">Citation files</a></p>
+</article></main>
+<footer><a href="https://blueeyedtomato.github.io/the-artificial-postdoc/">The Artificial Postdoc</a><a href="photonic-bandgap.pdf">Paper</a><a href="lean/README.md">Lean</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

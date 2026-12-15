@@ -1,0 +1,12 @@
+Independent check using direct lattice convolution
+Momentum interpolation points 20 rank 20
+Largest residual norms by order, h^1 to h^5
+  on simplex nodes: [0.00000000e+00 2.27386801e-16 6.66008059e-15 1.67115793e-14
+ 2.60918615e-13]
+  on monomial coefficients: [0.00000000e+00 2.27386801e-16 6.45208424e-15 5.06023992e-14
+ 6.97085013e-13]
+Largest residual through order 5 on six unit probes: 2.6091861451622464e-13
+Predicted error/h^6 at leading order for six unit probes: [68.48478014 68.46542166 68.43326489 68.28484413 68.4110137  68.61136708]
+Maximum leading coefficient norm: 68.6113670794189
+Direct finite-h residual for h=0.02, probe 5, K=13: 8.576011161551191e-09
+Absolute difference from FFT residual norm: 7.69797439098999e-19

@@ -1,0 +1,8 @@
+d= 2  L2/c_m signs and values: 10 -2
+d= 4  L2/c_m signs and values: 70/3 -26/3
+d= 6  L2/c_m signs and values: 42 -18
+d= 88  L2/c_m signs and values: 16198/3 -8090/3
+Matched both contractions at 44 even degrees on 21 determining symmetric matrices, 1848 exact scalar checks.
+Matched all 88 signed witnesses.
+Dimension of full weight target space: 549720
+Negative control: common-radius cancellation at d=2,4,6 fails by a positive quadratic form.

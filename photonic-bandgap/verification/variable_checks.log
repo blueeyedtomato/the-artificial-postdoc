@@ -1,0 +1,20 @@
+matched all h<=1/64, min weight lower estimate 0.0026106450020982217 max tensor deviation upper estimate 0.6910540698642788
+matched Taylor coefficient norms through five on the incident wave [7.686199955583826e-18, 1.419207086389767e-16, 2.929022397353868e-15, 2.81965561424609e-15, 5.766532208163777e-15]
+frozen all h<=1/64, min weight lower estimate 0.0026106522420149833 max tensor deviation upper estimate 0.6910479324620857
+frozen Taylor coefficient norms through five on the incident wave [7.686199955583826e-18, 1.419207086389767e-16, 2.9217341946923216e-15, 0.17677669529663678, 0.049841253827749045]
+frozen fourth coefficient, predicted 0.17677669529663687 norm of computed minus predicted 2.1970352793305793e-15
+matched predicted sixth coefficient, full 45.91216074988009 central 22.465867533782554
+matched full and central orders
+ [[6.05769525 6.2556014 ]
+ [6.00812698 6.10017149]
+ [6.0006461  6.04429056]
+ [5.99963514 6.02077007]]
+frozen full and central orders
+ [[4.00381469 4.00206061]
+ [4.00094663 4.00083014]
+ [4.00040697 4.00039946]
+ [4.0001983  4.00019783]]
+('matched', 0.015625) relative changes in full and central norms [9.67395053e-11 2.79060552e-10]
+('frozen', 0.015625) relative changes in full and central norms [1.54232183e-12 1.55397917e-12]
+('matched', 0.0009765625) relative changes in full and central norms [9.88754185e-07 5.21637479e-06]
+('frozen', 0.0009765625) relative changes in full and central norms [1.86421989e-11 1.86428650e-11]

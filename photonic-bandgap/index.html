@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfaf4">
+<meta name="author" content="John Wyrwas">
+<meta name="description" content="How similar can two transparent materials be and still block a band of light in every direction? In one proposed proof, a single repeat of the pattern would dwarf the observable universe.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Artificial Postdoc">
+<meta property="og:title" content="Can two nearly identical materials stop a color of light?">
+<meta property="og:description" content="How similar can two transparent materials be and still block a band of light in every direction? In one proposed proof, a single repeat of the pattern would dwarf the observable universe.">
+<title>Can two nearly identical materials stop a color of light? · The Artificial Postdoc</title>
+<link rel="stylesheet" href="note.css">
+<script defer src="note.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#note">Skip to article</a>
+<header><a class="brand" href="https://blueeyedtomato.github.io/the-artificial-postdoc/"><svg viewBox="0 0 46 34" aria-hidden="true" fill="none" stroke="#233b93" stroke-width="2.3"><ellipse cx="23" cy="17" rx="7" ry="16" transform="rotate(-42 23 17)"/><ellipse cx="23" cy="17" rx="7" ry="16" transform="rotate(42 23 17)"/><path d="M1 17h44"/><circle cx="23" cy="17" r="4" fill="#ed522a" stroke="#fbfaf4" stroke-width="1.4"/></svg><span>The <i>Artificial</i> Postdoc<b>.</b></span></a>
+<nav aria-label="On this site"><a href="#how-big-is-one-repeat">Try it</a><a href="challenge.html">Challenge</a><a href="#cite">Cite</a></nav></header>
+<main id="note"><section class="sheet s1"><div class="folio"><span>The <i>Artificial</i> Postdoc<b>.</b></span><small>The question &nbsp; / &nbsp; 01</small></div>
+<div class="hero"><div><div class="kicker">Optics &amp; AI &nbsp; / &nbsp; Research note &nbsp; / &nbsp; 2026</div><h1>Can two nearly identical materials <em>stop a color of light?</em></h1>
+<div class="status">Candidate solution · Not peer reviewed</div></div>
+<figure><img src="layers.svg" alt="A stack of transparent layers sends back a faint reflection from each surface." width="480" height="292"><figcaption>An ordinary layered mirror, not the proposed three-dimensional pattern.</figcaption></figure></div>
+<div class="reading">
+<p>I forgot to specify that the sample had to fit in the observable universe.</p>
+<p>I’d asked my artificial postdoc how similar two transparent materials could be and still block a band of light in every direction. Our tentative answer is <em>as similar as you like</em>.</p>
+<p>For blue-green light in air, a single repeat of the pattern in our proposed proof would measure more than <strong>10<sup>63</sup> meters</strong> across. We don’t know how much smaller we could make it.</p>
+<h2 id="try-sending-light-sideways">Try sending light sideways</h2>
+<p>Look at a lamp’s reflection in a window at night. You can often make out two faint copies of the bulb, one from each face of the glass.</p>
+<p>Each reflection comes from a change in <strong>refractive index</strong>, a measure of how much a material slows a light wave. For light hitting the glass head-on, the closer the two indices are, the fainter the reflection.</p>
+<p>You can make an excellent mirror out of a lot of lousy reflectors. Stack thin films of two materials and choose the thicknesses so the faint reflections arrive in step for one color. Almost all of that light can bounce back.</p>
+<p>Light can still travel <em>along</em> the layers.</p>
+<p>A <strong>complete photonic bandgap</strong> is a range of frequencies where light can’t travel through the interior in <em>any</em> direction, no matter which way its electric field points. We assume the pattern repeats forever and neither material absorbs light.</p>
+<p>Once you’ve closed off every path, you can put one back exactly where you want it. A line of deliberate defects in the pattern can guide light across a chip.</p>
+</div>
+<div class="foot"><span>The Artificial Postdoc</span><span>Candidate solution &nbsp; · &nbsp; Not peer reviewed</span></div></section><section class="sheet s2"><div class="folio"><span>The <i>Artificial</i> Postdoc<b>.</b></span><small>The calculation &nbsp; / &nbsp; 02</small></div>
+<div class="reading"><h2 id="how-close-is-too-close">How close is too close?</h2>
+<blockquote>
+<p>If the argument holds, two transparent materials can block a band of light in every direction even if their refractive indices differ only in the hundredth decimal place.</p>
+</blockquote>
+<p>Any difference would do. At exactly equal indices, light sees a uniform material.</p>
+<p><a href="https://doi.org/10.1002/adom.202100785">Maiwald and colleagues</a> predicted complete gaps at any contrast in patterns that never repeat exactly. In their 3D simulations and a <a href="https://doi.org/10.1364/JOSAB.477576">follow-up by Saha and colleagues</a>, a light source inside the pattern emitted about a tenth of its usual power. That’s about 10 dB of suppression. Some light still escaped.</p>
+<p>Our <a href="photonic-bandgap.pdf">paper</a> deals with patterns that repeat exactly. It’s tempting to build a mirror for each of the three axes. That leaves every angle in between to check.</p>
+<p>In our simpler model, the square of a wave’s frequency is a sum of three numbers, one from each axis. That goes for diagonal waves, too. We squeeze the allowed numbers on each axis into such narrow ranges that even after we take <em>every possible sum</em>, a whole interval is missing.</p>
+<p>I’d especially like a second pair of eyes on the jump from this model to Maxwell’s equations for light. We use fine patterns to mimic the model, then even finer layers to make those patterns out of just two materials. The gap has to survive both steps.</p>
+<h3 id="how-big-is-one-repeat">How big is one repeat?</h3>
+<p>Suppose the indices differ by one part in a million. The gap can span at most a millionth of its center frequency, a tiny slice of what we’d call blue-green.</p>
+<p>At a wavelength of 500 nanometers in the lower-index material, <a href="photonic-bandgap.pdf">Proposition 7.1</a> rules out repeating cubes smaller than about <strong>31.25 wavelengths</strong>, or <strong>16 micrometers</strong>. A cube that size might still fail.</p>
+<aside class="demo" aria-labelledby="demo-title">
+<div class="demo-head"><div><div class="kicker">Try the size bound</div><label id="demo-title" for="contrast">Index difference of <strong id="parts">1 part in 1,000,000</strong></label></div><button type="button" id="reset">Reset</button></div>
+<input aria-describedby="size-explain" id="contrast" type="range" min="2" max="9" value="6" step="1">
+<div class="scale"><span>More different</span><span>More alike</span></div>
+<output for="contrast" aria-live="polite"><span id="waves">31.25</span> wavelengths <span class="equiv">≈ <span id="length">15.62</span> µm</span></output>
+<p id="size-explain">The calculation rules out cubes smaller than this. It assumes a wavelength of 500 nm in the material with the lower index. The slider shows the difference relative to that index.</p>
+<details><summary>See the calculation</summary>
+<p>Divide the larger index by the smaller one to get ρ. Set δ = ρ − 1. In wavelengths, equation (16) gives the lower bound (∛(1 + 2ρ/δ) − 1)/(4ρ). Multiply by 0.5 to convert to micrometers here. The equality case δ = 0 lies outside the formula.</p></details>
+<noscript>The initial example uses a one-part-per-million difference. Enable JavaScript to change it.</noscript>
+</aside><div class="printonly examples"><table>
+<caption>Proposed lower bound on a repeating cube’s side at 500 nm</caption>
+<thead><tr><th>Relative index difference</th><th>Wavelengths</th><th>Side length</th></tr></thead>
+<tbody><tr><td>1 in 1,000</td><td>2.90</td><td>1.45 µm</td></tr><tr><td>1 in 1,000,000</td><td>31.25</td><td>15.62 µm</td></tr><tr><td>1 in 1,000,000,000</td><td>314.73</td><td>157.37 µm</td></tr></tbody></table></div>
+
+<p>Try one part in a billion. The lower bound grows about tenfold, to 157 micrometers. I’d love to know how much of the distance from there to 10<sup>63</sup> meters is our own mathematical clumsiness.</p>
+</div>
+<div class="foot"><span>The Artificial Postdoc</span><span>Candidate solution &nbsp; · &nbsp; Not peer reviewed</span></div></section><section class="sheet s3"><div class="folio"><span>The <i>Artificial</i> Postdoc<b>.</b></span><small>The challenge &nbsp; / &nbsp; 03</small></div>
+<div class="reading"><h2 id="a-lucky-draw">A lucky draw</h2>
+<p>Start the random number generator at 1713 and our <a href="verification/README.md">worked example</a> runs. Change it to 1712 and it fails at the first step.</p>
+<p>We need to mix 171 fine patterns in the right proportions, with a positive share for each. We don’t have a complete record of the original search. When we went back and checked 440 starting values, <strong>205 failed that first test</strong>.</p>
+<p>In another test we left out a correction for how the pattern varies from place to place. The last time we halved the spacing, the error in the wave equation fell by a factor of about <strong>16</strong>. With the correction it fell by a factor of about <strong>64</strong>. That test covered just one direction.</p>
+<p><a href="lean/README.md">Lean</a> is a proof checker. Ask it to check “if A, then B” and it will insist that every step from A to B follows. You still owe it A.</p>
+<p>Lean verifies that equal indices can’t work. It also proves that a positive mix exists when the equations involve powers up to degree two. We need degree <strong>88</strong>. The <a href="lean/Proof-map.md">proof map</a> shows how much of the argument remains unchecked.</p>
+<h2 id="challenge">The challenge</h2>
+<p>For years the best established 3D designs needed one material’s index to be about 1.9 times the other’s. <a href="https://arxiv.org/abs/2611.32789v1">A. Itin</a> reported numerical evidence for a complete gap near 1.55.</p>
+<p>I picked <strong>1.50</strong> because that’s about the ratio between a printable polymer and air. How wide a gap can you get at that ratio?</p>
+<p>Share the shape, the smallest feature and code someone else can run. The <a href="challenge.html">board</a> scores simulations and certified gaps separately. I’d also welcome a better bound or a calculation showing where our argument fails.</p>
+<a class="button main" href="challenge.html">See the board and enter →</a><h2 id="who-did-what">Who did what</h2>
+<p>I posed the question and directed the project. OpenAI’s GPT-6.3 Astra (Astra 6.3) developed the scientific and mathematical argument. Anthropic’s Claude Opus 5.5 critiqued it. OpenAI Codex helped revise the paper, run the tests, develop the Lean companion and write this article. The paper hasn’t had independent human peer review.</p>
+<section id="cite"><p>If you quote the article or take up the challenge, please cite <strong>John Wyrwas</strong>, “Can two nearly identical materials stop a color of light?” in <em>The Artificial Postdoc</em> (2026). For the mathematics, cite the <a href="photonic-bandgap.pdf">paper</a> (<a href="https://doi.org/10.5281/zenodo.25252695">DOI 10.5281/zenodo.25252695</a>).</p>
+<div class="copyrow">
+<button class="copy" data-text="John Wyrwas. “Can two nearly identical materials stop a color of light?” The Artificial Postdoc (2026).">Copy article citation</button>
+<button class="copy" data-paper="true" data-text="John Wyrwas. “Complete photonic bandgaps at arbitrarily small refractive-index contrast.” Zenodo preprint (2026). Candidate solution, not peer reviewed.">Copy paper citation</button>
+<button class="copy" data-quote="true">Copy quote with credit</button>
+<span role="status" id="copied"></span></div></section><p class="resources"><a href="photonic-bandgap.pdf">Paper</a> · <a href="verification/README.md">Reproduce the tests</a> · <a href="lean/Audit-results.txt">Lean audit</a> · <a href="challenge.html">Challenge rules</a> · <a href="CITATION.bib">BibTeX</a></p>
+<p class="resources"><a href="article.pdf">Printable article</a> · <a href="sources.md">Sources</a></p></div>
+<div class="foot"><span>The Artificial Postdoc</span><span>Candidate solution &nbsp; · &nbsp; Not peer reviewed</span></div></section></main>
+<footer><a href="https://blueeyedtomato.github.io/the-artificial-postdoc/">The Artificial Postdoc</a><a href="photonic-bandgap.pdf">Paper</a><a href="lean/README.md">Lean</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

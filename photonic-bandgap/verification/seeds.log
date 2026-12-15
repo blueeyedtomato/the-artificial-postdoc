@@ -1,0 +1,37 @@
+seed 1713 max difference vs stored initial weights 0.0
+Status 0 = HiGHS success, 2 = HiGHS infeasible. Exact sign checks separate.
+Block 0-39 is contained in block 0-399.
+seeds 0-39 (40)
+ positive 25 infeasible 15 unresolved 0
+ LP status counts {0: 25, 1: 0, 2: 15, 3: 0, 4: 0}
+ ranks [81]
+ condition min/median/max 169.6474794387288 208.63105722944977 249.62380651620725
+ margin min/Q1/median/Q3/max 0.000597932230810049 0.022832046930473134 0.04351518164894617 0.06330338092057336 0.1386280870093191
+ minimum/maximum margin seeds 5 20
+ positive margins strictly below / equal / above 1713 22 0 3
+seeds 1700-1739 (40)
+ positive 22 infeasible 18 unresolved 0
+ LP status counts {0: 22, 1: 0, 2: 18, 3: 0, 4: 0}
+ ranks [81]
+ condition min/median/max 170.69173505688215 204.25960816493665 238.7688581216945
+ margin min/Q1/median/Q3/max 0.002541972690271795 0.012941823189928115 0.04411264131922362 0.06323339118509243 0.10657591315439176
+ minimum/maximum margin seeds 1711 1715
+ positive margins strictly below / equal / above 1713 20 1 1
+seeds 0-399 (400)
+ positive 213 infeasible 187 unresolved 0
+ LP status counts {0: 213, 1: 0, 2: 187, 3: 0, 4: 0}
+ ranks [81]
+ condition min/median/max 168.74421911045945 203.8119285672072 251.49409185177515
+ margin min/Q1/median/Q3/max 0.00023806737957802663 0.017407589305005466 0.040068746704637184 0.062131058407166234 0.1386280870093191
+ minimum/maximum margin seeds 320 20
+ positive margins strictly below / equal / above 1713 191 0 22
+1713 margin 0.08685538590519527 minimum 0.004584751867065043
+All seeds, largest discrepancy with rational matrix 2.220446049250313e-16
+ largest residual 5.551115123125783e-16
+ largest residual_exact_float 4.0632494777593345e-16
+ largest right_defect 2.9832122928674034e-06
+ largest correction_bound 5.467235928560665e-14
+ smallest raw positive weight 1.2847943972619953e-05
+ smallest dual column pairing 0.9999999997052128
+ least negative dual target -0.9999999999993463
+All exact sign checks passed. Numerical LP margins only, no optimality certificate.

@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+type: software
+title: "The Artificial Postdoc — Photonic bandgap calculations and Lean companion"
+message: >-
+  For the challenge, cite the article by John Wyrwas.
+  For the mathematics, cite the preprint at https://doi.org/10.5281/zenodo.25252695 with its contributor roles.
+  CITATION.bib has separate records for the article, manuscript and Lean companion.
+authors:
+  - family-names: Wyrwas
+    given-names: John
+url: "https://blueeyedtomato.github.io/the-artificial-postdoc/photonic-bandgap/"
+repository-code: "https://github.com/blueeyedtomato/the-artificial-postdoc"
+abstract: >-
+  John Wyrwas posed the question, orchestrated the project and is responsible
+  for this release. Astra 6.3 (GPT-6.3 Astra, OpenAI) developed the scientific
+  and mathematical argument. Claude Opus 5.5 (Anthropic) provided AI critique,
+  which is not peer review. OpenAI Codex assisted with revision, numerical
+  checks, the Lean companion and the article. This is a candidate solution
+  without independent human peer review. The Lean project verifies parts of
+  the argument; the principal claim remains open.
+preferred-citation:
+  type: blog
+  title: "Can two nearly identical materials stop a color of light?"
+  authors:
+    - family-names: Wyrwas
+      given-names: John
+  collection-title: "The Artificial Postdoc"
+  year: 2026
+  month: 12
+  url: "https://blueeyedtomato.github.io/the-artificial-postdoc/photonic-bandgap/"
+  notes: "Introduces the photonic bandgap challenge. Related preprint DOI 10.5281/zenodo.25252695."
+references:
+  - type: unpublished
+    status: preprint
+    title: "Complete photonic bandgaps at arbitrarily small refractive-index contrast"
+    authors:
+      - family-names: Wyrwas
+        given-names: John
+    year: 2026
+    month: 12
+    doi: "10.5281/zenodo.25252695"
+    url: "https://doi.org/10.5281/zenodo.25252695"
+    notes: "Zenodo preprint. Candidate solution, not peer reviewed. Science and mathematics by Astra 6.3 (OpenAI). AI critique by Claude Opus 5.5 (Anthropic). Revision, numerics and Lean by OpenAI Codex."

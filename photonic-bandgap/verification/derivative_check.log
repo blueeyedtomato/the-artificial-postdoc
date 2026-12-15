@@ -1,0 +1,14 @@
+PASS  2*(sqrt(w/2))^2 = w modulo z^4, w0=8, w1,w2,w3 arbitrary
+PASS  full S-L0 through z^5, including all powers of p and both markers
+PASS  formal self-adjointness separately at all five orders
+Below: q=e3, p along e1, entries after removing the path markers.
+PASS  r=1, d=0..2: new term w1*J_d at order 2+r+d
+PASS  r=2, d=0..1: new term w2*J_d at order 2+r+d
+PASS  r=3, d=0..0: new term w3*J_d at order 2+r+d
+PASS  z^4 p^0, (1/2) J_1(D w1), entry (1,3) = -Derivative(w1(x), x)
+PASS  z^5 p^0, (1/2) J_1(D w2), entry (1,3) = -Derivative(w2(x), x)
+PASS  z^4 DC: entry (3,3) = -32
+PASS  z^4 four jumps: entry (3,3) = 512
+PASS  z^5 DC: entry (3,3) = -4*w1(x)
+PASS  z^5 four jumps: entry (3,3) = 128*w1(x)
+All identities are exact symbolic equalities.

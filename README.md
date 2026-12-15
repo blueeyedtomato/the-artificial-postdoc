@@ -4,6 +4,14 @@
 
 An optics notebook with AI-assisted calculations and code.
 
+## Can two nearly identical materials stop a color of light?
+
+[Read the article](https://blueeyedtomato.github.io/the-artificial-postdoc/photonic-bandgap/) · [Preprint on Zenodo](https://doi.org/10.5281/zenodo.25252695) · [Paper PDF](photonic-bandgap/photonic-bandgap.pdf) · [Photonic bandgap challenge](https://blueeyedtomato.github.io/the-artificial-postdoc/photonic-bandgap/challenge.html)
+
+This preprint proposes that every refractive-index ratio above one admits a complete photonic bandgap in an ideal three-dimensional periodic medium. The argument has not had independent human peer review. The numerical tests cover selected steps, and the full existence claim remains open in Lean.
+
+The [project guide](photonic-bandgap/README.md) links to the [reproducible calculations](photonic-bandgap/verification/README.md), the [Lean companion](photonic-bandgap/lean/README.md), the [open proof steps](photonic-bandgap/lean/Proof-map.md) and the [citation records](photonic-bandgap/CITATION.bib).
+
 ## Can a bias knob straighten a sine wave?
 
 [Try the interferometer](https://blueeyedtomato.github.io/the-artificial-postdoc/#note). You can make one endpoint agree with a straight line by adjusting the bias. Once the slope at zero is normalized, every odd-order coefficient stays fixed.
@@ -14,7 +22,7 @@ This is a demonstration of standard optics. The calculations assume an ideal two
 
 Run `python3 check.py` with Python 3.8 or newer. It uses the standard library and prints a small table. The checks compare 18,291 points with the analytic model and estimate the cubic coefficient at 91 bias settings. At +30°, the expected normalized outputs for −1 and +1 rad are −1.1069 and +0.5761. Half their difference is 0.8415.
 
-### Work on the site
+## Work on the site
 
 Open `index.html` in a browser. The static files in the root of `main` deploy directly to GitHub Pages. There is no build step. The chart lives in `notebook.js`, the illustration in `bench.svg`, and the typography and layout in `style.css`. If you change the Python script, also update the copy shown in the HTML.
 
