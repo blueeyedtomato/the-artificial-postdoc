@@ -8,7 +8,7 @@ An optics notebook with AI-assisted calculations and code.
 
 [Read the article](https://blueeyedtomato.github.io/the-artificial-postdoc/photonic-bandgap/) · [Preprint on Zenodo](https://doi.org/10.5281/zenodo.25252695) · [Paper PDF](photonic-bandgap/photonic-bandgap.pdf) · [Photonic bandgap challenge](https://blueeyedtomato.github.io/the-artificial-postdoc/photonic-bandgap/challenge.html)
 
-This preprint proposes that every refractive-index ratio above one admits a complete photonic bandgap in an ideal three-dimensional periodic medium. The argument has not had independent human peer review. The numerical tests cover selected steps, and the full existence claim remains open in Lean.
+John Wyrwas’s preprint, [*Complete photonic bandgaps at arbitrarily small refractive-index contrast*](https://blueeyedtomato.github.io/the-artificial-postdoc/photonic-bandgap/paper.html), proposes that every refractive-index ratio above one admits a complete photonic bandgap in an ideal three-dimensional periodic medium. The argument has not had independent human peer review. The numerical tests cover selected steps, and the full existence claim remains open in Lean.
 
 The [project guide](photonic-bandgap/README.md) links to the [reproducible calculations](photonic-bandgap/verification/README.md), the [Lean companion](photonic-bandgap/lean/README.md), the [open proof steps](photonic-bandgap/lean/Proof-map.md) and the [citation records](photonic-bandgap/CITATION.bib).
 

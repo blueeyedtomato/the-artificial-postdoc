@@ -160,7 +160,7 @@ footer span{color:var(--dim)}
  .feature .review,.feature figcaption{font-size:.77rem}
 }
 @media(max-width:480px){
- .feature .tools{display:grid;grid-template-columns:auto 1fr;column-gap:1.5rem;justify-items:start}
+ .feature .tools{display:grid;grid-template-columns:auto auto 1fr;column-gap:1.5rem;justify-items:start}
  .feature .tools .button{grid-column:1/-1}
 }
 @media print{.feature{break-inside:avoid}.feature .tools{display:none}}

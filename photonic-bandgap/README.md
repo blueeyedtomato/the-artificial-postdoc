@@ -6,7 +6,7 @@
 
 | For readers interested in | Start here |
 | --- | --- |
-| The proposed argument | [Paper](photonic-bandgap.pdf) · [DOI 10.5281/zenodo.25252695](https://doi.org/10.5281/zenodo.25252695) · [LaTeX](photonic-bandgap.tex) |
+| The proposed argument | [Abstract and citation](https://blueeyedtomato.github.io/the-artificial-postdoc/photonic-bandgap/paper.html) · [PDF](photonic-bandgap.pdf) · [DOI 10.5281/zenodo.25252695](https://doi.org/10.5281/zenodo.25252695) · [LaTeX](photonic-bandgap.tex) |
 | The formalization | [Lean companion](lean/README.md) · [Proof map and open steps](lean/Proof-map.md) · [Audit output](lean/Audit-results.txt) |
 | The calculations | [Reproduction guide](verification/README.md) · [Variable-pattern data](verification/variable.csv) |
 | Quoting or building on this work | [BibTeX for all three contributions](CITATION.bib) · [Citation metadata](CITATION.cff) |
@@ -49,9 +49,11 @@ Copy [the LaTeX source](photonic-bandgap.tex) to an empty directory. The plots a
 
     latexmk -pdf -interaction=nonstopmode -halt-on-error photonic-bandgap.tex
 
-To rebuild the article and challenge pages from Markdown, run the following from this directory with Python 3 and Pandoc 3.1.11.1.
+To rebuild the article, challenge and preprint pages, run the following from this directory with Python 3 and Pandoc 3.1.11.1.
 
     python render.py
+
+The preprint page and its single-paper BibTeX and RIS downloads use the title and abstract from the LaTeX source, the manuscript record from `CITATION.bib` and the publication details in `render.py`. Keep `paper.html` beside the PDF. The two pages for general readers have their own canonical URLs and do not carry the paper’s citation tags.
 
 To export [article.pdf](article.pdf) as well, use a separate Python environment and set `CHROME_BIN` to your Chromium executable. The tested Linux build used headless Chromium 156.0.8078.79.
 

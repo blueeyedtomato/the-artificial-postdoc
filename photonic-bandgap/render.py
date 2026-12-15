@@ -1,6 +1,8 @@
-"""Rebuild the two static pages from Markdown with Python 3 and Pandoc 3."""
+"""Build the article, challenge, preprint landing page and citation downloads."""
 from pathlib import Path
 from html import escape
+import json
+import re
 import subprocess
 
 root = Path(__file__).resolve().parent
@@ -9,8 +11,88 @@ label = "Photonic bandgap challenge"
 source = (root / "blog.md").read_text(encoding="utf-8")
 title = source.splitlines()[0][2:]
 citation = f'John Wyrwas. “{title}” The Artificial Postdoc (2026).'
-paper_citation = ('John Wyrwas. “Complete photonic bandgaps at arbitrarily small refractive-index contrast.” '
-                  'Zenodo preprint (2026). Candidate solution, not peer reviewed.')
+# One scholarly landing page, in the same directory as its full-text PDF.
+base = home + 'photonic-bandgap/'
+paper_url = base + 'paper.html'
+pdf_url = base + 'photonic-bandgap.pdf'
+issued = '2026-12-15'
+author = 'John Wyrwas'
+tex = (root/'photonic-bandgap.tex').read_text(encoding='utf-8')
+paper_title = re.search(r'pdftitle=\{([^}]+)\}', tex).group(1)
+abstract = ' '.join(tex.split('Abstract.}', 1)[1].split('\n\n', 1)[0].split())
+if '\\' in abstract or not abstract.endswith('.'):
+    raise ValueError("Check the conversion of the LaTeX abstract to plain text")
+references = (root/'CITATION.bib').read_text(encoding='utf-8')
+bib = re.search(r'^@unpublished\{Wyrwas2026Bandgap,.*?^\}', references, re.M | re.S).group(0)
+doi = re.search(r'doi\s*=\s*\{([^}]+)\}', bib).group(1)
+doi_url = 'https://doi.org/' + doi
+if paper_title not in bib or doi_url not in tex or f'pdfauthor={{{author}}}' not in tex:
+    raise ValueError("Check the preprint title, author and DOI against the source")
+paper_citation = f'{author}. “{paper_title}.” Zenodo preprint ({issued[:4]}). Candidate solution, not peer reviewed.'
+
+def structured(data):
+    # A literal less-than sign must never close a script element in text.
+    payload = json.dumps({'@context': 'https://schema.org', **data}, indent=2,
+                         ensure_ascii=False).replace('<', r'\u003c')
+    return '<script type="application/ld+json">\n' + payload + '\n</script>'
+
+def write_paper_page():
+    subjects = ['Photonic bandgaps', 'Photonic crystals', 'Refractive-index contrast',
+                'Maxwell equations', 'Mathematical optics', 'Periodic media', 'Spectral theory']
+    description = ('John Wyrwas proposes a complete three-dimensional photonic band gap at '
+                   'every refractive-index ratio above one. Preprint, not peer reviewed.')
+    person = {'@type': 'Person', 'name': author}
+    record = structured({
+        '@type': 'ScholarlyArticle', '@id': paper_url + '#preprint',
+        'name': paper_title, 'headline': paper_title, 'url': paper_url, 'sameAs': doi_url,
+        'author': person, 'datePublished': issued, 'inLanguage': 'en',
+        'publisher': {'@type': 'Organization', 'name': 'Zenodo'},
+        'creativeWorkStatus': 'Preprint', 'description': description, 'abstract': abstract,
+        'identifier': {'@type': 'PropertyValue', 'propertyID': 'DOI', 'value': doi},
+        'keywords': subjects, 'isAccessibleForFree': True,
+        'license': 'https://creativecommons.org/licenses/by/4.0/',
+        'encoding': {'@type': 'MediaObject', 'contentUrl': pdf_url, 'encodingFormat': 'application/pdf'}
+    })
+    tags = {
+        'title': paper_title, 'author': author, 'publication_date': issued.replace('-', '/'),
+        'doi': doi, 'pdf_url': pdf_url, 'abstract_html_url': paper_url, 'language': 'en'
+    }
+    meta = '\n'.join(f'<meta name="citation_{name}" content="{escape(value)}">' for name, value in tags.items())
+    head = f'''{meta}
+<link rel="alternate" type="application/pdf" href="{pdf_url}">
+<link rel="alternate" type="application/x-bibtex" href="{base}paper.bib">
+<link rel="alternate" type="application/x-research-info-systems" href="{base}paper.ris">
+{record}'''
+    body = f'''<article id="preprint" class="reading preprint">
+<div class="kicker">Mathematical optics &nbsp; / &nbsp; Preprint</div>
+<h1 class="citation_title">{escape(paper_title)}</h1>
+<p class="citation_author">{author}</p>
+<div class="publine"><time datetime="{issued}">15 December 2026</time><span>Candidate solution · Not peer reviewed</span></div>
+<div class="paperlinks"><a class="button main" href="photonic-bandgap.pdf">Read the paper <span>PDF · 28 pages</span></a>
+<a href="{doi_url}">DOI {doi}</a></div>
+<h2 id="abstract">Abstract</h2>
+<p>{escape(abstract)}</p>
+<p class="plain"><a href="./">Read the plain-language article <span aria-hidden="true">→</span></a></p>
+<section id="cite" aria-labelledby="cite-heading">
+<h2 id="cite-heading">Cite this preprint</h2>
+<p>{escape(paper_citation)} <a href="{doi_url}">{doi_url}</a></p>
+<div class="copyrow"><button class="copy" data-paper="true" data-text="{escape(paper_citation)}">Copy citation</button>
+<a href="paper.bib" download>BibTeX</a><a href="paper.ris" download>RIS</a>
+<span role="status" id="copied"></span></div></section>
+<h2>Supporting materials</h2>
+<ul><li><a href="photonic-bandgap.tex">LaTeX source</a> with figures and references</li>
+<li><a href="verification/README.md">Numerical tests</a> of the effective operator</li>
+<li><a href="lean/Proof-map.md">Lean proof map</a> with verified and open steps</li></ul>
+<p class="credit">John Wyrwas posed the question, directed the project and takes responsibility for the manuscript. Astra 6.3 (GPT-6.3 Astra, OpenAI) developed the scientific and mathematical argument. Claude Opus 5.5 (Anthropic) provided AI critique. OpenAI Codex assisted with revisions, numerical checks and the Lean companion. The manuscript has not had independent human peer review.</p>
+</article>'''
+    (root/'paper.html').write_text(wrap(body, paper_head=head, paper_description=description), encoding='utf-8')
+    (root/'paper.bib').write_text(bib + '\n', encoding='utf-8')
+    ris = ['TY  - UNPB', 'AU  - Wyrwas, John', 'TI  - ' + paper_title,
+           'PY  - ' + issued[:4], 'DA  - ' + issued.replace('-', '/'), 'PB  - Zenodo',
+           'DO  - ' + doi, 'UR  - ' + doi_url, 'L1  - ' + pdf_url, 'AB  - ' + abstract,
+           *['KW  - ' + term for term in subjects],
+           'N1  - ' + re.search(r'note\s*=\s*\{([^}]+)\}', bib).group(1), 'ER  - ']
+    (root/'paper.ris').write_bytes(('\r\n'.join(ris) + '\r\n').encode('utf-8'))
 
 def convert(part):
     html = subprocess.check_output(
@@ -19,12 +101,27 @@ def convert(part):
     return html.replace('href="CHALLENGE.md"', 'href="challenge.html"').replace(
         'href="blog.md"', 'href="index.html"').replace('10⁶³', '10<sup>63</sup>')
 
-def wrap(body, board=False):
+def wrap(body, board=False, *, paper_head=None, paper_description=None):
     heading = label if board else title
     description = ("Compare specific designs at a refractive-index ratio of 1.50. Share a stronger bound, a Lean proof or a reproducible correction." if board else
         "How similar can two transparent materials be and still block a band of light in every direction? In one proposed proof, a single repeat of the pattern would dwarf the observable universe.")
     nav = ('<a href="index.html">Read the note</a><a href="#share-an-entry">Enter</a>' if board else
         '<a href="#how-big-is-one-repeat">Try it</a><a href="challenge.html">Challenge</a><a href="#cite">Cite</a>')
+    url = base + ('challenge.html' if board else '')
+    extra = ''
+    if paper_head:
+        heading, description, url, extra = paper_title, paper_description, paper_url, paper_head
+        nav = '<a href="./">Read the note</a><a href="#cite">Cite</a><a href="challenge.html">Challenge</a>'
+    else:
+        nav = '<a href="paper.html">Preprint</a>' + nav
+        if not board:
+            extra = structured({
+                '@type': 'BlogPosting', 'headline': heading, 'url': base, 'datePublished': issued,
+                'author': {'@type': 'Person', 'name': author}, 'description': description,
+                'citation': {'@type': 'ScholarlyArticle', '@id': paper_url + '#preprint',
+                             'name': paper_title, 'url': paper_url, 'sameAs': doi_url}
+            })
+    page_title = heading if paper_head else heading + ' · The Artificial Postdoc'
     return f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -36,7 +133,11 @@ def wrap(body, board=False):
 <meta property="og:site_name" content="The Artificial Postdoc">
 <meta property="og:title" content="{escape(heading)}">
 <meta property="og:description" content="{escape(description)}">
-<title>{escape(heading)} · The Artificial Postdoc</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23233b93'/%3E%3Cpath d='M5 24Q14 1 24 24T43 24' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='24' cy='24' r='5' fill='%23f56128'/%3E%3C/svg%3E">
+<link rel="canonical" href="{url}">
+<meta property="og:url" content="{url}">
+<title>{escape(page_title)}</title>
+{extra}
 <link rel="stylesheet" href="note.css">
 <script defer src="note.js"></script>
 </head>
@@ -47,6 +148,8 @@ def wrap(body, board=False):
 <main id="note">{body}</main>
 <footer><a href="{home}">The Artificial Postdoc</a><a href="photonic-bandgap.pdf">Paper</a><a href="lean/README.md">Lean</a><a href="#top">Back to top ↑</a></footer>
 </body></html>'''
+
+write_paper_page()
 
 def page(n, name, main):
     return f'''<section class="sheet s{n}"><div class="folio"><span>The <i>Artificial</i> Postdoc<b>.</b></span><small>{name} &nbsp; / &nbsp; 0{n}</small></div>

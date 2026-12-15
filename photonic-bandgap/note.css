@@ -138,3 +138,26 @@ td:last-child{color:var(--red)}
  .examples td:nth-child(n+2),.examples th:nth-child(n+2){text-align:right}
  .examples td{font-family:var(--mono);font-weight:400}
 }
+
+/* Static abstract and citation page */
+.preprint{width:min(89%,820px);padding-top:clamp(32px,5.5vw,72px);overflow-wrap:anywhere}
+.preprint h1{font-size:clamp(33px,5.3vw,56px);line-height:1.1;margin:.38em 0 .42em}
+.preprint .citation_author{font:1.52em/1.28 var(--serif);margin-bottom:.45em}
+.publine,.paperlinks{display:flex;flex-wrap:wrap;gap:6px 1.5em;align-items:center}
+.publine{font:14px/1.55 var(--mono);color:var(--dim)}
+.publine span{color:var(--red)}
+.paperlinks{border-bottom:1px solid var(--line);padding:24px 0 32px;gap:15px 24px}
+.paperlinks .button span{display:inline-block;margin-left:.7em;font:12px/1.4 var(--mono)}
+.paperlinks>a:not(.button){font:15px/1.5 var(--mono)}
+.preprint h2{font-size:1.68em;margin:1.1em 0 .45em}
+.preprint .plain{font-size:.94em}
+.preprint #cite{margin:2em 0}
+.preprint #cite h2{margin-top:0}
+.preprint .copyrow{gap:1.1em}
+.preprint .credit{border-top:1px solid var(--line);padding-top:1.4em;color:var(--dim);font-size:.89em}
+@media print{
+ .preprint{width:auto;padding:15mm 24mm;font-size:11pt}
+ .preprint h1{font-size:25pt}
+ .preprint #cite{break-inside:avoid}
+ .preprint h2{break-after:avoid}
+}

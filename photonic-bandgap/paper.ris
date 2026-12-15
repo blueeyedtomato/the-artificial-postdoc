@@ -1,0 +1,19 @@
+TY  - UNPB
+AU  - Wyrwas, John
+TI  - Complete photonic bandgaps at arbitrarily small refractive-index contrast
+PY  - 2026
+DA  - 2026/12/15
+PB  - Zenodo
+DO  - 10.5281/zenodo.25252695
+UR  - https://doi.org/10.5281/zenodo.25252695
+L1  - https://blueeyedtomato.github.io/the-artificial-postdoc/photonic-bandgap/photonic-bandgap.pdf
+AB  - We ask whether two lossless, nonmagnetic dielectrics with arbitrarily similar refractive indices can exclude every propagating mode in a nonempty frequency interval. The proposed argument synthesizes a first-order differential term using a weak, oscillating electric tensor. A cutoff and an approximate inverse transfer a gap from a separable auxiliary problem to the Maxwell system for every Bloch phase. Successive layer replacements give two isotropic phases. We also derive a necessary lower bound on the cubic period in wavelengths. Order-five tests examine the synthesis, including a spatially varying coefficient. The full construction has not been computed or independently peer reviewed. No practical bandwidth or fabricable design is claimed.
+KW  - Photonic bandgaps
+KW  - Photonic crystals
+KW  - Refractive-index contrast
+KW  - Maxwell equations
+KW  - Mathematical optics
+KW  - Periodic media
+KW  - Spectral theory
+N1  - Candidate solution, not peer reviewed. Science and mathematics: Astra 6.3 (OpenAI). AI critique: Claude Opus 5.5 (Anthropic). Revision, numerics and Lean: OpenAI Codex
+ER  - 
