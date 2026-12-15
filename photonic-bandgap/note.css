@@ -128,7 +128,8 @@ td:last-child{color:var(--red)}
 }
 @media print{
  .sheet .reading{font-size:11.5pt;line-height:1.415}
- .s1 .reading{font-size:12pt;line-height:1.45}
+ .s1 .reading{line-height:1.36}
+ .s1 .reading p{margin-bottom:.68em}
  .hero figcaption{font-size:10.5px;margin-top:4px}
  .examples{margin:1em 0 1.35em}
  .examples table{width:100%;font:14px/1.35 'DM Sans',sans-serif;color:var(--ink)}

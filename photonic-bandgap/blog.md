@@ -22,6 +22,8 @@ A **complete photonic bandgap** is a range of frequencies where light can’t tr
 
 Once you’ve closed off every path, you can put one back exactly where you want it. A line of deliberate defects in the pattern can guide light across a chip.
 
+In [1987](https://journals.aps.org/prl/pdf/10.1103/PhysRevLett.58.2059#page=3), Eli Yablonovitch estimated the “minimum refractive index difference” for one crystal design. Three years later, [Ho, Chan and Soukoulis](https://doi.org/10.1103/PhysRevLett.65.3152) calculated that spheres arranged like the atoms in diamond could open a complete gap with one refractive index twice the other. How much closer could you get by changing the pattern?
+
 <!-- page -->
 
 ## How close is too close?
