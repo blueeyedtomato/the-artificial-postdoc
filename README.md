@@ -4,6 +4,17 @@
 
 An optics notebook with AI-assisted calculations and code.
 
+## How long can a glass ring delay a message?
+
+[Read the article](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-delay/) · [Try the half-turn counter](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-delay/#two-clocks-one-exit) · [Article PDF](optical-delay/article.pdf) · [Test the argument](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-delay/ring/#test)
+
+John Wyrwas’s two preprints ask what happens when you hold different things fixed. Both await independent specialist verification.
+
+- [*How much optical delay fits in a volume? Material memory, frequency combs and free-space coupling thresholds*](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-delay/memory/paper.html) · [Zenodo](https://doi.org/10.5281/zenodo.25304255) · [PDF](optical-delay/memory/memory.pdf). The enclosure stays fixed while the material spectrum changes with the delay.
+- [*Optical delay in a finite volume: upper bounds, achievable scaling and the role of geometry*](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-delay/paper.html) · [Zenodo](https://doi.org/10.5281/zenodo.25304257) · [PDF](optical-delay/delay.pdf) · [Technical supplement](optical-delay/technical-supplement.pdf). The proposed ring uses air and ideal glass. One pair of beams and a frequency band chosen for the tolerance stay fixed as the enclosure grows.
+
+The [source notes](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-delay/sources.html) distinguish measurements from model calculations. For the short article check, extract [checks.zip](optical-delay/checks.zip) beside [delay-source.zip](optical-delay/delay-source.zip) and run `python3 check.py` from that directory.
+
 ## Can two nearly identical materials stop a color of light?
 
 [Read the article](https://blueeyedtomato.github.io/the-artificial-postdoc/photonic-bandgap/) · [Preprint on Zenodo](https://doi.org/10.5281/zenodo.25252695) · [Paper PDF](photonic-bandgap/photonic-bandgap.pdf) · [Photonic bandgap challenge](https://blueeyedtomato.github.io/the-artificial-postdoc/photonic-bandgap/challenge.html)

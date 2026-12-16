@@ -1,0 +1,17 @@
+TY  - GEN
+ID  - WyrwasDelayMemory
+AU  - Wyrwas, John
+TI  - How much optical delay fits in a volume? Material memory, frequency combs and free-space coupling thresholds
+AB  - Photon-echo memories already show that a material spectrum can store a waveform. We formalize this observation as a uniform error guarantee for Maxwell scattering. Do size and permittivity contrast alone bound the delay? We construct free-space Maxwell scatterers of fixed enclosing volume and bounded in-band contrast with arbitrarily large delay on a prescribed positive band. The material spectrum is redesigned as the delay increases. In the finite comb, line count and coherence time grow with delay while the oscillator-strength sum stays bounded at fixed frequency cuts. For one-dimensional transmission, Proposition 3 proves Miller-type length–contrast scaling for a passive scalar layer with continuous dispersion and a uniform waveform tolerance. The same scaling fails for reflection from a medium with memory, where even single scattering contains a phase-matched delayed term. Extinction sum rules still impose a coupling threshold. Across bandwidths we establish only the scaling with the wavelength integral W. Just above the crossover, the sufficient constant exceeds the unrestricted necessary constant by a factor of 8.29 × 10^30 for target amplitude 0.9 and error 0.0627. A small isotropic sphere implements narrowband one-port synthesis with a line count for a restricted class. Our uniform error certificates cover the ideal shell and slab and the finite dipole combs. The finite shell mesh is tested numerically. These are idealized linear models. The companion paper fixes the materials and proposes matching cubic bounds in the enclosing radius for a single beam pair on a band chosen for the error tolerance. The analytical results here, including the anisotropic two-port estimate, are proposed with proof sketches and await independent verification.
+KW  - Optical delay
+KW  - Photon echoes
+KW  - Frequency combs
+KW  - Material dispersion
+KW  - Maxwell scattering
+DO  - 10.5281/zenodo.25304255
+UR  - https://doi.org/10.5281/zenodo.25304255
+PY  - 2026
+DA  - 2026/12/16
+PB  - Zenodo
+N1  - Preprint. Not peer reviewed.
+ER  -

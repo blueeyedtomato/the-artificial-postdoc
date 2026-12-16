@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 302" role="img" aria-labelledby="title desc" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">Two fixed gratings on opposite sides of a glass ring</title>
+<desc id="desc">A solid orange arrow enters through the striped grating at the front. Light circulates around the ring, passing the far grating on odd half-turns and the entrance on even ones. A dashed arrow shows the proposed output from the far grating.</desc>
+<defs>
+  <linearGradient id="wall">
+    <stop stop-color="#b4caef"/><stop offset=".15" stop-color="#eef4ff"/><stop offset=".37" stop-color="#cbdcf6"/>
+    <stop offset=".57" stop-color="#a9c3ec"/><stop offset=".7" stop-color="#c7d8f0"/><stop offset=".92" stop-color="#eef4ff"/><stop offset="1" stop-color="#b5c7ee"/>
+  </linearGradient>
+  <linearGradient id="top" x2=".18" y2="1">
+    <stop stop-color="#d3e0fb"/><stop offset=".52" stop-color="#f3f6ff"/><stop offset="1" stop-color="#cbddfa"/>
+  </linearGradient>
+  <pattern id="grating" width="6" height="7" patternUnits="userSpaceOnUse" patternTransform="skewX(-15)">
+    <rect width="6" height="7" fill="#f8fafc"/><path d="M2 0v7" stroke="#233b93" stroke-width="2"/>
+  </pattern>
+  <marker id="tip" viewBox="0 0 13 12" markerWidth="14" markerHeight="13" markerUnits="userSpaceOnUse" refX="11" refY="6" orient="auto">
+    <path d="M0 0 13 6 0 12 3 6Z" fill="#dc4b23"/>
+  </marker>
+</defs>
+<ellipse cx="271" cy="164" rx="183" ry="78" stroke="#eeeade" stroke-width="42"/>
+<g stroke="#233b93" stroke-width="1.8">
+  <path d="M113 159v-29a159 61 0 0 1 318 0v29a159 61 0 0 0-318 0Z" fill="url(#wall)"/>
+  <path d="M65 130v29a207 91 0 0 0 414 0v-29a207 91 0 0 1-414 0Z" fill="url(#wall)"/>
+  <path fill="url(#top)" fill-rule="evenodd" d="M65 130a207 91 0 1 0 414 0 207 91 0 1 0-414 0M113 130a159 61 0 1 0 318 0 159 61 0 1 0-318 0"/>
+  <g stroke="#fff" stroke-width="3">
+    <path d="M76 134C70 93 142 53 223 48M322 48l24 3M73 160c23 93 365 106 398 3"/>
+    <path d="M104 129a168 66 0 0 0 336 0" stroke-width="2.5"/>
+  </g>
+  <g stroke-width="1.1" stroke="#6987b8">
+    <path d="m117 70 35 20M128 65l34 21M140 60l33 22M152 56l33 23M388 172l30 23v29M400 167l31 22v29M410 161l32 21v29M418 156l34 19v29"/>
+  </g>
+</g>
+<g stroke="#e85a29" stroke-width="3">
+  <path d="M272 206a183 76 0 0 0 182-83" marker-end="url(#tip)"/>
+  <path d="M451 114A183 76 0 0 0 272 54M272 54A183 76 0 0 0 90 137" marker-end="url(#tip)"/>
+  <path d="M93 146A183 76 0 0 0 272 206"/>
+</g>
+<g stroke="#233b93" stroke-width="1.6">
+  <path d="M243 40q29-2 58 0l-7 30q-22-2-44 0Z" fill="url(#grating)"/>
+  <path d="M250 70q22-2 44 0v29q-22-2-44 0Z" fill="url(#grating)"/>
+  <path d="M250 190q22 2 44 0l7 30q-29 2-58 0Z" fill="url(#grating)"/>
+  <path d="M243 220q29 2 58 0v29q-29 2-58 0Z" fill="url(#grating)"/>
+  <path d="M272 96v27m0 37v33" />
+  <circle cx="272" cy="96" r="2.6" fill="#233b93"/>
+  <circle cx="272" cy="193" r="2.6" fill="#233b93"/>
+</g>
+<g stroke="#dc4b23" stroke-width="3.8">
+  <path d="M18 257L272 206M272 54L19 14" stroke="#fff" stroke-width="7.5"/>
+  <path d="M18 257L157 229L263 208" marker-end="url(#tip)"/>
+  <path d="M272 54L19 14" marker-end="url(#tip)" stroke-dasharray="11 6"/>
+  <g fill="#dc4b23" stroke="#fff" stroke-width="2">
+    <circle cx="272" cy="54" r="6.1"/>
+    <circle cx="272" cy="206" r="6.1"/>
+  </g>
+</g>
+<g font-family="Arial,sans-serif" font-size="20" letter-spacing=".1">
+  <text x="272" y="149" text-anchor="middle" fill="#233b93">Two fixed gratings</text>
+  <text x="18" y="281" fill="#a7391c">Message in</text>
+  <text x="18" y="52" fill="#a7391c">Message out</text>
+</g>
+</svg>

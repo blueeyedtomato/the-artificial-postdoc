@@ -1,0 +1,81 @@
+/* The Artificial Postdoc • companion manuscript pages */
+@font-face{font-family:Fraunces;src:url('fonts/Fraunces_400Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Fraunces;src:url('fonts/Fraunces_400Regular_Italic.ttf') format('truetype');font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('fonts/DMSans_400Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('fonts/DMSans_700Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'DM Mono';src:url('fonts/DMMono_400Regular.ttf') format('truetype');font-display:swap}
+:root{--paper:#fbfaf4;--ink:#151c32;--blue:#233b93;--red:#a7391c;--dim:#50586a;--line:#c9cbd0;--serif:Fraunces,Georgia,serif;--mono:'DM Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.63 'DM Sans',sans-serif}
+[hidden]{display:none!important}
+a{color:var(--blue);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+[id]{scroll-margin-top:2rem}
+.skip{position:absolute;left:1em;top:-8em;padding:.5em;background:white}
+.skip:focus{top:1em}
+.math{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+sup{font-size:.72em;line-height:0}
+header,footer,nav,.brand,.copyrow,.paperlinks,.publine{display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+header,footer{width:min(91%,1120px);margin:auto;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line)}
+header a,footer a{text-decoration:none;display:inline-flex;align-items:center;min-height:42px}
+.brand{font:26px/1 var(--serif);color:var(--ink);letter-spacing:-.04em;gap:.42em}
+.brand svg{width:41px}
+.brand b{color:#e75129}
+nav,footer,.kicker{font:14px/1.5 var(--mono)}
+nav{gap:1.65em}
+footer{border-top:1px solid var(--line);border-bottom:none;margin-top:60px;padding:24px 0 40px}
+.preprint{width:min(89%,820px);padding-top:clamp(32px,5.5vw,72px);margin:auto;overflow-wrap:anywhere}
+.kicker{text-transform:uppercase;letter-spacing:.09em;font-size:12px;color:var(--red)}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.14;text-wrap:balance;letter-spacing:-.034em}
+h1{font-size:clamp(33px,5.3vw,56px);line-height:1.1;margin:.38em 0 .42em}
+p{margin:0 0 1.02em}
+.subtitle{font:1.28em/1.35 var(--serif);color:var(--dim);margin:-.35em 0 .9em;letter-spacing:-.02em}
+.citation_author{font:1.52em/1.28 var(--serif);margin-bottom:.45em}
+.publine{gap:6px 1.5em;font:14px/1.55 var(--mono);color:var(--dim)}
+.publine span{color:var(--red)}
+.paperlinks{border-bottom:1px solid var(--line);padding:24px 0 32px;gap:10px 24px}
+.paperlinks .button span{display:inline-block;margin-left:.7em;font:12px/1.4 var(--mono)}
+.paperlinks>a:not(.button){font:15px/1.5 var(--mono);min-height:44px;display:inline-flex;gap:.6em;align-items:center}
+.paperlinks>a:not(.button) span{font-size:.8em}
+h2{font-size:1.68em;margin:1.13em 0 .45em}
+.plain{font-size:.94em}
+.update{font-size:.92em;margin-top:1.35em;border-left:3px solid var(--red);padding-left:1em}
+.update strong{color:var(--red)}
+#cite{background:#edf0f9;padding:27px 30px;border-top:2px solid var(--blue);margin:2em 0;font-size:17px;line-height:1.55}
+#cite h2{margin-top:0}
+button,.button{font:700 15px/1.25 'DM Sans',sans-serif;background:var(--paper);color:var(--blue);border-radius:5px;border:1px solid var(--blue);padding:12px 16px;cursor:pointer;display:inline-block;text-decoration:none}
+.button,button:hover{color:white;background:var(--blue)}
+.button:hover{background:var(--ink)}
+.copyrow{gap:.7em 1.2em}
+.copyrow a{display:inline-flex;align-items:center;min-height:44px}
+#copied{font:14px/1.4 var(--mono)}
+#copied:has(textarea){width:100%}
+textarea{font:inherit;width:100%;min-height:10em}
+.credit{border-top:1px solid var(--line);padding-top:1.4em;color:var(--dim);font-size:.89em}
+@media screen and (max-width:750px){
+ body{font-size:17px}
+ .brand{font-size:22px}.brand svg{width:34px}
+ header,footer{padding:14px 0;gap:2px 15px}
+ nav{gap:1.3em}
+ .kicker{font-size:11px}
+ .publine{font-size:13px}
+ .paperlinks{padding:20px 0 16px}
+ .subtitle{font-size:1.1em}
+ #cite{padding:19px 17px;font-size:16px}
+ .copyrow{gap:.4em 1em}
+ footer{margin-top:30px}
+}
+@page{size:Letter;margin:18mm 22mm}
+@media print{
+ body{font-size:11.5pt;line-height:1.42;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ header,footer,.skip,.copyrow{display:none}
+ .preprint{width:100%;padding:0}
+ h1{font-size:25pt}
+ h2{break-after:avoid;font-size:17pt;margin:.8em 0 .35em}
+ .paperlinks{padding:8px 0}
+ .button{font-size:11pt;padding:6px 10px}
+ #cite{break-inside:avoid;margin:1em 0;font-size:11pt;padding:13px 15px}
+ #cite p{margin:0}
+ p{orphans:3;widows:3}
+}

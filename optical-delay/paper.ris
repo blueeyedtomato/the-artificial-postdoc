@@ -1,0 +1,18 @@
+TY  - GEN
+ID  - WyrwasDelayGeometry
+AU  - Wyrwas, John
+TI  - Optical delay in a finite volume: upper bounds, achievable scaling and the role of geometry
+AB  - How much of the optical delay available in a volume can one beam use? We ask that every waveform in a frequency band emerge with the same delay, up to a prescribed error. For transparent devices in a ball of radius R, a scattering-phase comparison bounds the delay–bandwidth product by O(R^3) under the stated index and uniqueness hypotheses. We propose a matching Ω(R^3) construction for a single fixed pair of free-space beams using air and ideal glass. The band is chosen for the error tolerance. Both the band and the beams remain fixed as the radius grows. In a multimode ring two transverse patterns return together after order R^2 half-turns. Building on an earlier mirror delay principle, the argument treats coupling at real frequencies, the entire outgoing field and replacement by finite two-material layouts. It allows arbitrarily fine structure and gives no effective onset radius. For an arbitrary prescribed positive band a separate radial construction gives order R^(3/2), with a matching upper exponent for a specified class of cores and steering layers. For strictly absorbing media we bound the cost of dispersion explicitly. For a fixed finite library of transparent and absorbing entries we give a conditional finiteness estimate, cubic at fixed band under the hypotheses of Appendix C.5, with large constants that deteriorate as loss decreases. The proposed proof of the ring construction and the other analytical arguments await independent verification.
+KW  - Optical delay
+KW  - Delay–bandwidth product
+KW  - Maxwell scattering
+KW  - Transparent materials
+KW  - Single-channel delay
+KW  - Multimode ring
+DO  - 10.5281/zenodo.25304257
+UR  - https://doi.org/10.5281/zenodo.25304257
+PY  - 2026
+DA  - 2026/12/16
+PB  - Zenodo
+N1  - Preprint. Not peer reviewed.
+ER  -
