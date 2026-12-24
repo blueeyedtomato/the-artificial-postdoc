@@ -4,7 +4,7 @@
 
 An optics notebook with AI-assisted calculations and code.
 
-## What does it cost to beat the diffraction limit?
+## Does diffraction limit the number of optical channels? At one frequency, no.
 
 [Read the article](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-channels/) · [Try the bandwidth calculation](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-channels/#try) · [Article PDF](optical-channels/article.pdf) · [Preprint](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-channels/paper.html) · [Zenodo](https://doi.org/10.5281/zenodo.25579879)
 

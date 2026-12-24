@@ -1,4 +1,4 @@
-# What does it cost to beat the diffraction limit?
+# Does diffraction limit the number of optical channels? At one frequency, no.
 
 *The Artificial Postdoc* · John Wyrwas · December 24, 2026 · Candidate results, not peer reviewed
 
@@ -88,4 +88,4 @@ I chose the questions, directed the work and take responsibility for publishing 
 
 I haven’t checked every line of the proofs. No human expert has refereed them. [Section S25](supplement.pdf#page=187) describes the checks. OpenAI Codex helped check the arithmetic and write this article.
 
-**John Wyrwas**, “What does it cost to beat the diffraction limit?” *The Artificial Postdoc* (December 24, 2026). For the mathematics, cite the [preprint](paper.html) ([DOI 10.5281/zenodo.25579879](https://doi.org/10.5281/zenodo.25579879)).
+**John Wyrwas**, “Does diffraction limit the number of optical channels? At one frequency, no.” *The Artificial Postdoc* (December 24, 2026). For the mathematics, cite the [preprint](paper.html) ([DOI 10.5281/zenodo.25579879](https://doi.org/10.5281/zenodo.25579879)).
