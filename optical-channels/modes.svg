@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 258" role="img" aria-labelledby="picture description">
+      <title id="picture">Two modes of the solid-filled hole</title>
+      <desc id="description">End views of a rectangular opening about 239 nanometers wide and 357 high. The horizontal electric field in the first mode is strongest halfway up. The vertical field in the second is strongest halfway across.</desc>
+      <defs>
+      <pattern id="metal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+       <rect width="6" height="6" fill="#e5e5e2"/><path d="M1 0V6" stroke="#bbc0c6" stroke-width="1.25"/></pattern>
+      </defs>
+      <g font-family="DM Mono, monospace" fill="#151c32" font-size="15" text-anchor="middle">
+       <path d="M69 27v-9m0 4h114m0-4v9M50 41h-9m4 0v170m-4 0h9" fill="none" stroke="#50586a" stroke-width="1.1"/>
+       <rect x="89" y="12" width="74" height="19" fill="#fbfaf4"/><text x="126" y="26">239 nm</text>
+       <g transform="translate(45 126) rotate(-90)"><rect x="-37" y="-10" width="74" height="20" fill="#fbfaf4"/><text y="5">357 nm</text></g>
+    <g transform="translate(126 126)">
+         <rect x="-67" y="-95" width="134" height="190" fill="url(#metal)" stroke="#50586a" stroke-width="1"/>
+         <rect x="-57" y="-85" width="114" height="170" fill="#f0f3fe" stroke="#151c32" stroke-width="1.7"/>
+         <text y="120" fill="#233b93" font-size="14" letter-spacing="1.2">MODE 1</text>
+         <g stroke="#233b93" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(0) translate(0 -68.0)" d="M-13.91 0H13.91m-6 -4.5l6 4.5 -6 4.5"/><path transform="rotate(0) translate(0 -51.0)" d="M-26.45 0H26.45m-6 -4.5l6 4.5 -6 4.5"/><path transform="rotate(0) translate(0 -34.0)" d="M-36.41 0H36.41m-6 -4.5l6 4.5 -6 4.5"/><path transform="rotate(0) translate(0 -17.0)" d="M-42.80 0H42.80m-6 -4.5l6 4.5 -6 4.5"/><path transform="rotate(0) translate(0 0.0)" d="M-45.00 0H45.00m-6 -4.5l6 4.5 -6 4.5"/><path transform="rotate(0) translate(0 17.0)" d="M-42.80 0H42.80m-6 -4.5l6 4.5 -6 4.5"/><path transform="rotate(0) translate(0 34.0)" d="M-36.41 0H36.41m-6 -4.5l6 4.5 -6 4.5"/><path transform="rotate(0) translate(0 51.0)" d="M-26.45 0H26.45m-6 -4.5l6 4.5 -6 4.5"/><path transform="rotate(0) translate(0 68.0)" d="M-13.91 0H13.91m-6 -4.5l6 4.5 -6 4.5"/></g></g><g transform="translate(306 126)">
+         <rect x="-67" y="-95" width="134" height="190" fill="url(#metal)" stroke="#50586a" stroke-width="1"/>
+         <rect x="-57" y="-85" width="114" height="170" fill="#fff2eb" stroke="#151c32" stroke-width="1.7"/>
+         <text y="120" fill="#a7391c" font-size="14" letter-spacing="1.2">MODE 2</text>
+         <g stroke="#a7391c" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-90) translate(0 -42.8)" d="M-26.79 0H26.79m-6 -4.5l6 4.5 -6 4.5"/><path transform="rotate(-90) translate(0 -28.5)" d="M-49.50 0H49.50m-6 -4.5l6 4.5 -6 4.5"/><path transform="rotate(-90) translate(0 -14.2)" d="M-64.67 0H64.67m-6 -4.5l6 4.5 -6 4.5"/><path transform="rotate(-90) translate(0 0.0)" d="M-70.00 0H70.00m-6 -4.5l6 4.5 -6 4.5"/><path transform="rotate(-90) translate(0 14.2)" d="M-64.67 0H64.67m-6 -4.5l6 4.5 -6 4.5"/><path transform="rotate(-90) translate(0 28.5)" d="M-49.50 0H49.50m-6 -4.5l6 4.5 -6 4.5"/><path transform="rotate(-90) translate(0 42.8)" d="M-26.79 0H26.79m-6 -4.5l6 4.5 -6 4.5"/></g></g></g></svg>

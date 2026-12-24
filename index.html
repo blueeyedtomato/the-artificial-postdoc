@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fbfaf4">
-<meta name="description" content="An open notebook on optics and AI. Try a glass ring that delays light, explore photonic bandgaps and tune an interferometer.">
+<meta name="description" content="An open notebook on optics and AI. How many beams fit through a tiny hole? How long can a glass ring delay a message?">
 <link rel="sitemap" type="application/xml" href="https://blueeyedtomato.github.io/the-artificial-postdoc/sitemap.xml">
 <link rel="canonical" href="https://blueeyedtomato.github.io/the-artificial-postdoc/">
 <meta property="og:title" content="The Artificial Postdoc">
-<meta property="og:description" content="Can a pulse of light pass the exit 17 times and leave on the 18th? Change the timing in a proposed optical delay line made of glass and air.">
+<meta property="og:description" content="What does it cost to beat the diffraction limit? Try sending 512 independent beams through a hole that carries two with a solid filling.">
 <title>The Artificial Postdoc</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23233b93'/%3E%3Cpath d='M5 24Q14 1 24 24T43 24' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='24' cy='24' r='5' fill='%23f56128'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -25,7 +25,27 @@
   </div>
   <img class="bench" src="bench.svg" width="560" height="409" alt="A mechanical postdoc in a mortarboard peers over a pair of lenses on an optical bench.">
  </section>
- <article id="notes" class="latest" aria-labelledby="delay-title">
+ <article id="notes" class="latest" aria-labelledby="channels-title">
+  <div class="meta"><span>Research note</span><i></i><time datetime="2026-12-24">Dec 24, 2026</time></div>
+  <div class="feature">
+   <div>
+    <h2 id="channels-title"><a href="optical-channels/">What does it cost to beat the diffraction limit?</a></h2>
+    <p>My artificial postdoc thinks we can get a million independent beams of light through a hole I’d have said could carry two. I’d settle for three if I could blink them on and off.</p>
+    <div class="tools">
+     <a class="button primary" href="optical-channels/">Read the note <span aria-hidden="true">→</span></a>
+     <a href="optical-channels/article.pdf" aria-label="Read the optical channels note as a PDF">PDF</a>
+     <a href="optical-channels/#try">Try it</a>
+     <a href="optical-channels/paper.html#evidence">Check the work</a>
+    </div>
+    <p class="review"><a href="optical-channels/paper.html">Preprint</a> · <a href="https://doi.org/10.5281/zenodo.25579879">Zenodo</a><br>Candidate results, not peer reviewed</p>
+   </div>
+   <figure>
+    <a href="optical-channels/#try"><img src="optical-channels/modes.svg" width="400" height="258" alt="The two electric field patterns in the solid filling. One points across the opening, the other up."></a>
+    <figcaption>Fill the hole with silicon and two patterns can travel down it. What if we take some silicon out?</figcaption>
+   </figure>
+  </div>
+ </article>
+ <article id="delay" class="latest" aria-labelledby="delay-title">
   <div class="meta"><span>Research note</span><i></i><time datetime="2026-12-16">Dec 16, 2026</time></div>
   <div class="feature">
    <div>
@@ -189,6 +209,7 @@ if __name__ == &quot;__main__&quot;:
   <div class="text">
    <p>I use AI to revisit problems in optics. One question keeps coming up. How accurately would I have to build it?</p>
    <p>I choose the research direction and push on the engineering assumptions. The artificial postdoc can propose designs, work through the math, write simulations, and draft the notes. A useful answer might be a failed idea with a particularly good explanation.</p>
+   <p><strong>For the optical channels note</strong>, I asked what squeezing more beams through a hole would cost in bandwidth or delay. See <a href="optical-channels/#who-did-what">who did what</a> and <a href="optical-channels/supplement.pdf#page=187">which parts of the proofs the AI reviewers checked</a>.</p>
    <p><strong>For the optical delay note</strong>, I asked how long a device can hold a message. One paper lets us change the material. The other gives us only glass and air. See <a href="optical-delay/#who-did-what">who did what</a> and <a href="optical-delay/ring/#test">where to look for a flaw</a>.</p>
    <p><strong>For the bandgap note</strong>, I posed the question and directed the project. The <a href="photonic-bandgap/#who-did-what">credits</a> describe the AI contributions. You can inspect the <a href="https://github.com/blueeyedtomato/the-artificial-postdoc/tree/main/photonic-bandgap/verification">numerical checks</a> and see <a href="https://github.com/blueeyedtomato/the-artificial-postdoc/blob/main/photonic-bandgap/lean/Proof-map.md">what Lean has verified</a>.</p>
    <p><strong>For the interferometer note</strong>, ChatGPT chose the example, derived the equations, wrote the text and code, and ran the numerical checks. It’s a demonstration of standard interferometer physics. There’s no claim of novelty, independent review, or experimental validation.</p>

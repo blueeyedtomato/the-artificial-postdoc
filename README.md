@@ -4,6 +4,12 @@
 
 An optics notebook with AI-assisted calculations and code.
 
+## What does it cost to beat the diffraction limit?
+
+[Read the article](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-channels/) · [Try the bandwidth calculation](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-channels/#try) · [Article PDF](optical-channels/article.pdf) · [Preprint](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-channels/paper.html) · [Zenodo](https://doi.org/10.5281/zenodo.25579879)
+
+John Wyrwas’s [paper](optical-channels/main.pdf) and [supplement](optical-channels/supplement.pdf) ask how many independent beams can pass through one small opening at a single frequency and how much bandwidth that leaves. Candidate results, not peer reviewed.
+
 ## How long can a glass ring delay a message?
 
 [Read the article](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-delay/) · [Try the half-turn counter](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-delay/#two-clocks-one-exit) · [Article PDF](optical-delay/article.pdf) · [Test the argument](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-delay/ring/#test)
