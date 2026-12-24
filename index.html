@@ -8,7 +8,7 @@
 <link rel="sitemap" type="application/xml" href="https://blueeyedtomato.github.io/the-artificial-postdoc/sitemap.xml">
 <link rel="canonical" href="https://blueeyedtomato.github.io/the-artificial-postdoc/">
 <meta property="og:title" content="The Artificial Postdoc">
-<meta property="og:description" content="Does diffraction limit the number of optical channels? At one frequency, no. Try sending 512 independent beams through a hole that carries two with a solid filling.">
+<meta property="og:description" content="How much information can you squeeze through a square millimeter of glass? Try the thickness calculation for a plate that reverses an image.">
 <title>The Artificial Postdoc</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23233b93'/%3E%3Cpath d='M5 24Q14 1 24 24T43 24' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='24' cy='24' r='5' fill='%23f56128'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -25,7 +25,27 @@
   </div>
   <img class="bench" src="bench.svg" width="560" height="409" alt="A mechanical postdoc in a mortarboard peers over a pair of lenses on an optical bench.">
  </section>
- <article id="notes" class="latest" aria-labelledby="channels-title">
+ <article id="notes" class="latest" aria-labelledby="square-title">
+  <div class="meta"><span>Research note</span><i></i><time datetime="2026-12-24">Dec 24, 2026</time></div>
+  <div class="feature">
+   <div>
+    <h2 id="square-title"><a href="square-millimeter/">How much information can you squeeze through <em>a square millimeter of glass?</em></a></h2>
+    <p>I want a plate that flips a picture left to right. How thin can I make it if it has to work at every wavelength from 500 to 1,000 nanometers?</p>
+    <div class="tools">
+     <a class="button primary" href="square-millimeter/">Read the note <span aria-hidden="true">→</span></a>
+     <a href="square-millimeter/article.pdf" aria-label="Read the square millimeter note as a PDF">PDF</a>
+     <a href="square-millimeter/#try">Try it</a>
+     <a href="square-millimeter/#papers">All three papers</a>
+    </div>
+    <p class="review">Preprints · <a href="broadband-thickness/paper.html">Thickness</a> · <a href="device-volume-law/paper.html">Volume</a><br>Candidate results, not peer reviewed</p>
+   </div>
+   <figure>
+    <a href="square-millimeter/"><img src="square-millimeter/mirror.svg" width="360" height="181" alt="The F on the front face appears backward on the back face. A dashed line marks the middle of each face."></a>
+    <figcaption>The upright stroke crosses the middle in one direction and the tip of the top bar crosses in the other.</figcaption>
+   </figure>
+  </div>
+ </article>
+ <article id="channels" class="latest" aria-labelledby="channels-title">
   <div class="meta"><span>Research note</span><i></i><time datetime="2026-12-24">Dec 24, 2026</time></div>
   <div class="feature">
    <div>
@@ -209,6 +229,7 @@ if __name__ == &quot;__main__&quot;:
   <div class="text">
    <p>I use AI to revisit problems in optics. One question keeps coming up. How accurately would I have to build it?</p>
    <p>I choose the research direction and push on the engineering assumptions. The artificial postdoc can propose designs, work through the math, write simulations, and draft the notes. A useful answer might be a failed idea with a particularly good explanation.</p>
+   <p><strong>For the square millimeter note</strong>, I asked how thin an optical device can be. See <a href="square-millimeter/#credits">who did what</a> and the arguments for <a href="broadband-thickness/paper.html#evidence">thickness</a> and <a href="device-volume-law/paper.html#evidence">volume</a>.</p>
    <p><strong>For the optical channels note</strong>, I asked what squeezing more beams through a hole would cost in bandwidth or delay. See <a href="optical-channels/#who-did-what">who did what</a> and <a href="optical-channels/supplement.pdf#page=187">which parts of the proofs the AI reviewers checked</a>.</p>
    <p><strong>For the optical delay note</strong>, I asked how long a device can hold a message. One paper lets us change the material. The other gives us only glass and air. See <a href="optical-delay/#who-did-what">who did what</a> and <a href="optical-delay/ring/#test">where to look for a flaw</a>.</p>
    <p><strong>For the bandgap note</strong>, I posed the question and directed the project. The <a href="photonic-bandgap/#who-did-what">credits</a> describe the AI contributions. You can inspect the <a href="https://github.com/blueeyedtomato/the-artificial-postdoc/tree/main/photonic-bandgap/verification">numerical checks</a> and see <a href="https://github.com/blueeyedtomato/the-artificial-postdoc/blob/main/photonic-bandgap/lean/Proof-map.md">what Lean has verified</a>.</p>

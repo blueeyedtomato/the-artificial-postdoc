@@ -1,0 +1,26 @@
+TY  - UNPB
+TI  - Why broadband optics needs thickness: a lower bound from Maxwell's equations
+AU  - Wyrwas, John
+PY  - 2026
+DA  - 2026/12/24
+PB  - Zenodo
+M3  - Preprint
+ET  - 1.0
+LA  - English
+DO  - 10.5281/zenodo.25605358
+UR  - https://doi.org/10.5281/zenodo.25605358
+N1  - Version 1.0. Candidate results, not peer reviewed.
+AB  - How thin can flat optics be? D. A. B. Miller argued that devices need thickness to carry light sideways, and conjectured how many channels a cut can carry. We prove a bound of this kind, not the conjecture itself, from Maxwell’s equations, for a band of frequencies and every finite lossless, reciprocal, non-magnetic, dispersionless structure in vacuum with permittivities between 1 and E. In the band mean, the number of signals that cross a line in a large aperture nearly in full strength is at most Γ times the number of modes of the solid of permittivity E in the cut under this line, up to a small share of the modes of the aperture. For an octave and E = 4, Γ is below 1.53, and at numerical aperture 0.9 a plate that forms the mirror image of a large square with small error has a thickness of at least 4.67 per cent of the side, and 13.3 per cent if it lies over the square. How large the square must be is unknown. For a square of 1 mm, vacuum wavelengths from 0.5 to 1 µm and amplitude error 0.1, a computer-assisted proof gives at least 13.7 and 29.2 µm, respectively. The band is needed, given a result of a companion preprint: at one frequency, for every positive error, plates over the aperture of one fixed, perhaps enormous, thickness form the mirror image of all sufficiently large rectangles. The proofs, computations and text of this paper were produced largely by AI systems under the author’s direction. The author has not checked every line of the proofs, and no expert has refereed them. The results should be treated as unconfirmed until they have been checked independently.
+KW  - nonlocal optics
+KW  - metasurfaces
+KW  - flat optics
+KW  - space compression
+KW  - Maxwell equations
+KW  - fundamental limits
+KW  - optical channels
+KW  - bandwidth limits
+KW  - optical processors
+KW  - spectral theory
+KW  - optical thickness
+KW  - computer-assisted proof
+ER  - 

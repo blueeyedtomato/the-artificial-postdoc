@@ -1,0 +1,26 @@
+TY  - UNPB
+TI  - A volume law for the number of distinguishable optical devices: covering bounds from Maxwell's equations
+AU  - Wyrwas, John
+PY  - 2026
+DA  - 2026/12/24
+PB  - Zenodo
+M3  - Preprint
+ET  - 1.0
+LA  - English
+DO  - 10.5281/zenodo.25605523
+UR  - https://doi.org/10.5281/zenodo.25605523
+N1  - Version 1.0. Candidate results, not peer reviewed.
+AB  - How many different optical devices can a region of space hold? A transparent body may have a structure as fine as one likes, so there are infinitely many bodies. But light of a given band, measured with a given accuracy, cannot tell all of them apart. We consider all lossless, non-magnetic bodies without dispersion in a bounded set, with permittivities between 1 and E. We compare their complete scattering operators in the trace norm, in the mean over the band. We prove from Maxwell’s equations: the logarithm of the number of devices that can be told apart in this sense is at most the volume of the set and its neighbourhood of one wavelength, in cubic wavelengths, times a power of a logarithm, times a constant that depends on E only. For a cube that is not smaller than a wavelength, and an accuracy that is not too coarse, it is at least a constant times this volume. This limits what the devices in a region can do. Fix N inputs and N outputs first, and then choose a unitary N × N matrix. A device has to carry out this matrix in a fixed share of the band, up to a common factor that is not too small, with a relative error below one. For large N all devices whose neighbourhood has a volume much smaller than N² λ³, up to logarithms, together serve only a tiny share of all unitary matrices, wherever they stand in space. So if the number of ports is proportional to the area of a plate, its thickness must for typical matrices be at least of the order of the area over the wavelength, up to logarithms. The constants of these laws are not computed. Numbers come from a simple count for cells of a given size. For two materials in cubes of 50 nm, the wavelength 0.5 µm and the error 0.1, a plate whose designs serve half of all unitary matrices between 50893 given inputs and as many given outputs over a square of side 50 µm is at least 430 µm thick. At one frequency, with the same conditions on the error and the factor, the material must have a volume of at least the order N λ³ for every unitary matrix that empty space does not nearly carry out. The law N² is proved there only for typical matrices and for devices without strong resonances. A companion preprint gives devices with a volume of the order N λ³ at one frequency; if it is right, this order is exact. For one given matrix over a band we prove no bound of a higher order than N λ³. The proofs, computations and text of this paper were produced largely by AI systems under the author’s direction. The author has not checked every line, and no expert has refereed them. These are candidate results, not peer reviewed.
+KW  - metric entropy
+KW  - covering numbers
+KW  - inverse scattering
+KW  - instability of inverse problems
+KW  - Maxwell equations
+KW  - scattering operator
+KW  - volume holography
+KW  - optical processors
+KW  - photonic design
+KW  - fundamental limits
+KW  - unitary matrices
+KW  - degrees of freedom
+ER  - 

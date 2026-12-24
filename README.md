@@ -4,6 +4,15 @@
 
 An optics notebook with AI-assisted calculations and code.
 
+## How much information can you squeeze through a square millimeter of glass?
+
+[Read the article](https://blueeyedtomato.github.io/the-artificial-postdoc/square-millimeter/) · [Try the thickness calculation](https://blueeyedtomato.github.io/the-artificial-postdoc/square-millimeter/#try) · [Article PDF](square-millimeter/article.pdf) · [Article BibTeX](square-millimeter/article.bib)
+
+John Wyrwas asks how many independent beams have to cross the middle of a plate that reverses an image, then considers how many different optical devices light can distinguish. Candidate results, not peer reviewed.
+
+- [Why broadband optics needs thickness](https://blueeyedtomato.github.io/the-artificial-postdoc/broadband-thickness/paper.html) · [PDF](broadband-thickness/broadband-thickness.pdf) · [Supplement](broadband-thickness/broadband-thickness-supplement.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25605358)
+- [A volume law for the number of distinguishable optical devices](https://blueeyedtomato.github.io/the-artificial-postdoc/device-volume-law/paper.html) · [PDF](device-volume-law/device-volume-law.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25605523)
+
 ## Does diffraction limit the number of optical channels? At one frequency, no.
 
 [Read the article](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-channels/) · [Try the bandwidth calculation](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-channels/#try) · [Article PDF](optical-channels/article.pdf) · [Preprint](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-channels/paper.html) · [Zenodo](https://doi.org/10.5281/zenodo.25579879)
