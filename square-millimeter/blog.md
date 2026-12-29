@@ -67,7 +67,9 @@ Every time I double the number of patterns you can tell apart, I can store one m
 
 We let the refractive index vary anywhere between 1 and 2. For a cube at least one wavelength across, the [number of readable bits](../device-volume-law/paper.html) grows like the volume in cubic wavelengths, up to logarithmic factors. This assumes a fixed, sufficiently small error tolerance. We use the shortest vacuum wavelength in the band.
 
-That count also limits how many different optical processors we can make in a given volume. Fix **N** input and **N** output beams. Specify how much of each input to send to each output and with what phase. Even if the processor has to preserve power for every mixture of inputs, you have N² real parameters to choose.
+If I leave the glass alone, how many independent signals can it hold at once? I took up that question in [How much space does light need?](../space-for-light/paper.html)
+
+The count of readable bits also limits how many different optical processors we can make in a given volume. Fix **N** input and **N** output beams. Specify how much of each input to send to each output and with what phase. Even if the processor has to preserve power for every mixture of inputs, you have N² real parameters to choose.
 
 Two mixing rules that give sufficiently different results require distinguishable devices. For large N, if you choose a power-preserving rule uniformly at random, the [lower bound on volume](../device-volume-law/device-volume-law.pdf#page=5) for almost every choice grows like **N² cubic wavelengths**, up to logarithmic factors. We count a one-wavelength margin and require fixed relative accuracy and a minimum gain over a fixed fraction of the band.
 

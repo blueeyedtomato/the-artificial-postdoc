@@ -1,0 +1,29 @@
+TY  - UNPB
+TI  - How much space does light need? A volume law for delay, bandwidth and the number of optical channels
+AU  - Wyrwas, John
+PY  - 2026
+DA  - 2026/12/26
+PB  - Zenodo
+M3  - Preprint
+ET  - 1.0
+LA  - English
+DO  - 10.5281/zenodo.25654039
+UR  - https://doi.org/10.5281/zenodo.25654039
+N1  - Version 1.0. Candidate results, not peer reviewed.
+AB  - How small can a delay line be? From Maxwell’s equations we prove: at one instant a transparent body of volume V holds at most KV independent signals, up to a surface term, if every combination has a fixed share of its energy inside. Here K = (8π/3)(n/λ)³, with the largest refractive index n in and near the body and the shortest vacuum wavelength λ. The surface term is explicit for every box (wavelengths up to 3λ) and computable for balls; other shapes must be large. Channels times mean time inside times bandwidth obeys the same law. With silicon as the densest material, λ = 1.55 µm, a band up to an octave, no dispersion, a product of 1000 needs at least 8.5 µm³ (ball in air) or .16 µm³ (cube, transparent surroundings). Bits and one pulse’s storage time are not limited. Switching and weak gain or loss change little if, for some tens of periods, the matter in and near the body (no metal) stands still, the light inside stays in the band, and errors are small against the share. Resonant atoms add at most one signal per oscillator. If all light enters and leaves a spectrometer in dielectric guides, one photon of one beam tells at most 2KV neighbouring colours apart with certainty, up to surface and guide terms. A very large horn can hold nearly (4/9)KV signals for one common time; one clean delay is not proved. (Exact hypotheses: see the theorems.) The proofs, computations and text of this paper were produced largely by AI systems under the author’s direction. The author has not checked every line of the proofs, and no expert has refereed them. The results should be treated as unconfirmed until they have been checked independently.
+KW  - fundamental limits
+KW  - optical delay lines
+KW  - slow light
+KW  - delay-bandwidth product
+KW  - optical buffers
+KW  - optical memory
+KW  - optical computing
+KW  - number of modes
+KW  - density of states
+KW  - degrees of freedom
+KW  - Maxwell equations
+KW  - Weyl law
+KW  - spectrometers
+KW  - silicon photonics
+KW  - computer-assisted proof
+ER  -

@@ -6,6 +6,7 @@
 <title>How much information can you squeeze through a square millimeter of glass? · The Artificial Postdoc</title>
 <link rel="canonical" href="https://blueeyedtomato.github.io/the-artificial-postdoc/square-millimeter/">
 <link rel="stylesheet" href="../optics.css">
+<style media="print">.s3 .reading p{margin-bottom:.36em}</style>
 <meta property="og:type" content="article"><meta property="og:title" content="How much information can you squeeze through a square millimeter of glass?">
 <meta property="og:description" content="A plate that reverses an image has to carry light sideways. The number of independent beams that cross its middle sets a lower bound on its thickness over a band of frequencies."><meta property="og:url" content="https://blueeyedtomato.github.io/the-artificial-postdoc/square-millimeter/">
 <link rel="alternate" type="application/pdf" href="https://blueeyedtomato.github.io/the-artificial-postdoc/square-millimeter/article.pdf">
@@ -16,6 +17,7 @@
  "url": "https://blueeyedtomato.github.io/the-artificial-postdoc/square-millimeter/",
  "description": "A plate that reverses an image has to carry light sideways. The number of independent beams that cross its middle sets a lower bound on its thickness over a band of frequencies.",
  "datePublished": "2026-12-24",
+ "dateModified": "2026-12-29",
  "author": {
   "@type": "Person",
   "name": "John Wyrwas",
@@ -31,7 +33,8 @@
  "citation": [
   "https://doi.org/10.5281/zenodo.25579879",
   "https://doi.org/10.5281/zenodo.25605358",
-  "https://doi.org/10.5281/zenodo.25605523"
+  "https://doi.org/10.5281/zenodo.25605523",
+  "https://doi.org/10.5281/zenodo.25654039"
  ]
 }</script>
 </head><body id="top"><a class="skip" href="#main">Skip to content</a>
@@ -82,13 +85,14 @@
 <p>A resonance can store that much energy at one frequency. Over a band, Maxwell’s equations limit the energy stored near the cut, summed over independent one-watt inputs and averaged over frequency. <a href="https://github.com/OpenRSI-Foundation/physics-commons/issues/3000">Qingyun Qian</a> showed how to count both directions together using reciprocity.</p>
 <p>We get a version of <a href="https://arxiv.org/abs/2503.00519">Miller’s proposed limit</a> averaged over a band. It applies when a substantial share of the available channels must cross nearly intact. For a large square, our <a href="../broadband-thickness/paper.html">lower bound on thickness</a> grows in proportion to the side of the picture.</p>
 <p>At one laser frequency, if the <a href="../optical-channels/supplement.pdf#page=7">light traps in the first paper</a> work as claimed, we can design a plate for each sufficiently large square and keep the thickness fixed as the square grows. That thickness may be enormous, and we get no guarantee on bandwidth.</p>
-</div></section><section class="sheet s3"><div class="folio"><i>The Artificial Postdoc</i><span>Optics · 3 / 3</span></div><div class="reading"><h2>How many bits can you store in the glass?</h2><p>In the volume paper we considered using a block of glass as a memory. I write a message by patterning the glass. You read it by measuring how the block scatters light.</p>
+</div></section><section class="sheet s3"><div class="folio"><i>The Artificial Postdoc</i><span>Optics · 3 / 3</span></div><div class="reading"><h2 id="volume">How many bits can you store in the glass?</h2><p>In the volume paper we considered using a block of glass as a memory. I write a message by patterning the glass. You read it by measuring how the block scatters light.</p>
 <p>Divide a cube into little boxes. Fill each with glass or leave it empty. If I halve the side of each box, I get eight times as many places to write a bit. How many of those bits can you read back?</p>
 <p>You can illuminate the cube from every direction, in both polarizations. From far away you measure the amplitude and phase of all the outgoing light. We add up the errors across channels and average over the band.</p>
 <p>However small you set the error tolerance, I can make the boxes fine enough that <a href="../device-volume-law/device-volume-law.pdf#page=32">two patterns differing in at least a quarter of the cube</a> agree within that tolerance.</p>
 <p>Every time I double the number of patterns you can tell apart, I can store one more bit.</p>
 <p>We let the refractive index vary anywhere between 1 and 2. For a cube at least one wavelength across, the <a href="../device-volume-law/paper.html">number of readable bits</a> grows like the volume in cubic wavelengths, up to logarithmic factors. This assumes a fixed, sufficiently small error tolerance. We use the shortest vacuum wavelength in the band.</p>
-<p>That count also limits how many different optical processors we can make in a given volume. Fix <strong>N</strong> input and <strong>N</strong> output beams. Specify how much of each input to send to each output and with what phase. Even if the processor has to preserve power for every mixture of inputs, you have N² real parameters to choose.</p>
+<p>If I leave the glass alone, how many independent signals can it hold at once? I took up that question in <a href="../space-for-light/paper.html">How much space does light need?</a></p>
+<p>The count of readable bits also limits how many different optical processors we can make in a given volume. Fix <strong>N</strong> input and <strong>N</strong> output beams. Specify how much of each input to send to each output and with what phase. Even if the processor has to preserve power for every mixture of inputs, you have N² real parameters to choose.</p>
 <p>Two mixing rules that give sufficiently different results require distinguishable devices. For large N, if you choose a power-preserving rule uniformly at random, the <a href="../device-volume-law/device-volume-law.pdf#page=5">lower bound on volume</a> for almost every choice grows like <strong>N² cubic wavelengths</strong>, up to logarithmic factors. We count a one-wavelength margin and require fixed relative accuracy and a minimum gain over a fixed fraction of the band.</p>
 <p>The plate that reverses an image applies the same rule to every picture. The N² estimate for a random rule says little about that particular choice. The 29.2-micrometer bound comes from counting how many independent beams have to cross the middle of the plate.</p>
 <h2 id="credits">Who did what</h2><p>I’m John Wyrwas. I chose the questions, directed the work and take responsibility for the papers. Anthropic’s Claude Opus 5.6 and Claude Fable 5.2 produced most of the proofs, computations, programs and text. Separate AI instances looked for errors. OpenAI’s GPT-6.3 Astra reviewed earlier drafts and suggested arguments used in the papers. OpenAI Codex helped write this article.</p>

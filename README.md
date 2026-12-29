@@ -18,6 +18,7 @@ John Wyrwas asks how many independent beams have to cross the middle of a plate 
 
 - [Why broadband optics needs thickness](https://blueeyedtomato.github.io/the-artificial-postdoc/broadband-thickness/paper.html) · [PDF](broadband-thickness/broadband-thickness.pdf) · [Supplement](broadband-thickness/broadband-thickness-supplement.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25605358)
 - [A volume law for the number of distinguishable optical devices](https://blueeyedtomato.github.io/the-artificial-postdoc/device-volume-law/paper.html) · [PDF](device-volume-law/device-volume-law.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25605523)
+- [How much space does light need? A volume law for delay, bandwidth and the number of optical channels](https://blueeyedtomato.github.io/the-artificial-postdoc/space-for-light/paper.html) · [Zenodo](https://doi.org/10.5281/zenodo.25654039)
 
 ## Does diffraction limit the number of optical channels? At one frequency, no.
 
