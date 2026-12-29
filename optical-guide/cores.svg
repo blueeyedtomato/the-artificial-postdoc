@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="246" viewBox="0 0 420 246" role="img" aria-label="End views of the same fiber. Nine small blue cores fit inside the dashed circle once occupied by one blue core. Both circles are eight micrometers across.">
+  <defs>
+    <pattern id="glass" patternUnits="userSpaceOnUse" width="6" height="6">
+      <path d="M0 6 6 0" stroke="#233b93" stroke-width=".8" opacity=".22"/>
+    </pattern>
+    <g id="cladding">
+      <circle r="90" fill="#edf0fa" stroke="#596780" stroke-width="1.35"/>
+      <circle r="90" fill="url(#glass)"/>
+    </g>
+    <g id="limit" fill="none" stroke="#b53d19">
+      <circle r="62" stroke-dasharray="5 4" stroke-width="2"/>
+      <path d="M-62 -6V-90 M62 -6V-90" stroke-width="1.1" stroke-dasharray="3 3"/>
+      <path d="M-62 -99H62m-7 -4 7 4-7 4M-55 -103l-7 4 7 4" stroke-width="1.6"/>
+      <text stroke="none" fill="#a7391c" text-anchor="middle" y="-108">8 µm</text>
+    </g>
+    <g id="row" fill="#233b93">
+      <circle cx="-32.55" r="12.4"/><circle r="12.4"/><circle cx="32.55" r="12.4"/>
+    </g>
+  </defs>
+  <g font-family="monospace" font-size="15" fill="#151c32" text-anchor="middle">
+    <g transform="translate(96,128)">
+      <use href="#cladding"/>
+      <circle r="62" fill="#233b93"/>
+      <use href="#limit"/>
+      <text y="114">One core</text>
+    </g>
+    <path d="M195 128h30m-9 -9 9 9-9 9" stroke="#151c32" stroke-width="2.3" fill="none"/>
+    <g transform="translate(324,128)">
+      <use href="#cladding"/>
+      <use href="#row" y="-32.55"/><use href="#row"/><use href="#row" y="32.55"/>
+      <use href="#limit"/>
+      <text y="114">Nine cores</text>
+    </g>
+  </g>
+</svg>

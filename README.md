@@ -4,6 +4,12 @@
 
 An optics notebook with AI-assisted calculations and code.
 
+## Can I get more channels by splitting a fiber’s core?
+
+[Read the article](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-guide/) · [Count the crossings](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-guide/#try) · [Article PDF](optical-guide/article.pdf) · [Article BibTeX](optical-guide/article.bib) · [Preprint](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-guide/paper.html) · [Zenodo](https://doi.org/10.5281/zenodo.25649591)
+
+John Wyrwas asks whether nine cores inside a single-mode fiber can carry more signals than one. The [paper](https://zenodo.org/records/25649591/files/main.pdf) and [supplement](https://zenodo.org/records/25649591/files/supplement.pdf) connect the number of guided modes to the direction in which they carry power. Candidate results, not peer reviewed.
+
 ## How much information can you squeeze through a square millimeter of glass?
 
 [Read the article](https://blueeyedtomato.github.io/the-artificial-postdoc/square-millimeter/) · [Try the thickness calculation](https://blueeyedtomato.github.io/the-artificial-postdoc/square-millimeter/#try) · [Article PDF](square-millimeter/article.pdf) · [Article BibTeX](square-millimeter/article.bib)

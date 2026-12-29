@@ -1,0 +1,28 @@
+TY  - UNPB
+TI  - How many modes can an optical guide carry, and how slowly? Limits for uniform dielectric guides of any cross section
+AU  - Wyrwas, John
+PY  - 2026
+DA  - 2026/12/26
+PB  - Zenodo
+M3  - Preprint
+ET  - 1.0
+LA  - English
+DO  - 10.5281/zenodo.25649591
+UR  - https://doi.org/10.5281/zenodo.25649591
+N1  - Version 1.0. Candidate results, not peer reviewed.
+AB  - Designers shape the cross section of optical guides to fit in more modes or slow light down. From the full Maxwell equations we prove limits for every cross section of a lossless guide that is uniform along its length and made of isotropic dielectrics with positive permittivity. Let M and N be the smallest and the largest index, and let n₀ = (N − M)/2. A mode with an effective index n > n₀ carries its power forward. If the materials have no dispersion, its group velocity is at least c (n − n₀)/(MN + nn₀); in a periodic cross section this holds at a fixed phase shift from cell to cell. Below n₀ modes can stand still or run backward. At each frequency a periodic cross section has at most as many modes per area with an index above n₀ as a uniform material of index N. If N ≤ 3M, no structure inside a disc in a uniform cladding guides more modes than the same disc filled with the index N. At some larger ratios guided modes can run backward, and this proof can fail: for N/M = √17.6, √20 and 6 we certify open guides in air with such modes. The limits on direction and speed hold also for suitable crystals, and one crystal reaches the index limit and the lower velocity bound. Periodic cross sections of isotropic dielectrics come arbitrarily near when the contrast N/M grows without limit. The proofs, computations and text of this paper were produced largely by AI systems under the author’s direction. The author has not checked every line of the proofs, and no expert has refereed them. The results should be treated as unconfirmed until they have been checked independently.
+KW  - optical waveguides
+KW  - optical fibres
+KW  - guided modes
+KW  - number of modes
+KW  - group velocity
+KW  - slow light
+KW  - backward waves
+KW  - effective index
+KW  - fundamental limits
+KW  - Maxwell equations
+KW  - photonic crystal fibres
+KW  - silicon photonics
+KW  - spectral theory
+KW  - computer-assisted proof
+ER  -
