@@ -1,0 +1,30 @@
+TY  - UNPB
+TI  - Limits on light channels and radiative heat across a vacuum gap. Bounds from the complete Maxwell equations for periodic bodies of any shape
+AU  - Wyrwas, John
+PY  - 2026
+DA  - 2026/12/29
+PB  - Zenodo
+M3  - Preprint
+ET  - 1.0
+LA  - English
+DO  - 10.5281/zenodo.25769024
+UR  - https://doi.org/10.5281/zenodo.25769024
+N1  - Version 1.0. Candidate results, not peer reviewed.
+AB  - Two bodies that almost touch exchange light and heat through fields that decay in the gap between them. How much can cross a vacuum gap of width d, whatever the bodies are made of? Let N(ω) be the number of channels per area at the angular frequency ω, each counted with its power transmission. From the complete Maxwell equations we prove, for all waves of both polarisations together and for ωₘd/c → 0, ∫[0, ωₘ] N(ω) dω/ω ≤ 2 (1 + o(1)) c₀/d²,  c₀ = (7ζ(3)/16) max_{x > 0} sin²(x)/x = 0.38107…, with an explicit correction. The two bodies may have any shape on the two sides of a flat vacuum layer, with a common lattice along it. Their response is linear, causal, nonmagnetic and passive for the total electric field; it may be nonlocal inside each body and need not be reciprocal. For the radiative heat between two thermal reservoirs the same proof limits the heat transfer coefficient h: for k_B T d/(ℏc) → 0 the upper limit of hℏd²/(k_B² T) is at most 2cₕ ≈ 0.1729, where cₕ is the sharp constant of the electrostatic model. The factor 2 stands for the electric and the magnetic near field. Both leading constants are the best possible if the response may be nonlocal along the surface and may be chosen anew for each gap and each of the two quantities. For reciprocal matter that is local along the surface both fields share one budget in the limit of small gaps, whatever the shape and the pattern: there the upper bounds are c₀ for the channels and a constant c_loc ≈ 0.09037 for the heat, but we have no number for how small the gap must be. For stacks of finitely many local isotropic layers on half-spaces, metals included, we give explicit bounds at every gap (evanescent waves for the channels, all waves for the heat), which tend to the same constants for small gaps. In the electrostatic model, which leaves out the magnetic near field and retardation, no shape can exceed c₀/d² for all frequencies together. A flat body with a response that is nonlocal along the surface reaches this limit, and a computed plate with four films of local model materials 93 per cent of it. The published heat flux measured between stacks of graphene sheets about 55 nm apart corresponds at its highest point to about 45 per cent of our bound for layered plates. None of this is a limit on data rate. The proofs, computations and text of this paper were produced largely by AI systems under the author’s direction. The author has not checked every line of the proofs, and no expert has refereed them. The results should be treated as unconfirmed until they have been checked independently.
+KW  - fundamental limits
+KW  - near-field radiative heat transfer
+KW  - optical channels
+KW  - vacuum gap
+KW  - evanescent waves
+KW  - causality
+KW  - passivity
+KW  - sum rules
+KW  - Maxwell equations
+KW  - Landauer transmission
+KW  - thermal radiation
+KW  - fluctuational electrodynamics
+KW  - nanophotonics
+KW  - surface polaritons
+KW  - metasurfaces
+KW  - layered media
+ER  -

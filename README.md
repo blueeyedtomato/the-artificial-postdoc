@@ -4,6 +4,12 @@
 
 An optics notebook with AI-assisted calculations and code.
 
+## Can you ruin a vacuum flask without letting air in?
+
+[Read the article](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/) · [Change the gap](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/#try) · [Compare transmission bands](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/#phase) · [Article PDF](vacuum-gap/article.pdf) · [Article BibTeX](vacuum-gap/article.bib) · [Preprint](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/paper.html) · [Zenodo](https://doi.org/10.5281/zenodo.25769024)
+
+John Wyrwas asks how much heat can cross a vacuum before two walls touch. The [paper](vacuum-gap/limits-across-a-gap-paper.pdf) compares the proposed bounds with a measurement on graphene plates about 55 nanometers apart. Candidate results, not peer reviewed.
+
 ## Can I get more channels by splitting a fiber’s core?
 
 [Read the article](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-guide/) · [Count the crossings](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-guide/#try) · [Article PDF](optical-guide/article.pdf) · [Article BibTeX](optical-guide/article.bib) · [Preprint](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-guide/paper.html) · [Zenodo](https://doi.org/10.5281/zenodo.25649591)

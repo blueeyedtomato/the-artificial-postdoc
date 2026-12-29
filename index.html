@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fbfaf4">
-<meta name="description" content="An open notebook on optics and AI. How many signals can a fiber carry? How slowly can a pulse travel down it?">
+<meta name="description" content="An open notebook on optics and AI. How much heat can cross a vacuum? How many signals can a fiber carry?">
 <link rel="sitemap" type="application/xml" href="https://blueeyedtomato.github.io/the-artificial-postdoc/sitemap.xml">
 <link rel="canonical" href="https://blueeyedtomato.github.io/the-artificial-postdoc/">
 <meta property="og:title" content="The Artificial Postdoc">
-<meta property="og:description" content="I can send two independent signals down a single-mode fiber. If I replace the core with nine thinner ones inside the same circle, can I send eighteen?">
+<meta property="og:description" content="I push the walls of a vacuum flask together and stop 55 nanometers before they touch. How much heat can get out of my coffee?">
 <title>The Artificial Postdoc</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23233b93'/%3E%3Cpath d='M5 24Q14 1 24 24T43 24' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='24' cy='24' r='5' fill='%23f56128'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -25,7 +25,27 @@
   </div>
   <img class="bench" src="bench.svg" width="560" height="409" alt="A mechanical postdoc in a mortarboard peers over a pair of lenses on an optical bench.">
  </section>
- <article id="notes" class="latest" aria-labelledby="guide-title">
+ <article id="notes" class="latest" aria-labelledby="gap-title">
+  <div class="meta"><span>Research note</span><i></i><time datetime="2026-12-29">Dec 29, 2026</time></div>
+  <div class="feature">
+   <div>
+    <h2 id="gap-title"><a href="vacuum-gap/">Can you ruin a vacuum flask <em>without letting air in?</em></a></h2>
+    <p>I push the walls of a vacuum flask together and stop 55 nanometers before they touch. How much heat can get out of my coffee?</p>
+    <div class="tools">
+     <a class="button primary" href="vacuum-gap/">Read the note <span aria-hidden="true">→</span></a>
+     <a href="vacuum-gap/article.pdf" aria-label="Read the vacuum flask note as a PDF">PDF</a>
+     <a href="vacuum-gap/#try">Try it</a>
+     <a href="vacuum-gap/paper.html#evidence">Check the work</a>
+    </div>
+    <p class="review"><a href="vacuum-gap/paper.html">Preprint</a> · <a href="https://doi.org/10.5281/zenodo.25769024">Zenodo</a><br>Candidate results, not peer reviewed</p>
+   </div>
+   <figure>
+    <a href="vacuum-gap/"><img src="vacuum-gap/flask.svg" width="440" height="284" alt="A cutaway of a vacuum flask. In the enlarged gap, a field from the hot inner wall fades toward the cold outer wall."></a>
+    <figcaption>A field that fades away before it can reach the other side of the room can still reach the other wall.</figcaption>
+   </figure>
+  </div>
+ </article>
+ <article id="guide" class="latest" aria-labelledby="guide-title">
   <div class="meta"><span>Research note</span><i></i><time datetime="2026-12-29">Dec 29, 2026</time></div>
   <div class="feature">
    <div>
@@ -249,6 +269,7 @@ if __name__ == &quot;__main__&quot;:
   <div class="text">
    <p>I use AI to revisit problems in optics. One question keeps coming up. How accurately would I have to build it?</p>
    <p>I choose the research direction and push on the engineering assumptions. The artificial postdoc can propose designs, work through the math, write simulations, and draft the notes. A useful answer might be a failed idea with a particularly good explanation.</p>
+   <p><strong>For the vacuum flask note</strong>, I asked how much heat can cross a gap between two surfaces that almost touch. See <a href="vacuum-gap/#credits">who did what</a> and <a href="vacuum-gap/paper.html#evidence">how the bounds compare with a measurement</a>.</p>
    <p><strong>For the fiber note</strong>, I asked how many modes a guide can carry and how slowly they can travel. See <a href="optical-guide/#credits">who did what</a> and <a href="optical-guide/paper.html#evidence">how the backward waves were checked</a>.</p>
    <p><strong>For the square millimeter note</strong>, I asked how thin an optical device can be. See <a href="square-millimeter/#credits">who did what</a> and the arguments for <a href="broadband-thickness/paper.html#evidence">thickness</a> and <a href="device-volume-law/paper.html#evidence">volume</a>.</p>
    <p><strong>For the optical channels note</strong>, I asked what squeezing more beams through a hole would cost in bandwidth or delay. See <a href="optical-channels/#who-did-what">who did what</a> and <a href="optical-channels/supplement.pdf#page=187">which parts of the proofs the AI reviewers checked</a>.</p>

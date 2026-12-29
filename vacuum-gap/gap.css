@@ -1,0 +1,76 @@
+.gap-demo{--grid:#bcc6df}
+.gap-demo caption{text-align:left;font-weight:700;padding-bottom:.45em}
+.gap-demo th,.gap-demo td{text-align:right}
+.gap-demo th:first-child,.gap-demo td:first-child{text-align:left}
+#gap-width{font:1.15em var(--mono);color:var(--cobalt)}
+.gap-demo .ends{margin:10px 8px 0;position:relative}
+.gap-demo .ends span:nth-child(2),.gap-demo .ends span:nth-child(3),.gap-demo .ends span:nth-child(4){position:absolute;left:50%;transform:translateX(-50%)}
+.gap-demo .ends span:nth-child(2){left:25%}
+.gap-demo .ends span:nth-child(4){left:75%}
+.gap-title{border-top:1px solid var(--grid);margin:20px 0 12px;padding-top:16px;font-weight:700}
+.gap-demo .values{margin:0 0 20px}
+.gap-demo .layered{--series:var(--cobalt)}
+.gap-demo .periodic{--series:var(--rust)}
+.gap-demo .values output{color:var(--series);font-size:clamp(24px,4.6vw,37px)}
+.gap-demo .values span::before,.gap-points i{content:"";display:inline-block;width:9px;height:9px;background:var(--series);border-radius:50%}
+.gap-demo .periodic span::before,.gap-points i.periodic{border-radius:0}
+.gap-demo .values span::before{margin-right:.5em;vertical-align:.08em}
+.gap-plot{position:relative;display:grid;grid-template-columns:68px 1fr;font:12px/1 var(--mono);color:var(--dim);height:200px;margin:10px 0 50px}
+.gap-scale{position:absolute;inset:10% 0 0;display:flex;flex-direction:column;justify-content:space-between}
+.gap-scale span{display:flex;align-items:center;gap:10px;height:0;text-align:right;justify-content:flex-end}
+.gap-scale span::after{content:"";width:calc(100% - 68px);border-top:1px solid var(--grid)}
+.gap-scale span:last-child::after{border-top-color:var(--ink)}
+.gap-points{grid-column:2;display:flex}
+.gap-points div{position:relative;flex:1;text-align:center}
+.gap-points div::before{content:"";position:absolute;inset:0}
+.gap-points div::after{content:attr(data-nm);position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%)}
+.gap-points .selected{color:var(--ink);font-weight:700}
+.gap-points .selected::before{background:#233b9310}
+.gap-points i{position:absolute;left:50%;transform:translate(-50%,50%);width:7px;height:7px;box-shadow:0 0 0 1px #edf0fa}
+.gap-points .selected i{width:10px;height:10px}
+.gap-points::after{content:"Gap (nm)";position:absolute;bottom:-42px;left:68px;right:0;text-align:center}
+@media screen and (max-width:535px){
+ .gap-demo .fallback{font-size:14px}
+ .gap-demo .values{font-size:14px}
+ .gap-demo .values output{font-size:clamp(19px,5.6vw,28px)}
+ .gap-demo .values small{font-size:11px}
+ .gap-demo .ends{font-size:11px}
+ .gap-plot{font-size:10px}
+}
+@media screen and (max-width:390px){
+ .gap-title{font-size:15px}
+ .gap-demo .values span{grid-column:1/-1}
+ .gap-demo .ends span:last-child{font-size:0}
+ .gap-demo .ends span:last-child::before{content:"1,000";font-size:11px}
+ .gap-demo .values{grid-template-columns:1fr;gap:11px}
+ .gap-demo .values div,.gap-demo .values div+div{display:grid;grid-template-columns:1fr auto;border:none;padding:0}
+ .gap-demo .values output{grid-column:1;grid-row:2}
+ .gap-demo .values small{grid-row:2;grid-column:2;align-self:center}
+}
+@media print{
+ .gap-demo caption{padding-bottom:2pt}
+ .gap-demo .fallback table{margin-bottom:3pt}
+ .gap-demo .fallback th,.gap-demo .fallback td{padding:1pt 3pt}
+}
+.hero img{display:block;width:100%;height:auto}
+.bands{margin:1.6em auto;width:min(100%,565px);break-inside:avoid}
+.bands svg{display:block;width:100%;font:18px var(--mono)}
+.bands .axis{font-size:16px;fill:var(--dim)}
+.bands figcaption{font:13px/1.5 var(--mono);color:var(--dim);text-align:center;text-wrap:balance;margin:.8em 0}
+.phase-controls{padding:18px 22px;border-block:1px solid var(--line);font-size:.9em}
+.phase-controls .ctrl{gap:5px}
+.phase-controls .ctrl.last{margin-top:10px}
+#degrees{font-family:var(--mono);color:var(--rust)}
+@media screen and (max-width:535px){
+ .phase-controls{padding:12px 0}
+ .bands svg{font-size:20px}
+ .bands figcaption{font-size:12px}
+}
+@media print{
+ .bands{float:right;width:225pt;margin:4pt 0 4pt 15pt}
+ .bands figcaption{font-size:7.7pt;line-height:1.24;margin:.4em 0}
+ .phase-controls{display:none}
+}
+@media screen{.bands svg.static-plot{display:none}}
+@media print{.bands svg.static-plot + svg{display:none}}
+@media print{.gap-demo{margin-bottom:9pt}}

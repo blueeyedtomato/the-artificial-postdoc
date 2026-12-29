@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="284" viewBox="0 0 440 284" role="img" aria-labelledby="title desc">
+ <title id="title">Inside a vacuum flask</title>
+ <desc id="desc">A cutaway shows the hot inner wall and cool outer shell. A detail enlarges the empty space between them. A field from the hot side fades across the gap.</desc>
+ <defs>
+  <pattern id="grooves" width="5" height="6" patternUnits="userSpaceOnUse">
+   <path d="M1 0v6" stroke="#142762" stroke-width="1.3"/>
+  </pattern>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+   <path d="M0 7 7 0" stroke="#233b93" stroke-width="1" opacity=".25"/>
+  </pattern>
+  <linearGradient id="field">
+   <stop stop-color="#ed522a" stop-opacity=".43"/>
+   <stop offset="1" stop-color="#ed522a" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="detail"><circle cx="321" cy="136" r="111"/></clipPath>
+  <path id="body" d="M49 53v9q0 6-6 10l-12 8q-8 6-8 17v153q0 16 16 16h99q16 0 16-16V97q0-11-8-17l-12-8q-6-4-6-10v-9Z"/>
+  <clipPath id="half"><rect x="88.5" width="85" height="275"/></clipPath>
+ </defs>
+ <ellipse cx="88" cy="267" rx="85" ry="7" fill="#151c32" opacity=".09"/>
+ <g stroke="#151c32" stroke-width="2.2" stroke-linejoin="round">
+  <use href="#body" fill="#233b93"/>
+  <path d="M48 77 36 86q-5 4-5 14v142" stroke="#8394d4" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M23 109h65v116H23z" fill="#e2e8fa" stroke-width="1.6"/>
+  <path d="M23 117h65m-65 100h65" stroke="#233b93" stroke-width="1.4"/>
+  <path d="M40 177c9 14 29 14 38 0M43 157h32c0 11-5 18-16 18s-16-7-16-18Z" fill="none" stroke="#233b93" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M54 151c-5-5 4-6 0-12m10 12c-5-5 4-6 0-12" fill="none" stroke="#c6451e" stroke-linecap="round"/>
+  <g clip-path="url(#half)">
+   <use href="#body" fill="#c3cef3"/>
+   <path d="M88 56h34v9q0 8 9 14l11 7q5 4 5 13v149q0 11-11 11H88" fill="#fffefa" stroke="#233b93" stroke-width="1.8"/>
+   <path d="M88 55h30v17q0 9 9 15l4 4q3 3 3 11v137q0 7-8 7H88" fill="#ffb092" stroke="#a7391c" stroke-width="2"/>
+   <path d="M88 58h24v17q0 10 10 18 6 5 6 10v134q0 3-4 3H88" fill="#ffe9d8" stroke="#a7391c" stroke-width="1.6"/>
+   <path d="M89 111q8-4 19 0t19 0v126q0 2-3 2H89" stroke="none" fill="#dc532c"/>
+   <path d="M88.5 53v212" stroke-width="2.6"/>
+  </g>
+  <path d="M40 18q0-7 8-7h81q8 0 8 7v35H40z" fill="#233b93"/>
+  <path d="M43 21h91v23H43z" fill="url(#grooves)" stroke="none"/>
+  <path d="M43 47h91v9H43z" fill="#f9f4e9"/>
+  <path d="M46 17h35" stroke="#8394d4" stroke-linecap="round"/>
+ </g>
+ <g stroke="#151c32" fill="none" stroke-width="1.4">
+  <circle cx="140" cy="155" r="21" stroke="white" stroke-width="5"/>
+  <circle cx="140" cy="155" r="21"/>
+  <path d="M148 136 257 45M152 172l126 66" stroke-dasharray="4 4"/>
+ </g>
+ <g clip-path="url(#detail)">
+  <circle cx="321" cy="136" r="111" fill="#fffefa"/>
+  <path d="M207 18h67v240h-67" fill="#ffdbc6"/>
+  <path d="M368 18h70v240h-70" fill="#dce5fc"/>
+  <path d="M368 18h70v240h-70" fill="url(#hatch)"/>
+  <path d="M274 34v204" stroke="#b33919" stroke-width="4"/>
+  <path d="M368 34v204" stroke="#233b93" stroke-width="4"/>
+  <path d="M276 95C294 143 314 171 365 176V178H276Z" fill="url(#field)"/>
+  <path d="M276 178h90" stroke="#9a938f" stroke-width="1.2"/>
+  <path d="M276 95C294 143 314 171 365 176" fill="none" stroke="#b33919" stroke-width="2.8"/>
+  <text x="321" y="199" font-family="monospace" text-anchor="middle" font-size="13" fill="#962e13">Field</text>
+  <path d="M277 77h88m-7-4 7 4-7 4m-74-8-7 4 7 4" stroke="#151c32" stroke-width="1.6" fill="none"/>
+  <g font-family="monospace" font-size="15" text-anchor="middle">
+   <text x="321" y="65" fill="#151c32">Vacuum</text>
+   <text x="244" y="148" fill="#962e13">Hot</text>
+   <text x="397" y="148" fill="#233b93">Cold</text>
+  </g>
+ </g>
+ <circle cx="321" cy="136" r="111" fill="none" stroke="#151c32" stroke-width="2.1"/>
+</svg>
