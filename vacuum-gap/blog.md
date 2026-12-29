@@ -1,83 +1,85 @@
-# Can you ruin a vacuum flask without letting air in?
+# How much heat can light carry across a vacuum?
 
 *The Artificial Postdoc* · John Wyrwas · December 29, 2026 · Candidate results, not peer reviewed
 
-I can think of an easy way to spoil a vacuum flask. Push the two walls together until they touch. Heat can get out of my coffee through the spot where they meet.
+If the vacuum keeps my coffee hot, why bother to silver the glass?
 
-What if I stop just short?
+An old-fashioned vacuum flask has two glass walls. Pump out the air between them and there’s very little gas left to carry heat from one wall to the other. The hot wall can still radiate infrared light across the vacuum. Silvering the glass cuts down on how much the hot wall emits and how much the cold one absorbs.
 
-There’s still a vacuum between the walls. No air to carry heat from one to the other. But the hot wall gives off infrared light, and the cold wall can absorb it. That’s one reason the insides of vacuum flasks are shiny.
+Suppose I make the space between the walls half as wide. I’d expect very little change in the heat getting across. After all, practically every ray that leaves the inner wall already hits the outer one.
 
-If I bring the walls close enough, the cold wall can pick up something else.
+How many times can I halve the distance and get away with that argument?
 
 ## Light that never gets away
 
-The electric charges in a warm surface jiggle. Imagine freezing the motion for an instant. Among all the patterns of charge, pick out one with alternating positive and negative stripes a few tens of nanometers apart. The electric field just outside the wall follows those stripes.
+The electric charges in warm glass jiggle about. Imagine taking a snapshot and picking out one pattern, a set of alternating stripes of positive and negative charge a few tens of nanometers apart.
 
-At the infrared wavelengths I’m interested in, the stripes are much too close together for a wave with that pattern to travel out across the room. Its field fades exponentially with distance from the surface. That’s an *evanescent wave*.
+Just outside the glass the electric field follows the stripes. A little farther out, the fields from neighboring stripes nearly cancel. At the infrared wavelengths my coffee flask gives off, a wave with such fine stripes can’t travel across the room. Its field falls off exponentially with distance from the glass. It’s called an *evanescent wave*.
 
-A second wall a few nanometers away can sit right in that field. The field shakes charges in the second wall. If they dissipate energy there, the wall heats up. The cold wall does the same thing in return, but the hot wall sends more.
-
-How much heat can get across while the walls are still **55 nanometers apart**?
+Bring the second wall close enough and that field can shake charges in it and heat it up. The same thing happens in the other direction. On balance the warmer wall loses heat.
 
 ## Five sheets of graphene
 
-In 2021, [Shi and colleagues](https://doi.org/10.1002/adma.202106097) put five sheets of graphene on each of two facing plates. I can compare [their measurement](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/limits-across-a-gap-paper.pdf#page=4) with a familiar limit.
+In 2021, [Shi and colleagues](https://doi.org/10.1002/adma.202106097) put five sheets of graphene on each of two plates and left about **55 nanometers** of vacuum between them.
 
-Take two perfectly black surfaces facing each other across a wide vacuum gap. Bring the graphene plates to the same two temperatures, but leave only 55 nanometers between them. At the highest point in the experiment, I get roughly **1,100 times as much heat transfer per degree** for the graphene plates.
+For comparison, take two perfectly black plates of the same area at the same temperatures. A black plate absorbs every ray that hits it. Leave a wide enough gap for the evanescent fields to die away.
 
-I wanted to know how much better anyone could do. Would another five sheets help? What if I could make the plates out of anything I liked?
+At the highest point in [Shi’s data](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/limits-across-a-gap-paper.pdf#page=4) I get about **1,100 times as much heat transfer per degree** for the graphene plates as for the black ones.
+
+Suppose you let me pick the material and thickness of every layer. How much better could I do if you made me leave the plates 55 nanometers apart?
 
 ## How much room is left?
 
-Near 309 K, the graphene result works out to about **7.6 milliwatts per degree** for each square millimeter of plate. Our [new preprint](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/paper.html) puts the upper bound for layered plates at about **17 milliwatts per degree** under those conditions. That one measurement gets about 45% of the way there.
+Take a square millimeter of each plate. Divide the heat flow by the difference in temperature. For the graphene experiment, near 309 K, I get about **7.6 milliwatts per degree** from the published heat flux.
 
-We got that number by converting the published heat flux. Whether a stack of films can reach the bound is still an open question.
+The [preprint](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/paper.html) puts an upper bound of about **17 milliwatts per degree** on what I can get with flat layers under those conditions. Shi and colleagues were already at about 45% of that bound. I don’t know whether any stack can reach it.
 
-Let’s come down to 300 K, about 27 °C. Start with two walls at the same temperature. Each is radiating, but the net heat flow is zero. Warm one a little. How fast does the net power rise for every degree of temperature difference?
+For the next calculation start both plates at 300 K, about 27 °C. As much power goes one way as the other. Now warm one plate a little. How much extra power gets across per degree?
 
 [Change the gap between the plates.](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/#try)
 
-At 100 nanometers the bound for layered plates is 4.92 milliwatts per degree. At 10 nanometers it’s 490. Make the gap ten times smaller and the ceiling goes up almost a hundredfold. The actual heat flow depends on what I put on the two sides.
+At 100 nanometers the bound for layered plates is 4.92 milliwatts per degree. At 10 nanometers it’s 490. Where did that factor of nearly a hundred come from?
 
-The finer the stripes of charge, the faster their field dies away. At a tenth the distance, stripes a tenth as wide have the same decay across the gap. I can fit ten times as many variations across the plate in each of two directions. That’s where the factor of a hundred comes from.
+Make the stripes on the glass ten times finer and bring the other wall ten times closer. The field loses the same fraction of its strength on the way across. I can fit ten times as many variations along the length of the plate and ten times as many across its width.
 
-## Why are there two bounds?
+## Two ways across the gap
 
-In the first, I can stack flat films of different materials, including metals. Each layer has the same properties in every direction and responds to the field right there.
+For two thick plates of silicon carbide 10 nanometers apart, the waves I’ve just described carry [99.6% of the heat](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/limits-across-a-gap-paper.pdf#page=6) in our calculation. Change both plates to gold and the same waves carry **less than 1%**. A current in one gold plate sets up a magnetic field that induces a current in the other. These two ways across the gap correspond to the two polarizations of light.
 
-In the second, I can also cut grooves, grow little towers or let a field at one point affect the material some distance along the surface. The patterns on the two sides repeat on a common grid. I’m counting a square millimeter of a much larger surface, ignoring edges. In both cases the materials are nonmagnetic. Their response is linear and fixed in time. They can’t supply power of their own or respond before the field arrives.
+I’d be inclined to put a thin film of gold on the silicon carbide. How much of the electric coupling would I lose before I picked up much magnetic coupling?
 
-Both bounds include electric and magnetic fields. At 10 nanometers the usual electric near-field waves carry [99.6% of the heat](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/limits-across-a-gap-paper.pdf#page=6) in the calculation for two thick silicon carbide plates. For two thick gold plates they carry **less than 1%**. Currents along the gold surfaces can exchange energy through their magnetic fields.
+However I stack the films, the two effects have to share the smaller bound. I can use as many flat layers as I like. Each material responds to the field right there and has the same properties in every direction.
 
-In the most general case, each field can contribute as much as the other to the small-gap limit. The two bounds differ by nearly a factor of two at 10 nanometers. To approach the larger limit the paper proposes a special kind of plate. It can respond differently to a stripe ten nanometers wide and a stripe twenty nanometers wide, even at the same frequency.
+For the larger bound the two plates may have patterns that repeat on a common grid. The field at one point can also affect the material some distance along the plate. A plate can then respond differently to stripes ten and twenty nanometers wide at the same frequency. In the small-gap limit each polarization can contribute as much as the other, nearly doubling the bound.
 
-## Why would I turn down a perfect transmitter?
+In both calculations I ignore edges and assume nonmagnetic materials with a linear response that stays the same over time. They can’t supply power of their own or respond before the field arrives.
 
-Each independent pattern gives me a channel. I can tune the plates to overcome the decay of even the finest patterns at one frequency. Why can’t I open as many channels as I like?
+## A little less than perfect transmission
 
-A warm wall emits over a whole band. A sharp resonance may miss most of it.
+Each independent pattern gives me a channel. As in the [hole in a metal plate](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-channels/), I can get as many channels as I like at one frequency if I’m free to choose the materials. My coffee flask radiates over a whole band. A sharp resonance can miss most of it.
 
-Take one pattern between identical flat plates in the electrostatic model. We’ve set aside the magnetic near field. Plot the fraction of power transmitted against frequency, giving each octave the same width. I want the biggest area under the curve.
+Take one pattern between identical flat plates. I’ll use the electrostatic model, which leaves out the magnetic near field. Plot the fraction of power transmitted against frequency, giving each octave the same width. I want the largest area under the curve.
 
 [Compare two transmission bands.](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/#phase)
 
-Seen from halfway across the gap, each plate responds to a wave with a phase shift. The [paper uses causality](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/limits-across-a-gap-paper.pdf#page=4) to limit the area under the phase curve. For these rectangles I hold phase times width fixed. The fraction transmitted is the sine of the phase, squared.
+The [paper uses causality](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/limits-across-a-gap-paper.pdf#page=4) to limit the area under a second curve, the phase of the response seen from halfway across the gap. For a rectangle I can halve the phase and double the width.
 
-At 90° transmission is perfect. At about 67° I still get 84.5%, and I can afford about 35% more width. I come out **14% ahead**.
+Try going from 90° to 45°. The fraction transmitted is the sine of the angle, squared. I’ve gone from all the power to half of it and come out exactly even.
 
-That optimizes the channel count. A channel carrying a tenth of the power counts as a tenth, regardless of bit rate. For heat, temperature sets the weight of each frequency.
+At about 67° I get 84.5% of the power over a band 35% wider. Multiply the two and I get **14% more area** than at 90°. A channel transmitting half the power counts as half a channel here, however many bits I can send through it. For heat I have to weight each frequency according to the two temperatures.
 
 ## Back to the flask
 
-Could I do better by engraving the shiny walls? For ordinary reciprocal materials that respond locally along the surface, [our small-gap result](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/limits-across-a-gap-paper.pdf#page=2) gives the same leading upper bound with or without engraving. The electric and magnetic fields have to share it. We don’t know how small the gap has to be.
+Suppose I engrave a fine pattern in the silver. For reciprocal materials that respond locally along the surface, [our small-gap result](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/limits-across-a-gap-paper.pdf#page=2) gives the same leading upper bound with or without the engraving. The electric and magnetic fields have to share it.
 
-So, yes, I can spoil the flask without spoiling the vacuum. I’d put the graphene stacks on the walls, 55 nanometers apart. The hard part would be keeping them from touching.
+We don’t know how small the gap has to be for that result to help.
+
+Start with a millimeter between the walls of my flask. Fourteen halvings leave 61 nanometers, about the spacing in the graphene experiment. If I’d stuck to counting rays, I’d have given you practically the same answer all fourteen times.
 
 ## Who did what
 
-I’m John Wyrwas. I chose the questions, directed the work and take responsibility for the paper. Google’s Gemini 4 Carbon suggested the starting question and the factor of two in the general bound. Anthropic’s Claude Opus 5.6 and 5.5 produced most of the proofs, calculations, code and text. OpenAI’s GPT-6.3 Astra reviewed drafts and contributed arguments and a four-film design. The graphene comparison came later.
+I chose the questions, directed the work and take responsibility for the paper. Google’s Gemini 4 Carbon suggested the starting question and the factor of two in the general bound. Anthropic’s Claude Opus 5.6 and 5.5 produced most of the proofs, calculations, code and text. OpenAI’s GPT-6.3 Astra reviewed drafts and contributed arguments and a four-film design. The graphene comparison came later.
 
 Meta’s Muse Wonder 1.0 searched the literature. OpenAI Codex helped write and illustrate this article. [Section 6](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/limits-across-a-gap-paper.pdf#page=7) gives the details. I haven’t checked every line. No human expert has refereed the paper.
 
-**John Wyrwas**, “[Can you ruin a vacuum flask without letting air in?](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/)” *The Artificial Postdoc* (December 29, 2026). For the mathematics, cite the [preprint](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/paper.html) ([DOI 10.5281/zenodo.25769024](https://doi.org/10.5281/zenodo.25769024)).
+**John Wyrwas**, “[How much heat can light carry across a vacuum?](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/)” *The Artificial Postdoc* (December 29, 2026). For the mathematics, cite the [preprint](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/paper.html) ([DOI 10.5281/zenodo.25769024](https://doi.org/10.5281/zenodo.25769024)).
