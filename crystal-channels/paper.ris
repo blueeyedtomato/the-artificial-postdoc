@@ -1,0 +1,29 @@
+TY  - UNPB
+TI  - No structure beats the solid over a wide enough band: A limit on the number of forward optical channels per area, for every contrast, in infinite periodic and random media
+AU  - Wyrwas, John
+PY  - 2026
+DA  - 2026/12/27
+PB  - Zenodo
+M3  - Preprint
+ET  - 1.0
+LA  - English
+DO  - 10.5281/zenodo.25678594
+UR  - https://doi.org/10.5281/zenodo.25678594
+N1  - Version 1.0. Candidate results, not peer reviewed.
+AB  - We ask whether a patterned dielectric can carry more light channels per area than a solid block of its densest material. In extremely narrow bands it can, at every contrast above 1 (companion preprint, not refereed). We prove that over a wide enough band it cannot: for every ratio E of the permittivities there is a finite band width beyond which no infinite structure, periodic or statistically uniform, beats the solid. We compare forward channels per area, divided by those of the solid and averaged over the logarithm of the frequency in a sharp band. In random media only light that keeps travelling is counted, in the mean over the ensemble. Our proof gives no number for this width, so nothing follows yet for a silicon device over an octave. The width must grow with the contrast, for enormous contrasts at least like the cube root: from the contrast 1.3 × 10¹⁶ on, which no material has, crystals of coiled wires beat the solid over a full octave, through planes across the axis of the coils. Other results have numbers. For crystals of silicon and air (contrast 12.1) the averaged ratio is at most 1.807, 1.632 and 1.571 over one, two and three octaves. Up to contrast 2.3 it is at most 1 in explicit smooth windows: 2.2 octaves wide at half height up to contrast 1.5, 16 octaves at 2.0 and 144 at 2.3. At every contrast an unbroken flat layer of the solid in each period of a crystal, about 1.3 wavelengths thick (in the solid, at the lower edge of the octave), excludes an excess through planes parallel to it, for a smooth weight with 90 per cent in one octave. The materials are lossless, nonmagnetic, isotropic and free of dispersion. A single finite device is not covered. The proofs, computations and text of this paper were produced largely by AI systems under the author’s direction. The author has not checked every line of the proofs, and no expert has refereed them. The results should be treated as unconfirmed until they have been checked independently.
+KW  - fundamental limits
+KW  - photonic crystals
+KW  - optical channels
+KW  - number of modes
+KW  - density of states
+KW  - spatial multiplexing
+KW  - diffraction limit
+KW  - nanophotonics
+KW  - Maxwell equations
+KW  - Bloch waves
+KW  - random media
+KW  - homogenization
+KW  - spectral shift function
+KW  - trace formula
+KW  - computer-assisted proof
+ER  -

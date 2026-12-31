@@ -43,3 +43,26 @@ if(copy) {
     }
   });
 }
+
+// Equal pulses at +45° and −45° to the vertical. Each vertical
+// component has half the length of the sum when both point up.
+const polarizer = byId('polarizer');
+function sendPulses(input) {
+  const a = input === 'b' ? 0 : 1;
+  const b = input === 'a' ? 0 : input === 'subtract' ? -1 : 1;
+  const fraction = (a + b) ** 2 / (2 * (a ** 2 + b ** 2));
+  byId('field-a').style.display = a ? '' : 'none';
+  byId('field-b').style.display = b ? '' : 'none';
+  byId('field-b').setAttribute('transform', b < 0 ? 'rotate(180)' : 'rotate(0)');
+  byId('passed-field').setAttribute('transform', 'rotate(-90) scale(' + (a + b) / 2 + ' 1)');
+  byId('passed-field').style.display = a + b ? '' : 'none';
+  byId('share').textContent = (100 * fraction) + '% of the energy gets through.';
+  for (const button of polarizer.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.input === input));
+  }
+}
+for (const button of polarizer.querySelectorAll('button')) {
+  button.addEventListener('click', () => sendPulses(button.dataset.input));
+}
+sendPulses('subtract');
+polarizer.hidden = false;

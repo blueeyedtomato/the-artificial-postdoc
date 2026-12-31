@@ -1,0 +1,29 @@
+TY  - UNPB
+TI  - How many optical signals can cross an area? A limit over a frequency band, for dielectric structures of any shape
+AU  - Wyrwas, John
+PY  - 2026
+DA  - 2026/12/25
+PB  - Zenodo
+M3  - Preprint
+ET  - 1.0
+LA  - English
+DO  - 10.5281/zenodo.25625759
+UR  - https://doi.org/10.5281/zenodo.25625759
+N1  - Version 1.0. Candidate results, not peer reviewed.
+AB  - How many independent optical signals can a structured dielectric send through an area? At one frequency there seems to be no general limit, by recent constructions without peer review. We prove a limit over a fixed band of frequencies. The strength of a signal is the net share of its energy that crosses the area. All energy that crosses the plane beside the area, up or down, is subtracted. Every superposition of the signals must pass this test. Let the structure be bounded, of any shape, in empty space, non-magnetic and without conductors, with a real scalar permittivity between 1 and E that does not depend on the frequency. Let M be the number of plane waves that the uniform solid of permittivity E carries forward through the same area in the same band and time. In the limit of a wide area and a long time, and for every fixed strength, however small, at most GM independent signals have this strength. The sum of all strengths has the same bound. For one octave G = 1.15, 1.35, 1.82 at E = 2, 4, 12 (computer-assisted proof). The solid comes close to 1. For light that leaves through a wide hole in a metal screen into empty space the constant is 1, with the count of empty space, in the mean over the band. Whether the best constant is 1 for every structure at ordinary contrast is open. The proofs, computations and text of this paper were produced largely by AI systems under the author’s direction. The author has not checked every line of the proofs, and no expert has refereed them. The results should be treated as unconfirmed until they have been checked independently.
+KW  - optical channels
+KW  - degrees of freedom
+KW  - communication modes
+KW  - fundamental limits
+KW  - sum rules
+KW  - Maxwell equations
+KW  - photonic crystals
+KW  - Weyl law
+KW  - density of states
+KW  - information capacity
+KW  - nanophotonics
+KW  - etendue
+KW  - bandwidth limits
+KW  - spectral theory
+KW  - computer-assisted proof
+ER  -

@@ -34,6 +34,11 @@ John Wyrwas asks how many independent beams have to cross the middle of a plate 
 
 John Wyrwas’s [paper](optical-channels/main.pdf) and [supplement](optical-channels/supplement.pdf) ask how many independent beams can pass through one small opening at a single frequency and how much bandwidth that leaves. Candidate results, not peer reviewed.
 
+Added December 31, 2026 · [I’ll settle for one percent](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-channels/#one-percent) · [Try the polarizer](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-channels/#polarizer)
+
+- [How many optical signals can cross an area? A limit over a frequency band, for dielectric structures of any shape](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-signals/paper.html) · [Zenodo](https://doi.org/10.5281/zenodo.25625759)
+- [No structure beats the solid over a wide enough band](https://blueeyedtomato.github.io/the-artificial-postdoc/crystal-channels/paper.html) · [Zenodo](https://doi.org/10.5281/zenodo.25678594)
+
 ## How long can a glass ring delay a message?
 
 [Read the article](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-delay/) · [Try the half-turn counter](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-delay/#two-clocks-one-exit) · [Article PDF](optical-delay/article.pdf) · [Test the argument](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-delay/ring/#test)

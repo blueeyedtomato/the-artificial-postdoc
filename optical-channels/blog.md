@@ -1,6 +1,6 @@
 # Does diffraction limit the number of optical channels? At one frequency, no.
 
-*The Artificial Postdoc* · John Wyrwas · December 24, 2026 · Candidate results, not peer reviewed
+*The Artificial Postdoc* · John Wyrwas · December 24, 2026 · Updated December 31, 2026 · Candidate results, not peer reviewed
 
 My artificial postdoc thinks we can get a million independent beams of light through a hole I’d have said could carry two.
 
@@ -82,10 +82,53 @@ We can bound the area under a plot of stored energy against frequency. That’s 
 
 For **three beams** the general bound tells me nothing. Can anyone pass the three-beam test over a band a tenth of a percent wide?
 
+## I’ll settle for one percent
+
+*Added December 31, 2026*
+
+A hundred kilometers of perfectly good optical fiber would flunk my 90% test.
+
+At a loss of two tenths of a decibel per kilometer, I can put a milliwatt in one end and get ten microwatts out the other. I can read a message with ten microwatts.
+
+If one percent will do, can I get a hundred times as many signals through?
+
+Take away the metal plate. Draw an imaginary square inside a block of glass in empty space. You can drill holes in the glass, cut it up and put the pieces back together any way you like.
+
+<!-- page -->
+
+Suppose 90% of the energy in a pulse goes through the square and 10% goes around it. I give you credit for **80%**. I subtract anything that comes back through the square and anything that crosses the rest of the plane in either direction. Otherwise you could bring the light back around the edge and send it through again.
+
+I want at least one percent left over, however I mix the pulses.
+
+Try a vertical polarizer. Send in a pulse polarized at 45° to the vertical. Half the light gets through. Turn the polarization 90° and half gets through again. Send both pulses at once, with equal amplitudes and their vertical components exactly out of phase. Nothing gets through.
+
+| Pulses at the vertical polarizer | Fraction of the energy transmitted |
+| --- | ---: |
+| A alone | 50% |
+| B alone | 50% |
+| A and B, vertical fields in phase | 100% |
+| A and B, vertical fields out of phase | 0% |
+
+[Try the polarizer.](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-channels/#polarizer)
+
+I’ll use glass that absorbs no light and has a refractive index of 2 all the way across the octave. I can always send more pulses by taking longer, so I’ll allow the same time for the solid block and the one you’ve cut up.
+
+In the [second paper](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-signals/paper.html) we put an upper bound on the sum of the percentages. That won’t answer my question. A hundred pulses at one percent add up to the same as one pulse at a hundred percent.
+
+It took a [separate argument](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-signals/paper.html#evidence) to count the pulses. For every thousand the solid block can carry with nearly all the light getting through, how many can your block carry at one percent? As the square gets wider and I wait longer, our upper bound comes down to **1,343**.
+
+Ask for one part in a million and I get the same bound. I may have to make the square bigger and wait longer. For all I know, the right answer in the limit is 1,000.
+
+My original hole is smaller than a wavelength. I still don’t know how to get that third beam through over a band a tenth of a percent wide.
+
 ## Who did what
 
-I chose the questions, directed the work and take responsibility for publishing the paper. Anthropic’s Claude Opus 5.6 and Claude Fable 5.2 produced most of the proofs, computations, programs and text. Separate instances looked for errors. OpenAI’s GPT-6.3 Astra reviewed earlier versions. Three results grew out of one of its reports. Some corrections use arguments or wording it suggested.
+I chose the questions, directed the work and take responsibility for both papers. Anthropic’s Claude Opus 5.6 and Claude Fable 5.2 produced most of the proofs, computations, programs and text. Separate instances looked for errors. OpenAI’s GPT-6.3 Astra reviewed drafts of both papers. Three results in the first paper grew out of one of its reports. Some corrections use arguments or wording it suggested.
 
-I haven’t checked every line of the proofs. No human expert has refereed them. [Section S25](supplement.pdf#page=187) describes the checks. OpenAI Codex helped check the arithmetic and write this article.
+I haven’t checked every line of the proofs. No human expert has refereed them. [Section S25](supplement.pdf#page=187) describes the checks on the first paper and [Section 11](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-signals/paper.html#checks) those on the second. OpenAI Codex helped check the arithmetic and write this article.
 
-**John Wyrwas**, “Does diffraction limit the number of optical channels? At one frequency, no.” *The Artificial Postdoc* (December 24, 2026). For the mathematics, cite the [preprint](paper.html) ([DOI 10.5281/zenodo.25579879](https://doi.org/10.5281/zenodo.25579879)).
+**John Wyrwas**, “Does diffraction limit the number of optical channels? At one frequency, no.” *The Artificial Postdoc* (December 24, 2026, updated December 31, 2026).
+
+- [At one frequency](paper.html) · [DOI 10.5281/zenodo.25579879](https://doi.org/10.5281/zenodo.25579879)
+- [Over a band](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-signals/paper.html) · [DOI 10.5281/zenodo.25625759](https://doi.org/10.5281/zenodo.25625759)
+- [Related paper on crystals](https://blueeyedtomato.github.io/the-artificial-postdoc/crystal-channels/paper.html) · [DOI 10.5281/zenodo.25678594](https://doi.org/10.5281/zenodo.25678594)

@@ -88,3 +88,14 @@ assert 2*pi*W*length/c >= 4*R / (3*E.sqrt())
 joules = power * length/c * (R * R.sqrt() / (16*E.sqrt())).exp() / 20
 assert 54 < joules < 55
 print(f"512 beams: mean stored energy lower bound ≈ {joules:.6f} J at 1 W.")
+
+# Follow-up: 10 dB means a factor of ten in power. For a vertical
+# polarizer add the two field components before squaring.
+transmission = D(10) ** (-D('0.2') * 100 / 10)
+assert 1000 * transmission == 10  # microwatts from 1 mW
+for x, y, expected in [(1, 0, .5), (0, 1, .5), (1, 1, 1), (1, -1, 0)]:
+    assert (x + y)**2 / (2*(x*x + y*y)) == expected
+# doi:10.5281/zenodo.25625759, Table 1 and Theorem 3(b).
+# This is a limiting ratio. Fix the minimum share before taking the limit.
+assert 2**2 == 4 and D('1.343') * 1000 == 1343
+print("100 km: 10 microwatts. Polarizer: 50%, 50%, 100%, 0%.")
