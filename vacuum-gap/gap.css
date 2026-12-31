@@ -74,3 +74,30 @@
 @media screen{.bands svg.static-plot{display:none}}
 @media print{.bands svg.static-plot + svg{display:none}}
 @media print{.gap-demo{margin-bottom:9pt}}
+#electricity{border-top:1px solid var(--line);padding-top:1.05em}
+.power-date{font:12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.065em;color:var(--rust);margin:-.5em 0 1.6em}
+.power-test{border-top:2px solid var(--cobalt);margin:1.6em auto 1.9em;background:#edf0fa;padding:20px 25px;font-size:.93em}
+.power-test table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.power-test caption{text-align:left;font-weight:700;margin-bottom:.5em}
+.power-test td,.power-test th{text-align:right;border-bottom:1px solid #c0c8df;padding:.27em .15em}
+.power-test th:first-child{text-align:left}
+.power-test tbody th{font-weight:400}
+.power-test figcaption{color:var(--dim);font:13px/1.54 var(--mono);margin-top:1em}
+.s4 h3{font:1.57em/1.17 var(--font);letter-spacing:-.03em;text-wrap:balance;margin:1.4em 0 .7em}
+@media screen and (max-width:535px){
+ .power-test{padding:14px 12px;font-size:clamp(12px,3.75vw,16px)}
+ .power-test figcaption{font-size:12px}
+}
+@media print{
+ #electricity{padding-top:.55em}
+ .power-date{font-size:7.8pt;margin:0 0 6pt}
+ .power-test{padding:5pt 9pt;font-size:9.2pt;margin:6pt 0 0;break-inside:avoid}
+ .power-test td,.power-test th{padding:1.1pt 3pt}
+ .power-test caption{margin-bottom:2pt}
+ .power-test figcaption{margin-top:3pt;font:8.2pt/1.2 'DM Sans',sans-serif}
+ .s4{font-size:11pt;line-height:1.27}
+ .s4 .reading p{margin-bottom:.44em}
+ .s4 h3{font-size:16pt;margin:9pt 0 .34em}
+ #papers .small{margin:2pt 0 2pt}
+ .s4 #credits~p{font-size:10pt;line-height:1.25}
+}

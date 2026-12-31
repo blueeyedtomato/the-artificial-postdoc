@@ -10,6 +10,8 @@ An optics notebook with AI-assisted calculations and code.
 
 John Wyrwas asks how the spacing between the walls of a coffee flask affects the heat radiated across the vacuum. The [paper](vacuum-gap/limits-across-a-gap-paper.pdf) compares the proposed bounds with a measurement on graphene plates about 55 nanometers apart. Candidate results, not peer reviewed.
 
+Added December 31, 2026 · [Make the cold wall a solar cell](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/#electricity) describes a near-field experiment and asks how much power a given cell can deliver when only the emitter changes. [Extension paper](https://blueeyedtomato.github.io/the-artificial-postdoc/heat-to-power/paper.html) · [PDF](heat-to-power/heat-to-power-across-a-gap-paper.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25821696)
+
 ## Can I get more channels by splitting a fiber’s core?
 
 [Read the article](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-guide/) · [Count the crossings](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-guide/#try) · [Article PDF](optical-guide/article.pdf) · [Article BibTeX](optical-guide/article.bib) · [Preprint](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-guide/paper.html) · [Zenodo](https://doi.org/10.5281/zenodo.25649591)

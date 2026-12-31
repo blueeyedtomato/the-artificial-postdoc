@@ -1,6 +1,6 @@
 # How much heat can light carry across a vacuum?
 
-*The Artificial Postdoc* · John Wyrwas · December 29, 2026 · Candidate results, not peer reviewed
+*The Artificial Postdoc* · John Wyrwas · December 29, 2026 · Updated December 31, 2026 · Candidate results, not peer reviewed
 
 If the vacuum keeps my coffee hot, why bother to silver the glass?
 
@@ -76,10 +76,54 @@ We don’t know how small the gap has to be for that result to help.
 
 Start with a millimeter between the walls of my flask. Fourteen halvings leave 61 nanometers, about the spacing in the graphene experiment. If I’d stuck to counting rays, I’d have given you practically the same answer all fourteen times.
 
+## Make the cold wall a solar cell
+
+*Added December 31, 2026*
+
+[Mittapally and colleagues](https://doi.org/10.1038/s41467-021-24587-7) did a version of this experiment in 2021. They put a solar cell opposite a piece of silicon heated to 1050 K. The cell stayed near room temperature.
+
+With seven micrometers of vacuum between the two, they got about 7 microwatts of electrical power. At 90 nanometers they got [**41 microwatts**](https://www.nature.com/articles/s41467-021-24587-7#Fig3) from the same cell at the same temperatures.
+
+I like the way they got the two surfaces parallel. They brought them together until they touched, backed off ten micrometers, tipped the silicon a little and tried again. They judged the alignment by how much power they got just before contact.
+
+If I use surplus electricity at noon to heat a block of graphite, I can get some of it back after dark by running a *thermophotovoltaic* cell on the infrared light from the graphite. The more power I get per square centimeter, the less cell area I have to buy.
+
+### Which side would you work on?
+
+When they heated the silicon to 1270 K, about 1,000 °C, they got 140 microwatts at a gap of about 100 nanometers. The cell was only 190 micrometers in diameter. Divide by the area of that little circle and you get **4.9 milliwatts per square millimeter**.
+
+Once I’ve bought the cells, how much more power can I get by working on the hot side? I can put films on the silicon, cut grooves in it or replace it altogether. I’ll leave the temperatures and the spacing alone.
+
+Their cell was a micron thick and had a mirror on the back. I’ll start with a thick slab of the same semiconductor, indium gallium arsenide, and leave out the electrical losses. For the second calculation I’ll also leave out the gallium.
+
+**Electrical power per square millimeter of ideal cell**
+
+| Cell | Hot silicon | Estimated upper bound |
+| --- | ---: | ---: |
+| Indium gallium arsenide | 25.8 mW | 61.7 mW |
+| Indium arsenide | 200 mW | 364 mW |
+
+[Calculations](https://blueeyedtomato.github.io/the-artificial-postdoc/heat-to-power/heat-to-power-across-a-gap-paper.pdf#page=2) for a 100 nm gap, a hot surface at 1270 K and a cell at 300 K. In the last column I can change the hot surface.
+
+Take a photon with half an electron volt of energy. It falls short of the 0.74 electron volts needed to produce current in the first cell. The second needs only 0.354. In the [new paper](https://blueeyedtomato.github.io/the-artificial-postdoc/heat-to-power/paper.html) we add up what each wave can contribute over the frequencies the cell can use.
+
+For a square millimeter of indium arsenide I’d need 400 milliwatts to double what I get with hot silicon. Our upper estimate is 364. We got to [346 milliwatts](https://blueeyedtomato.github.io/the-artificial-postdoc/heat-to-power/heat-to-power-across-a-gap-paper.pdf#page=2) on paper by letting the hot material respond differently to stripes of different widths at the same frequency. For ordinary materials that respond only to the field right there, [the limit is lower](https://blueeyedtomato.github.io/the-artificial-postdoc/heat-to-power/heat-to-power-across-a-gap-paper.pdf#page=3).
+
+Suppose my square millimeter of indium arsenide has the [resistance–area product](https://blueeyedtomato.github.io/the-artificial-postdoc/heat-to-power/heat-to-power-across-a-gap-paper.pdf#page=7) measured for the indium gallium arsenide cell, 0.024 Ω cm². That puts 2.4 ohms in series with it.
+
+Even if I could get the full 0.354 volts out of the junction, I’d do best with another 2.4 ohms for a load. Half the voltage would appear across the load. Square 0.177 volts and divide by 2.4 ohms and I get **13 milliwatts**.
+
+With that much resistance I wouldn’t bother to improve the hot silicon.
+
 ## Who did what
 
-I chose the questions, directed the work and take responsibility for the paper. Google’s Gemini 4 Carbon suggested the starting question and the factor of two in the general bound. Anthropic’s Claude Opus 5.6 and 5.5 produced most of the proofs, calculations, code and text. OpenAI’s GPT-6.3 Astra reviewed drafts and contributed arguments and a four-film design. The graphene comparison came later.
+I chose the questions, directed the work and take responsibility for both papers. Anthropic’s Claude Opus 5.6 did most of the proofs, code and writing, with Opus 5.5 on the [first paper](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/limits-across-a-gap-paper.pdf#page=7). Google’s Gemini 4 Carbon proposed the original question and the graphene coating.
 
-Meta’s Muse Wonder 1.0 searched the literature. OpenAI Codex helped write and illustrate this article. [Section 6](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/limits-across-a-gap-paper.pdf#page=7) gives the details. I haven’t checked every line. No human expert has refereed the paper.
+OpenAI’s GPT-6.3 Astra reviewed drafts and caught two numerical claims we hadn’t proved in the [second paper](https://blueeyedtomato.github.io/the-artificial-postdoc/heat-to-power/heat-to-power-across-a-gap-paper.pdf#page=8). The coated cell came later. Meta’s Muse Wonder 1.0 searched the literature. OpenAI Codex helped write and illustrate this article. I haven’t checked every line of the proofs. No human expert has refereed either paper.
 
-**John Wyrwas**, “[How much heat can light carry across a vacuum?](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/)” *The Artificial Postdoc* (December 29, 2026). For the mathematics, cite the [preprint](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/paper.html) ([DOI 10.5281/zenodo.25769024](https://doi.org/10.5281/zenodo.25769024)).
+## The two preprints
+
+- [Limits on light channels and radiative heat across a vacuum gap](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/paper.html) · [PDF](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/limits-across-a-gap-paper.pdf) · [DOI 10.5281/zenodo.25769024](https://doi.org/10.5281/zenodo.25769024)
+- [How much electrical power can heat give across a vacuum gap?](https://blueeyedtomato.github.io/the-artificial-postdoc/heat-to-power/paper.html) · [PDF](https://blueeyedtomato.github.io/the-artificial-postdoc/heat-to-power/heat-to-power-across-a-gap-paper.pdf) · [DOI 10.5281/zenodo.25821696](https://doi.org/10.5281/zenodo.25821696)
+
+**John Wyrwas**, “[How much heat can light carry across a vacuum?](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/)” *The Artificial Postdoc* (December 29, 2026, updated December 31, 2026).

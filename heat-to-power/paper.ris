@@ -1,0 +1,30 @@
+TY  - UNPB
+TI  - How much electrical power can heat give across a vacuum gap? A limit for radiative converters, and the exact limit for an ideal flat cell with nonlocal emitters
+AU  - Wyrwas, John
+PY  - 2026
+DA  - 2026/12/31
+PB  - Zenodo
+M3  - Preprint
+ET  - 1.0
+LA  - English
+DO  - 10.5281/zenodo.25821696
+UR  - https://doi.org/10.5281/zenodo.25821696
+N1  - Version 1.0. Candidate results, not peer reviewed.
+AB  - A hot body and a photovoltaic cell that almost touch exchange far more radiation than bodies far apart. How much electrical power can this give across a vacuum gap of width d? We give limits from the complete Maxwell equations. (1) A given flat cell. For a flat cell with one junction we bound the power for every periodic emitter, of any shape, with passive, causal, nonmagnetic matter. The problem splits into one convex problem of broadband matching for each lateral wave number and polarisation. For an ideal cell the bound is the exact supremum: flat emitters come as close to it as one likes, if their response may be nonlocal and arbitrarily strong. (Ideal: above the gap energy only the band transition absorbs, each net photon gives one electron, no light leaves at the back, and light is the only loss.) The same method gives the supremum at every attainable efficiency. For thick InAs at 1270 K, 300 K and 100 nm our numerical estimate of the bound is 364 kW/m²; a model with nonlocal sheets gives 346 and hot silicon 200. (2) Ordinary matter. Opposite a thick uniform cell, at each fixed gap below ℏc/(2k_B T₁) (.9 µm at 1270 K), an emitter with a local response, whatever its structure, stays below the bound by an amount that does not depend on the emitter. For InAs at 100 nm and .2546 V a sum over 20 waves gives an upper estimate of about 334 kW/m² for local emitters. (3) A film on the cell gives another cell with another limit. We bound the power of a cell with any flat coat by the loss in its conducting layers (electrostatic model). As a computed example, doped graphene on the InAs cell opposite a hot conducting film (a model) gives 1500 to 2300 kW/m² at 10 nm without series resistance. This is about four to six times the power of hot silicon opposite the bare cell; the hot film alone gives two times. Only 4 to 7 per cent of the heat becomes power. (4) Every converter. Let the emitter have the temperature T₁ and the surroundings T₂. Under stated assumptions on noise and entropy, which allow any number of junctions, hot carriers and gain in some parts, the power per area is at most [e(T₂/T₁) + o(1)] (k_B T₁)²/(ℏd²) for k_B T₁ d/(ℏc) → 0, with an explicit function e, and there is a version for every gap. The same function limits the power at a given efficiency; this limit falls linearly to zero at the Carnot efficiency. The supplement contains complete proofs of the inequalities. The numbers are numerical estimates of the bounds, and their total numerical error is not verified. The proofs, computations and text of this paper were produced largely by AI systems under the author’s direction. The author has not checked every line of the proofs, and no expert has refereed them. The results should be treated as unconfirmed until they have been checked independently.
+KW  - fundamental limits
+KW  - near-field radiative heat transfer
+KW  - thermophotovoltaics
+KW  - near-field thermophotovoltaics
+KW  - vacuum gap
+KW  - power and efficiency
+KW  - evanescent waves
+KW  - thermal radiation
+KW  - Maxwell equations
+KW  - causality
+KW  - passivity
+KW  - broadband matching
+KW  - nonlocal response
+KW  - graphene
+KW  - indium arsenide
+KW  - thermodynamic limits
+ER  -
