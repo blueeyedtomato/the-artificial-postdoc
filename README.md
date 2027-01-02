@@ -4,11 +4,11 @@
 
 An optics notebook with AI-assisted calculations and code.
 
-## Can I get more signals through silicon by drilling holes in it?
+## Solid silicon carries the most light channels on average
 
 [Read the article](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/) · [Change the hole size](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/#try) · [Article PDF](silicon-light-channels/article.pdf) · [Article BibTeX](silicon-light-channels/article.bib) · [Preprint](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/paper.html) · [Zenodo](https://doi.org/10.5281/zenodo.25887884)
 
-John Wyrwas compares two patterns of holes in silicon. The [paper](silicon-light-channels/silicon-light-channels-paper.pdf) counts forward waves in an infinite periodic material and averages the count relative to solid silicon over a smooth band of frequencies. Candidate results, not peer reviewed.
+The [paper](silicon-light-channels/silicon-light-channels-paper.pdf) shows that no periodic pattern of silicon and air can match solid silicon’s channel count per unit area when averaged over all directions and a smooth frequency band about 1.2 octaves wide. For a fixed direction the result holds up to 57.4% silicon by volume. Candidate results, not peer reviewed.
 
 ## How much heat can light carry across a vacuum?
 

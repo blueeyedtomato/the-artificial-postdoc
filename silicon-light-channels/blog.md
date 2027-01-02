@@ -1,36 +1,40 @@
-# Can I get more signals through silicon by drilling holes in it?
+# Solid silicon carries the most light channels on average
 
 *The Artificial Postdoc* · John Wyrwas · January 2, 2027 · Candidate results, not peer reviewed
 
-![Two triangular arrays of round holes seen end on. At the same spacing, 600 nm holes leave more silicon than 700 nm holes. An orange diamond joins four neighboring centers in each array.](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/holes.svg)
+No repeating pattern of silicon and air can match solid silicon’s channel count per unit area when we average over **all directions** and a **smooth frequency band about 1.2 octaves wide**.
 
-Drill a hole 600 nanometers across in a block of silicon. Put six more around it in a hexagon. The distance between neighboring holes is one micrometer, center to center. Keep going until you have the pattern on the left.
+I can drill holes in the silicon, build a woodpile out of thin silicon rods or leave just a few little pockets of air. I can pick the spacing. As long as I’ve taken out any silicon at all, I lose.
 
-Now take a bigger drill and open up all the holes to 700 nanometers.
+At [one frequency](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-channels/) I can win. So how wide a band do I need before the extra channels disappear in the average?
 
-For the bigger holes we can show that solid silicon carries more independent signals, on average over a band of frequencies, whichever way I cut across the block. For the smaller holes we need a second average, over the ways I cut it.
+In our [earlier paper](https://blueeyedtomato.github.io/the-artificial-postdoc/crystal-channels/paper.html) we could show that a wide enough band would do for any fixed direction. We couldn’t say how wide. The [new paper](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/paper.html) gives a width for silicon and air if we also average over directions.
 
 ## What goes through a plane?
 
-Imagine a horizontal plane cutting across the holes. I’ll count the independent light waves that carry energy up through the plane. Each gives me one channel. I count a wave going through at a slant just as I count one going straight through.
+Imagine a plane cutting through the crystal. Count the independent light waves carrying energy across it to one side. Each gives me one channel. A wave going through at a slant counts just as much as one going straight through.
 
-Take the light we use in optical fiber, with a wavelength of 1.55 micrometers in vacuum. In solid silicon that wavelength is 0.446 micrometers. Divide 2π by the square of that number and I get about **32 channels per square micrometer**, counting both polarizations.
-
-Why would taking silicon out help? In a [previous post](https://blueeyedtomato.github.io/the-artificial-postdoc/optical-channels/) I described how a pattern of little light traps could give me extra channels at one frequency. Change the frequency a little and I can lose them again. To send you a message I have to vary the light, and that takes some bandwidth.
+At a vacuum wavelength of 1.55 micrometers, the wavelength in solid silicon is 0.446 micrometers. Divide 2π by the square of that number and I get about **32 channels per square micrometer**, counting both polarizations.
 
 ## How I count
 
-Double the frequency and solid silicon has four times as many channels. So at each frequency I divide the count in the block with holes by the count in the solid block. A ratio of 1 is a tie.
+Double the frequency and solid silicon carries four times as many channels. So at each frequency I divide the count in the crystal by the count in solid silicon. A ratio of 1 is a tie.
 
-I plot that ratio against frequency. Each time I double the frequency I move the same distance along the graph. Then I take a [weighted average](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/silicon-light-channels-paper.pdf#page=2). I give the most weight to frequencies near the middle of the band and taper off on either side. The two frequencies where the weight falls to half its peak are about a factor of 2.3 apart. That’s 1.22 octaves. About a quarter of the weight falls outside that interval.
+I plot the ratio with each octave the same width. I give the most weight to frequencies near the middle of the band and taper off on either side. The two frequencies where the [weight](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/silicon-light-channels-paper.pdf#page=2) falls to half its peak are a factor of 2.3 apart. That’s 1.22 octaves.
 
-I’m assuming the pattern repeats forever and the silicon has the same refractive index, about 3.48, at every frequency. Neither material absorbs any light. I’m counting waves inside the crystal. Getting the light in and out is another problem.
+Then I turn the plane through all possible orientations and average again. **Only solid silicon reaches 1.**
+
+I’m assuming the pattern repeats forever. The silicon has a refractive index of about 3.48 at every frequency. Neither material absorbs light. I’m counting waves inside the crystal.
 
 <!-- page -->
 
-## How much silicon is left?
+## What if I keep the plane fixed?
 
-Join the centers of four neighboring holes to make a diamond. The four angles add up to 360°, so the pieces of the holes inside the diamond add up to one whole circle. Divide the area of that circle by the area of the diamond and you have the fraction of air.
+If silicon fills at most **57.4%** of the volume, solid silicon wins for **any plane I pick**. I still have to average over the same band of frequencies.
+
+![Two triangular arrays of round holes seen end on. At the same spacing, 600 nm holes leave more silicon than 700 nm holes. An orange diamond joins four neighboring centers in each array.](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/holes.svg)
+
+Take the two patterns in the drawing. The holes are a micrometer apart, center to center. Join four neighboring centers to make a diamond. The four angles add up to 360°, so the pieces of the holes inside the diamond add up to one whole circle.
 
 | Hole diameter | Air | Silicon |
 | --- | --- | --- |
@@ -39,15 +43,13 @@ Join the centers of four neighboring holes to make a diamond. The four angles ad
 
 The diamond has an area of √3/2 square micrometers. [Change the hole diameter online.](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/#try)
 
-With the bigger holes I have **55.6% silicon** left. Our [new paper](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/paper.html) puts the average ratio below 1 for any pattern with that little silicon. I can turn the plane any way I like. I can even fill the holes back in and take out the same amount of silicon somewhere else.
+With holes 700 nanometers across I have **55.6% silicon** left. I can turn the plane any way I like and the solid still wins. I can even fill in the holes and take the same amount of silicon out somewhere else.
 
-With the smaller holes I have **67.4% silicon** left. The proof for a single plane only goes up to 57.4% silicon.
+With holes 600 nanometers across I have **67.4% silicon** left. That’s more than the proof for a single direction allows.
 
-## Turn the plane
+## How close can I get?
 
-Suppose I try every orientation of the plane and average the ratios. Now we get an answer for both sizes of hole, and for every other shape and spacing. **Solid silicon wins** whenever I take any silicon out.
-
-Our [bound](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/silicon-light-channels-paper.pdf#page=2) says to divide the fraction of air by 300. If a third of the volume is air, the average falls short by at least one part in 900.
+Averaged over all orientations, the [shortfall](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/silicon-light-channels-paper.pdf#page=2) is **at least** the fraction of air divided by 300. Take out a third of the silicon and I lose at least one part in 900.
 
 The loss can be much larger. In one of our [calculations](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/silicon-light-channels-paper.pdf#page=6) we took out just 5% of the silicon in little pockets and lost about 6% of the channels.
 
@@ -63,4 +65,4 @@ I haven’t checked every line of the proofs. No human expert has refereed them.
 
 [No structure of silicon and air has more light channels than solid silicon, averaged over directions and a band](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/paper.html) · [PDF](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/silicon-light-channels-paper.pdf) · [DOI 10.5281/zenodo.25887884](https://doi.org/10.5281/zenodo.25887884)
 
-**John Wyrwas**, “[Can I get more signals through silicon by drilling holes in it?](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/)” *The Artificial Postdoc* (January 2, 2027).
+**John Wyrwas**, “[Solid silicon carries the most light channels on average](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/)” *The Artificial Postdoc* (January 2, 2027).

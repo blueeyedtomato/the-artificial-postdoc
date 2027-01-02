@@ -2,19 +2,19 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="author" content="John Wyrwas"><meta name="description" content="How does the size of a hole change the number of light channels? I compare two patterns in silicon over a band of frequencies, first for one plane and then for all orientations.">
-<title>Can I get more signals through silicon by drilling holes in it? · The Artificial Postdoc</title>
+<meta name="author" content="John Wyrwas"><meta name="description" content="No periodic pattern of silicon and air can match solid silicon’s light channel count per unit area, averaged over all directions and a smooth frequency band about 1.2 octaves wide.">
+<title>Solid silicon carries the most light channels on average · The Artificial Postdoc</title>
 <link rel="canonical" href="https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/">
 <link rel="stylesheet" href="../optics.css">
-<meta property="og:type" content="article"><meta property="og:title" content="Can I get more signals through silicon by drilling holes in it?">
-<meta property="og:description" content="How does the size of a hole change the number of light channels? I compare two patterns in silicon over a band of frequencies, first for one plane and then for all orientations."><meta property="og:url" content="https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/">
+<meta property="og:type" content="article"><meta property="og:title" content="Solid silicon carries the most light channels on average">
+<meta property="og:description" content="No periodic pattern of silicon and air can match solid silicon’s light channel count per unit area, averaged over all directions and a smooth frequency band about 1.2 octaves wide."><meta property="og:url" content="https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/">
 <link rel="alternate" type="application/pdf" href="https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/article.pdf">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Can I get more signals through silicon by drilling holes in it?",
+  "headline": "Solid silicon carries the most light channels on average",
   "url": "https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/",
-  "description": "How does the size of a hole change the number of light channels? I compare two patterns in silicon over a band of frequencies, first for one plane and then for all orientations.",
+  "description": "No periodic pattern of silicon and air can match solid silicon’s light channel count per unit area, averaged over all directions and a smooth frequency band about 1.2 octaves wide.",
   "datePublished": "2027-01-02",
   "author": {
     "@type": "Person",
@@ -30,7 +30,8 @@
   },
   "citation": [
     "https://doi.org/10.5281/zenodo.25887884",
-    "https://doi.org/10.5281/zenodo.25579879"
+    "https://doi.org/10.5281/zenodo.25579879",
+    "https://doi.org/10.5281/zenodo.25678594"
   ],
   "image": "https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/holes.svg",
   "encoding": {
@@ -48,28 +49,30 @@
 <div class="folio"><i>The Artificial Postdoc</i><span>Optics · 1 / 2</span></div>
 <div class="hero"><div>
 <div class="kicker">John Wyrwas &nbsp; / &nbsp; January 2, 2027</div>
-<h1>Can I get more signals through silicon by <em>drilling holes in it?</em></h1>
+<h1>Solid silicon carries the most light channels <em>on average</em></h1>
+<p class="result" id="result">No repeating pattern of silicon and air can match solid silicon’s channel count per unit area when we average over <strong>all directions</strong> and a <strong>smooth frequency band about 1.2 octaves wide</strong>.</p>
 <div class="status">Candidate results, not peer reviewed</div>
 </div>
 <figure><img src="holes.svg" width="410" height="224" alt="Two triangular arrays of round holes seen end on. At the same spacing, 600 nm holes leave more silicon than 700 nm holes. An orange diamond joins four neighboring centers in each array."></figure></div>
 <div class="reading">
-<p>Drill a hole 600 nanometers across in a block of silicon. Put six more around it in a hexagon. The distance between neighboring holes is one micrometer, center to center. Keep going until you have the pattern on the left.</p>
-<p>Now take a bigger drill and open up all the holes to 700 nanometers.</p>
-<p>For the bigger holes we can show that solid silicon carries more independent signals, on average over a band of frequencies, whichever way I cut across the block. For the smaller holes we need a second average, over the ways I cut it.</p>
+<p>I can drill holes in the silicon, build a woodpile out of thin silicon rods or leave just a few little pockets of air. I can pick the spacing. As long as I’ve taken out any silicon at all, I lose.</p>
+<p>At <a href="../optical-channels/">one frequency</a> I can win. So how wide a band do I need before the extra channels disappear in the average?</p>
+<p>In our <a href="../crystal-channels/paper.html">earlier paper</a> we could show that a wide enough band would do for any fixed direction. We couldn’t say how wide. The <a href="paper.html">new paper</a> gives a width for silicon and air if we also average over directions.</p>
 <h2 id="what-goes-through-a-plane">What goes through a plane?</h2>
-<p>Imagine a horizontal plane cutting across the holes. I’ll count the independent light waves that carry energy up through the plane. Each gives me one channel. I count a wave going through at a slant just as I count one going straight through.</p>
-<p>Take the light we use in optical fiber, with a wavelength of 1.55 micrometers in vacuum. In solid silicon that wavelength is 0.446 micrometers. Divide 2π by the square of that number and I get about <strong>32 channels per square micrometer</strong>, counting both polarizations.</p>
-<p>Why would taking silicon out help? In a <a href="../optical-channels/">previous post</a> I described how a pattern of little light traps could give me extra channels at one frequency. Change the frequency a little and I can lose them again. To send you a message I have to vary the light, and that takes some bandwidth.</p>
+<p>Imagine a plane cutting through the crystal. Count the independent light waves carrying energy across it to one side. Each gives me one channel. A wave going through at a slant counts just as much as one going straight through.</p>
+<p>At a vacuum wavelength of 1.55 micrometers, the wavelength in solid silicon is 0.446 micrometers. Divide 2π by the square of that number and I get about <strong>32 channels per square micrometer</strong>, counting both polarizations.</p>
 <h2 id="how-i-count">How I count</h2>
-<p>Double the frequency and solid silicon has four times as many channels. So at each frequency I divide the count in the block with holes by the count in the solid block. A ratio of 1 is a tie.</p>
-<p>I plot that ratio against frequency. Each time I double the frequency I move the same distance along the graph. Then I take a <a href="silicon-light-channels-paper.pdf#page=2">weighted average</a>. I give the most weight to frequencies near the middle of the band and taper off on either side. The two frequencies where the weight falls to half its peak are about a factor of 2.3 apart. That’s 1.22 octaves. About a quarter of the weight falls outside that interval.</p>
-<p>I’m assuming the pattern repeats forever and the silicon has the same refractive index, about 3.48, at every frequency. Neither material absorbs any light. I’m counting waves inside the crystal. Getting the light in and out is another problem.</p>
+<p>Double the frequency and solid silicon carries four times as many channels. So at each frequency I divide the count in the crystal by the count in solid silicon. A ratio of 1 is a tie.</p>
+<p>I plot the ratio with each octave the same width. I give the most weight to frequencies near the middle of the band and taper off on either side. The two frequencies where the <a href="silicon-light-channels-paper.pdf#page=2">weight</a> falls to half its peak are a factor of 2.3 apart. That’s 1.22 octaves.</p>
+<p>Then I turn the plane through all possible orientations and average again. <strong>Only solid silicon reaches 1.</strong></p>
+<p>I’m assuming the pattern repeats forever. The silicon has a refractive index of about 3.48 at every frequency. Neither material absorbs light. I’m counting waves inside the crystal.</p>
 </div></section>
 <section class="sheet s2">
 <div class="folio"><i>The Artificial Postdoc</i><span>Optics · 2 / 2</span></div>
 <div class="reading">
-<h2 id="how-much-silicon-is-left">How much silicon is left?</h2>
-<p>Join the centers of four neighboring holes to make a diamond. The four angles add up to 360°, so the pieces of the holes inside the diamond add up to one whole circle. Divide the area of that circle by the area of the diamond and you have the fraction of air.</p>
+<h2 id="turn-the-plane">What if I keep the plane fixed?</h2>
+<p>If silicon fills at most <strong>57.4%</strong> of the volume, solid silicon wins for <strong>any plane I pick</strong>. I still have to average over the same band of frequencies.</p>
+<p id="how-much-silicon-is-left">Take the two patterns in the drawing. The holes are a micrometer apart, center to center. Join four neighboring centers to make a diamond. The four angles add up to 360°, so the pieces of the holes inside the diamond add up to one whole circle.</p>
 <section id="try" class="demo" aria-label="How much silicon is left?">
 <div class="interactive" hidden>
  <div class="ctrl"><label for="diameter">Hole diameter</label><output id="nm" for="diameter">600 nm</output></div>
@@ -103,11 +106,10 @@
  <tbody><tr><td>600 nm</td><td>32.6%</td><td>67.4%</td></tr><tr><td>700 nm</td><td>44.4%</td><td>55.6%</td></tr></tbody></table>
  <small>The area of the diamond is √3/2 square micrometers. <a href="./#try">Change the hole size online.</a></small>
 </div></section>
-<p>With the bigger holes I have <strong>55.6% silicon</strong> left. Our <a href="paper.html">new paper</a> puts the average ratio below 1 for any pattern with that little silicon. I can turn the plane any way I like. I can even fill the holes back in and take out the same amount of silicon somewhere else.</p>
-<p>With the smaller holes I have <strong>67.4% silicon</strong> left. The proof for a single plane only goes up to 57.4% silicon.</p>
-<h2 id="turn-the-plane">Turn the plane</h2>
-<p>Suppose I try every orientation of the plane and average the ratios. Now we get an answer for both sizes of hole, and for every other shape and spacing. <strong>Solid silicon wins</strong> whenever I take any silicon out.</p>
-<p>Our <a href="silicon-light-channels-paper.pdf#page=2">bound</a> says to divide the fraction of air by 300. If a third of the volume is air, the average falls short by at least one part in 900.</p>
+<p>With holes 700 nanometers across I have <strong>55.6% silicon</strong> left. I can turn the plane any way I like and the solid still wins. I can even fill in the holes and take the same amount of silicon out somewhere else.</p>
+<p>With holes 600 nanometers across I have <strong>67.4% silicon</strong> left. That’s more than the proof for a single direction allows.</p>
+<h2 id="how-close-can-i-get">How close can I get?</h2>
+<p>Averaged over all orientations, the <a href="silicon-light-channels-paper.pdf#page=2">shortfall</a> is <strong>at least</strong> the fraction of air divided by 300. Take out a third of the silicon and I lose at least one part in 900.</p>
 <p>The loss can be much larger. In one of our <a href="silicon-light-channels-paper.pdf#page=6">calculations</a> we took out just 5% of the silicon in little pockets and lost about 6% of the channels.</p>
 <p>Go back to the holes 600 nanometers across. Leave me the same amount of silicon and let me put it anywhere I like in the repeating pattern. For one fixed plane our <a href="silicon-light-channels-paper.pdf#page=3">upper bound</a> still allows a gain of 13.6%. I don’t know how to get even 1%.</p>
 <h2 id="credits">Who did what</h2>
