@@ -1,0 +1,28 @@
+TY  - UNPB
+TI  - No structure of silicon and air has more light channels than solid silicon, averaged over directions and a band
+AU  - Wyrwas, John
+PY  - 2027
+DA  - 2027/01/02
+PB  - Zenodo
+M3  - Preprint
+ET  - 1.0
+LA  - English
+DO  - 10.5281/zenodo.25887884
+UR  - https://doi.org/10.5281/zenodo.25887884
+N1  - Version 1.0. Candidate results, not peer reviewed.
+AB  - Light crosses an area in independent channels. Can a structure of silicon and air offer more of them than solid silicon? At one single frequency it can, according to several recent texts, one of them by the author, that are not peer reviewed. We show that it cannot in the mean over all orientations of the area and over a smooth band of moderate width. We count the forward channels per area inside an infinite periodic structure of silicon and air, with the real permittivities 12.1 and 1 at every frequency. We divide by the count in the solid at the same frequency and average over the logarithm of the frequency with a smooth weight that is 1.2 octaves wide at half height. (1) In the mean over all directions the result is at most 1 − (1 − f)/300 for every shape, every period and every share f of silicon. So only the solid reaches 1. The same holds for other lossless, isotropic, nonmagnetic materials. If their permittivities are positive and differ by a factor of at most 12.1, no structure is above the solid made of the material with the largest permittivity. (2) Without the average over directions, for a plane with any fixed direction of its normal, the result is below 1 if silicon fills at most 57 per cent of the volume. For more silicon this stays open. There we prove only that the result is at most 1.39, again for every shape. For a band with sharp ends our bounds are above 1, for example 1.53 for two octaves in the mean over all directions. Among the consequences of (1), if a structure has, averaged over directions, at least twice as many channels as the solid at every frequency of a band, then this band is narrower than 0.7 octaves. Heat radiation inside a silicon structure carries through a plane to one side, averaged over all directions of the plane, at most the power per area that it carries inside solid silicon at the same temperature, as long as dispersion and absorption can be neglected. The proofs are computer-assisted. Tables of numbers were found by optimisation, and programs check them with rigorous error bounds. The proofs, computations and text of this paper were produced largely by AI systems under the author’s direction. The author has not checked every line of the proofs, and no expert has refereed them. The results should be treated as unconfirmed until they have been checked independently.
+KW  - photonic crystals
+KW  - silicon photonics
+KW  - fundamental limits
+KW  - optical channels
+KW  - diffraction limit
+KW  - density of states
+KW  - group velocity
+KW  - Bloch waves
+KW  - Maxwell equations
+KW  - thermal radiation
+KW  - computer-assisted proof
+KW  - interval arithmetic
+KW  - spectral inequalities
+KW  - periodic media
+ER  -

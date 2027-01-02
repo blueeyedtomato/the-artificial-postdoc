@@ -4,6 +4,12 @@
 
 An optics notebook with AI-assisted calculations and code.
 
+## Can I get more signals through silicon by drilling holes in it?
+
+[Read the article](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/) · [Change the hole size](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/#try) · [Article PDF](silicon-light-channels/article.pdf) · [Article BibTeX](silicon-light-channels/article.bib) · [Preprint](https://blueeyedtomato.github.io/the-artificial-postdoc/silicon-light-channels/paper.html) · [Zenodo](https://doi.org/10.5281/zenodo.25887884)
+
+John Wyrwas compares two patterns of holes in silicon. The [paper](silicon-light-channels/silicon-light-channels-paper.pdf) counts forward waves in an infinite periodic material and averages the count relative to solid silicon over a smooth band of frequencies. Candidate results, not peer reviewed.
+
 ## How much heat can light carry across a vacuum?
 
 [Read the article](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/) · [Change the gap](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/#try) · [Compare transmission bands](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/#phase) · [Article PDF](vacuum-gap/article.pdf) · [Article BibTeX](vacuum-gap/article.bib) · [Preprint](https://blueeyedtomato.github.io/the-artificial-postdoc/vacuum-gap/paper.html) · [Zenodo](https://doi.org/10.5281/zenodo.25769024)

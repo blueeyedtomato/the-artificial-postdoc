@@ -1,0 +1,22 @@
+.hero img{width:100%;height:auto;display:block}
+#nm{font:1.12em var(--mono);color:var(--cobalt)}
+.experiment{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:6%;margin:1.15em 0}
+.experiment svg{width:100%;height:auto;display:block}
+#silicon{display:block;font:2.45em/1.22 var(--font);letter-spacing:-.04em;color:var(--cobalt);margin-bottom:.35em}
+.picks{display:flex;gap:8px;flex-wrap:wrap}
+#conclusion{font-size:.93em;line-height:1.5;margin:0 0 .6em;min-height:3em}
+@media(max-width:650px){
+ .experiment{grid-template-columns:1fr;gap:14px}
+ .experiment svg{max-width:340px;margin:auto}
+ .outcome{display:flex;align-items:center;justify-content:space-between;gap:5px}
+ #silicon{font-size:2.04em;margin-bottom:0}
+ .picks{justify-content:end}
+ .picks button{font-size:14px;padding:9px 10px}
+ #conclusion{min-height:4.5em}
+}
+@media(max-width:410px){.picks{display:grid}}
+@media print{
+ .hero img{max-width:190pt}
+ .demo{margin-bottom:10pt}
+ .s2 .reading #papers .small{margin-bottom:0}
+}

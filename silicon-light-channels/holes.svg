@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 224" width="410" height="224" font-family="monospace">
+<title>Two triangular arrays with the same spacing</title>
+<desc>Round holes in silicon, viewed end on. The diameters are 600 and 700 nanometers. Each orange diamond connects the centers of four neighboring holes.</desc>
+<g transform="translate(6 0)">
+ <defs><pattern id="holes600" x="5" y="23" width="50" height="86.60254" patternUnits="userSpaceOnUse">
+ <rect x="0" y="0" width="50" height="86.60254" fill="#bfcff3"/>
+ <g fill="#fbfaf4" stroke="#283d80" stroke-width="1.45">
+  <circle cx="0" cy="0.00000" r="15.0"/>
+  <circle cx="50" cy="0.00000" r="15.0"/>
+  <circle cx="25.0" cy="43.30127" r="15.0"/>
+  <circle cx="0" cy="86.60254" r="15.0"/>
+  <circle cx="50" cy="86.60254" r="15.0"/>
+ </g>
+</pattern></defs>
+ <rect x="0" y="1" width="186" height="173" fill="url(#holes600)" stroke="#1f346b" stroke-width="1.6"/>
+ <path d="M55 23 L105 23 130 66.3013 80 66.3013 Z" stroke="#c24516" fill="#ff7834" fill-opacity=".16" stroke-linejoin="round" stroke-width="2.7"/>
+ <g stroke="#152755" stroke-width="1.5" fill="none">
+  <path d="M90.0 109.603h30.0m-4 -3 4 3 -4 3M90.0 109.603l4 -3m-4 3 4 3"/>
+  <path d="M105 109.603v52l-13 13v14"/>
+ </g>
+ <text x="92" y="210" text-anchor="middle" font-size="19" fill="#233b93">600 nm</text>
+</g>
+<g transform="translate(218 0)">
+ <defs><pattern id="holes700" x="5" y="23" width="50" height="86.60254" patternUnits="userSpaceOnUse">
+ <rect x="0" y="0" width="50" height="86.60254" fill="#bfcff3"/>
+ <g fill="#fbfaf4" stroke="#283d80" stroke-width="1.45">
+  <circle cx="0" cy="0.00000" r="17.5"/>
+  <circle cx="50" cy="0.00000" r="17.5"/>
+  <circle cx="25.0" cy="43.30127" r="17.5"/>
+  <circle cx="0" cy="86.60254" r="17.5"/>
+  <circle cx="50" cy="86.60254" r="17.5"/>
+ </g>
+</pattern></defs>
+ <rect x="0" y="1" width="186" height="173" fill="url(#holes700)" stroke="#1f346b" stroke-width="1.6"/>
+ <path d="M55 23 L105 23 130 66.3013 80 66.3013 Z" stroke="#c24516" fill="#ff7834" fill-opacity=".16" stroke-linejoin="round" stroke-width="2.7"/>
+ <g stroke="#152755" stroke-width="1.5" fill="none">
+  <path d="M87.5 109.603h35.0m-4 -3 4 3 -4 3M87.5 109.603l4 -3m-4 3 4 3"/>
+  <path d="M105 109.603v52l-13 13v14"/>
+ </g>
+ <text x="92" y="210" text-anchor="middle" font-size="19" fill="#233b93">700 nm</text>
+</g>
+</svg>
